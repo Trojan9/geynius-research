@@ -1,0 +1,133 @@
+"""Pre-specified inferential analysis (protocol §8). Turns per-fold CV results into paper tables.
+
+Primary family (Holm, 3 tests):
+  Q1   E+F  vs E      (does mechanism add to the foundation model?)
+  Q2a  F    vs M      (network vs metabolic genes alone)
+  Q2b  F    vs F0     (real vs shuffled-GPR network; F0 metrics averaged over shuffles per fold)
+Secondary family (BH): every other arm contrast, per-cohort tests, sensitivity variants.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+from geynius_research.evaluation import stats
+
+PRIMARY = [("Q1", "E+F", "E"), ("Q2a", "F", "M"), ("Q2b", "F", "F0")]
+SECONDARY = [("C+R vs C", "R", "C"), ("F vs C", "F", "C"), ("E vs C", "E", "C"), ("F vs E", "F", "E"),
+             ("F vs R", "F", "R"), ("E vs R", "E", "R"), ("F vs P", "F", "P"), ("E+M vs E", "E+M", "E"),
+             ("E+F vs E+F0", "E+F", "E+F0"), ("E+F vs E+M", "E+F", "E+M")]
+
+
+def load_cv(results_dir: str | Path, model: str = "coxnet") -> pd.DataFrame:
+    files = sorted((Path(results_dir) / "cv" / model).glob("*.parquet"))
+    df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    # Collapse shuffled-GPR variants to one per fold (protocol §4: averaged over shuffles).
+    df["variant_group"] = df["variant"].str.replace(r"(nopca_)?flux0_s\d+", lambda m: "nopca" if m.group(1) else "primary",
+                                                    regex=True)
+    keys = ["dataset", "cohort", "arm", "variant_group", "model", "repeat", "fold"]
+    num = ["harrell_c", "uno_c", "ibs", "n_train", "n_test", "events_test"]
+    return df.groupby(keys, as_index=False)[num].mean()
+
+
+def _cohort_delta(df, cohort, a, b, variant="primary", metric="harrell_c"):
+    sub = df[(df.cohort == cohort) & (df.variant_group == variant)]
+    w = sub.pivot_table(index=["repeat", "fold"], columns="arm", values=metric)
+    if a not in w or b not in w:
+        return None
+    d = (w[a] - w[b]).dropna()
+    n_train = sub["n_train"].mean()
+    n_test = sub["n_test"].mean()
+    r = stats.corrected_resampled_ttest(d.to_numpy(), n_train=n_train, n_test=n_test)
+    out = {"cohort": cohort, "contrast": f"{a} vs {b}", "a": a, "b": b, "variant": variant, "metric": metric,
+           **r.as_dict(), "c_a": w[a].mean(), "c_b": w[b].mean()}
+    out["p_tost"] = stats.tost_equivalence(r.mean, r.se, r.df, 0.01) if r.se > 0 else np.nan
+    return out
+
+
+def contrast_table(df: pd.DataFrame, contrasts, variant="primary", metric="harrell_c"):
+    per_cohort, pooled = [], []
+    for name, a, b in contrasts:
+        rows = [x for c in sorted(df.cohort.unique()) if (x := _cohort_delta(df, c, a, b, variant, metric))]
+        if not rows:
+            continue
+        t = pd.DataFrame(rows).assign(name=name)
+        per_cohort.append(t)
+        m = stats.random_effects_meta(t["mean"], t["se"])
+        from scipy.stats import wilcoxon
+        try:
+            w_p = wilcoxon(t["mean"]).pvalue if len(t) >= 5 else np.nan
+        except ValueError:
+            w_p = np.nan
+        pooled.append({"name": name, "a": a, "b": b, "variant": variant, "metric": metric, **m.as_dict(),
+                       "wilcoxon_p": w_p, "n_cohorts_a_better": int((t["mean"] > 0).sum())})
+    return (pd.concat(per_cohort, ignore_index=True) if per_cohort else pd.DataFrame(),
+            pd.DataFrame(pooled))
+
+
+def primary_analysis(df: pd.DataFrame):
+    per, pooled = contrast_table(df, PRIMARY)
+    pooled["p_holm"] = stats.holm(pooled["p"].to_numpy())
+    pooled["family"] = "primary"
+    per["p_bh"] = stats.bh(per["p"].to_numpy())
+    return per, pooled
+
+
+def secondary_analysis(df: pd.DataFrame):
+    outs_per, outs_pool = [], []
+    for variant in sorted(df.variant_group.unique()):
+        cons = SECONDARY + (PRIMARY if variant != "primary" else [])
+        for metric in ["harrell_c", "uno_c"]:
+            per, pooled = contrast_table(df, cons, variant, metric)
+            outs_per.append(per)
+            outs_pool.append(pooled)
+    per = pd.concat(outs_per, ignore_index=True)
+    pooled = pd.concat(outs_pool, ignore_index=True)
+    pooled["p_bh"] = stats.bh(pooled["p"].to_numpy())
+    pooled["family"] = "secondary"
+    per["p_bh"] = stats.bh(per["p"].to_numpy())
+    return per, pooled
+
+
+def learning_curve_analysis(results_dir: str | Path):
+    """Q3: mixed model dC(F vs E) ~ log2(n_train) + (1|cohort); pre-specified test is a negative slope."""
+    files = sorted((Path(results_dir) / "learning_curve").glob("*.parquet"))
+    lc = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    agg = lc.groupby(["cohort", "arm", "size", "rep", "fold"], as_index=False).agg(c=("harrell_c", "mean"),
+                                                                                 n=("n_train", "mean"))
+    out = {}
+    for a, b in [("F", "E"), ("E+F", "E"), ("F", "M"), ("F", "F0")]:
+        w = agg.pivot_table(index=["cohort", "size", "rep", "fold"], columns="arm", values=["c", "n"])
+        if ("c", a) not in w or ("c", b) not in w:
+            continue
+        d = pd.DataFrame({"dC": w[("c", a)] - w[("c", b)], "log2n": np.log2(w[("n", a)])}).dropna().reset_index()
+        fit = smf.mixedlm("dC ~ log2n", d, groups=d["cohort"]).fit(reml=True)
+        slope, p_two = fit.params["log2n"], fit.pvalues["log2n"]
+        p_one = p_two / 2 if slope < 0 else 1 - p_two / 2
+        out[f"{a} vs {b}"] = {"slope": slope, "ci_low": fit.conf_int().loc["log2n", 0],
+                              "ci_high": fit.conf_int().loc["log2n", 1], "p_one_sided_negative": p_one}
+    res = pd.DataFrame(out).T
+    if len(res):
+        res["p_bh"] = stats.bh(res["p_one_sided_negative"].to_numpy())
+    return lc, res
+
+
+def write_all(results_dir: str | Path, out_dir: str | Path):
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    df = load_cv(results_dir)
+    per, pooled = primary_analysis(df)
+    per.to_csv(out / "primary_per_cohort.csv", index=False)
+    pooled.to_csv(out / "primary_pooled.csv", index=False)
+    sper, spool = secondary_analysis(df)
+    sper.to_csv(out / "secondary_per_cohort.csv", index=False)
+    spool.to_csv(out / "secondary_pooled.csv", index=False)
+    df.groupby(["cohort", "arm", "variant_group"])[["harrell_c", "uno_c", "ibs"]].agg(["mean", "std"]).to_csv(
+        out / "performance_by_cohort_arm.csv")
+    if (Path(results_dir) / "learning_curve").exists():
+        _, lcr = learning_curve_analysis(results_dir)
+        lcr.to_csv(out / "learning_curve_slopes.csv")
+    return pooled
