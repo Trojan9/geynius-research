@@ -101,4 +101,5 @@ Extended Data covers the sensitivity analyses: the secondary FM, the RSF/DeepSur
 ## 12. Amendment log
 | Date | Section | Change | Reason | Results seen? |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| 2026-11-29 | §8 (sensitivity) | **A1:** pre-specified sensitivity analysis. Every block arm is also fitted with elastic-net Cox on the full standardised block (no PCA); the primary analysis is unchanged | The synthetic-data smoke test showed that a 50-component PCA can dilute a single highly predictive reaction | No: synthetic data only |
+| 2026-11-29 | §6 (learning curves) | **A2:** learning curves use the outer folds of the first repeat (5 folds × 20 subsamples per size) and the arms C, M, F, F₀, E and E+F | Compute budget on free Colab (about 12 h per session); the primary internal CV is unchanged | No |
