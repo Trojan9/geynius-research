@@ -76,7 +76,13 @@ def common_ids(dataset: str, ids) -> pd.Index:
         fp = fdir / f"{f}.parquet"
         if not fp.exists():
             raise FileNotFoundError(f"missing feature block {fp}; all blocks must exist before CV (protocol §4)")
-        idx = pd.read_parquet(fp, columns=[]).index.astype(str)
+        status = fp.with_name(fp.stem + ".status.parquet")
+        if status.exists():  # flux blocks: drop samples whose LP was not optimal (stored as NaN rows)
+            st = pd.read_parquet(status)
+            st.index = st.index.astype(str)
+            idx = st.index[st["status"].astype(str).str.lower().eq("optimal")]
+        else:
+            idx = pd.read_parquet(fp, columns=[]).index.astype(str)
         keep = keep.intersection(idx)
     return keep
 

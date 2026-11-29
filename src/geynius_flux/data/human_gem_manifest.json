@@ -1,0 +1,50 @@
+{
+  "name": "Human-GEM",
+  "repository": "https://github.com/SysBioChalmers/Human-GEM",
+  "version": "2.1.1",
+  "tag": "v2.1.1",
+  "release_date": "2026-10-07",
+  "licence": "CC BY 4.0 (see LICENSE.md in the release)",
+  "citation": "Robinson JL et al. An atlas of human metabolism. Sci Signal 2020;13:eaaz1482. https://doi.org/10.1126/scisignal.aaz1482",
+  "retrieved": "2026-11-29",
+  "files": {
+    "Human-GEM.xml": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/Human-GEM.xml",
+      "sha256": "dc0efd8009a8b680bde7040440f2e3592027dd118833445092ebd8d7bc425ddf"
+    },
+    "Human-GEM.yml": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/Human-GEM.yml",
+      "sha256": "daee00ca38930ffbfd2739b6c3be5e58dde4c11dd36b192b0b30ff7ee2c5a904"
+    },
+    "genes.tsv": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/genes.tsv",
+      "sha256": "3d56ce634b26f7d327702e0bee2b309533e9e4b75435b9d2b063af8238ccf0e4"
+    },
+    "reactions.tsv": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/reactions.tsv",
+      "sha256": "fc24110e552538a88a0c40fbdcae4be4adc00485824b0d6c8773a08a3420405e"
+    },
+    "metabolites.tsv": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/model/metabolites.tsv",
+      "sha256": "0b7509a37fe4e92bea3d1cbf2d0e7f87183ecf7bda81173770fa4a1a1ee32a96"
+    },
+    "LICENSE.md": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/LICENSE.md",
+      "sha256": "bb5e0179a1e9bdb55634a4303784cf73c297a1dcee27b92cd546bf398075531c"
+    },
+    "metabolicTasks/metabolicTasks_Essential.txt": {
+      "url": "https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/v2.1.1/data/metabolicTasks/metabolicTasks_Essential.txt",
+      "sha256": "d0c58503fc44d1eb49ea1b89f4cc90930a06bcd2c3972083c0986cfb126a0f18"
+    }
+  },
+  "facts": {
+    "reactions": 12748,
+    "metabolites": 8374,
+    "genes": 2870,
+    "reactions_with_gpr": 7746,
+    "exchange_reactions": 1654,
+    "subsystems": 146,
+    "biomass_reaction": "MAR13082",
+    "biomass_reaction_name": "Generic human cell biomass reaction"
+  }
+}

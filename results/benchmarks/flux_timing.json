@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-29",
+  "machine": "arm64 Darwin 15.3.2, 8 cpus",
+  "python": "3.12.15",
+  "profiles": "real: first 20 rows of tcga_tpm.parquet",
+  "per_method": [
+    {
+      "method": "metabolic_expression",
+      "n": 20,
+      "load_s": 1.79090499994345,
+      "init_s": 0.0,
+      "s_per_sample_mean": 0.0035922770970501,
+      "s_per_sample_median": 0.0035922770970501007,
+      "s_per_sample_max": 0.0035922770970501007,
+      "statuses": {
+        "ok": 20
+      },
+      "peak_rss_gb": 0.583122944,
+      "imat": []
+    },
+    {
+      "method": "pfba_noexpr",
+      "n": 1,
+      "load_s": 4.1090362089453265,
+      "init_s": 11.871911707916297,
+      "s_per_sample_mean": 12.023115667048842,
+      "s_per_sample_median": 12.023115667048842,
+      "s_per_sample_max": 12.023115667048842,
+      "statuses": {
+        "optimal": 1
+      },
+      "peak_rss_gb": 0.465190912,
+      "imat": []
+    },
+    {
+      "method": "eflux_pfba",
+      "n": 20,
+      "load_s": 3.8299181669717655,
+      "init_s": 9.127635833108798,
+      "s_per_sample_mean": 3.003707964462228,
+      "s_per_sample_median": 1.3654199994634837,
+      "s_per_sample_max": 23.642971917055547,
+      "statuses": {
+        "optimal": 20
+      },
+      "peak_rss_gb": 0.416940032,
+      "imat": []
+    },
+    {
+      "method": "eflux_pfba_null0",
+      "n": 20,
+      "load_s": 1.4301377079682425,
+      "init_s": 2.615763208945282,
+      "s_per_sample_mean": 0.9684062020038254,
+      "s_per_sample_median": 0.498023979482241,
+      "s_per_sample_max": 6.88503604196012,
+      "statuses": {
+        "optimal": 20
+      },
+      "peak_rss_gb": 0.710623232,
+      "imat": []
+    },
+    {
+      "method": "gimme",
+      "n": 20,
+      "load_s": 3.1471844170009717,
+      "init_s": 6.798475040937774,
+      "s_per_sample_mean": 3.997128429199802,
+      "s_per_sample_median": 4.411033583455719,
+      "s_per_sample_max": 5.3234094170620665,
+      "statuses": {
+        "optimal": 20
+      },
+      "peak_rss_gb": 0.622166016,
+      "imat": []
+    }
+  ],
+  "parallel": {
+    "n_jobs": 6,
+    "n": 60,
+    "wall_s": 86.35979804198723,
+    "wall_s_per_sample": 1.439329967366454,
+    "solve_s_per_sample_in_workers": 2.175708342366852
+  },
+  "cohorts": {
+    "TCGA": 10000,
+    "CPTAC": 1500,
+    "CCLE": 1000,
+    "METABRIC": 1980
+  },
+  "runs_per_sample": 6,
+  "projection": {
+    "1 core": {
+      "cores": 1,
+      "parallel_efficiency": 1.0,
+      "hours_one_flux_run": 12.1,
+      "hours_flux_plus_5_nulls": 31.6
+    },
+    "M1 laptop, 6 workers": {
+      "cores": 6,
+      "parallel_efficiency": 1.0,
+      "hours_one_flux_run": 2.0,
+      "hours_flux_plus_5_nulls": 5.3
+    },
+    "Colab CPU (2 vCPU)": {
+      "cores": 2,
+      "parallel_efficiency": 1.0,
+      "hours_one_flux_run": 6.0,
+      "hours_flux_plus_5_nulls": 15.8
+    },
+    "Colab high-RAM CPU (8 vCPU)": {
+      "cores": 8,
+      "parallel_efficiency": 1.0,
+      "hours_one_flux_run": 1.5,
+      "hours_flux_plus_5_nulls": 3.9
+    }
+  }
+}
