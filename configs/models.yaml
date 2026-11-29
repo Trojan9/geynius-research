@@ -1,0 +1,28 @@
+# Fixed before analysis (protocol v1.0 §5). Do not edit without an amendment in docs/protocol/study-protocol.md §12.
+seeds: [0, 1, 2, 3, 4]
+cv: {outer_folds: 5, outer_repeats: 5, inner_folds: 3, stratify_by_event: true}
+learning_curve: {sizes: [25, 50, 100, 200, 400, all], repeats: 20}
+preprocess: {rna_top_var_genes: 5000, pca_components: 50, log_offset: 1}
+min_events_per_cohort: 60
+smallest_effect_of_interest_dC: 0.01
+models:
+  coxnet:
+    l1_ratio: [0.1, 0.5, 0.9, 1.0]
+    alpha_min_ratio: 0.01
+    n_alphas: 50
+  rsf:
+    n_estimators: [500]
+    min_samples_leaf: [5, 15, 30]
+    max_features: ["sqrt", 0.2]
+  deepsurv:
+    hidden: [[64, 32], [128, 64]]
+    dropout: [0.1, 0.3]
+    lr: [1.0e-3, 3.0e-4]
+    weight_decay: [1.0e-4]
+    max_epochs: 300
+    early_stopping_patience: 20
+flux:
+  method_primary: eflux_pfba
+  shuffled_gpr_repeats: 5
+metrics: {primary: harrell_c, secondary: [uno_c, ibs, td_auc_1_3_5y, calibration_slope]}
+multiplicity: {primary: holm, secondary: bh_fdr_0.05}
