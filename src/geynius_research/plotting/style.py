@@ -118,36 +118,76 @@ RC = {
 }
 
 
-def apply() -> None:
-    """Apply the house style globally."""
-    mpl.rcParams.update(RC)
+# Journal profiles. The palette, fonts and layout stay the same; only the sizes the journal
+# requires change. See docs/standards/publication-standards.md for the sources.
+JOURNALS = {
+    # Nature figure guide: 89/183 mm, 5-7 pt, 8 pt bold panel letters, lines 0.25-1 pt, vector main figures.
+    "nature": {"widths": {"single": 89, "onehalf": 120, "double": 183}, "base_pt": 7, "small_pt": 6,
+               "panel_pt": 8, "axis_lw": 0.6, "line_lw": 1.0},
+    # Nature Communications author page: 88/180 mm, lines at least 1 pt.
+    "natcomms": {"widths": {"single": 88, "onehalf": 120, "double": 180}, "base_pt": 7, "small_pt": 6,
+                 "panel_pt": 8, "axis_lw": 1.0, "line_lw": 1.0},
+    # PLOS: 6.68-19.05 cm wide, 8-12 pt text, TIFF/EPS 300-600 dpi.
+    "plos": {"widths": {"single": 83, "onehalf": 132, "double": 173}, "base_pt": 9, "small_pt": 8,
+             "panel_pt": 12, "axis_lw": 0.75, "line_lw": 1.25},
+    # OUP Bioinformatics / Briefings: Nature-like sizing is accepted.
+    "oup": {"widths": {"single": 86, "onehalf": 120, "double": 178}, "base_pt": 7, "small_pt": 6,
+            "panel_pt": 8, "axis_lw": 0.75, "line_lw": 1.0},
+}
+ACTIVE = {"journal": "nature"}
+
+
+def apply(journal: str = "nature") -> None:
+    """Apply the house style globally, sized for a target journal (nature/natcomms/plos/oup)."""
+    j = JOURNALS[journal]
+    ACTIVE["journal"] = journal
+    WIDTHS_MM.update(j["widths"])
+    rc = dict(RC)
+    rc.update({
+        "font.size": j["base_pt"], "axes.titlesize": j["base_pt"], "axes.labelsize": j["base_pt"],
+        "xtick.labelsize": j["small_pt"], "ytick.labelsize": j["small_pt"], "legend.fontsize": j["small_pt"],
+        "axes.linewidth": j["axis_lw"], "xtick.major.width": j["axis_lw"], "ytick.major.width": j["axis_lw"],
+        "lines.linewidth": j["line_lw"],
+    })
+    mpl.rcParams.update(rc)
 
 
 def figure(width: str = "single", height_mm: float = 60, **kwargs):
-    """Create a figure at a journal column width (single/onehalf/double)."""
+    """Create a figure at a journal column width (single/onehalf/double). Max height 170 mm (Nature)."""
     w = WIDTHS_MM[width] * MM
-    return plt.subplots(figsize=(w, height_mm * MM), **kwargs)
+    return plt.subplots(figsize=(w, min(height_mm, 170) * MM), **kwargs)
 
 
 def panel_label(ax, letter: str, x: float = -0.18, y: float = 1.05) -> None:
     """Add a Nature-style bold lower-case panel label (a, b, c...)."""
-    ax.text(x, y, letter.lower(), transform=ax.transAxes, fontsize=8,
+    ax.text(x, y, letter.lower(), transform=ax.transAxes,
+            fontsize=JOURNALS[ACTIVE["journal"]]["panel_pt"],
             fontweight="bold", va="bottom", ha="left")
 
 
 def save(fig, name: str, outdir: str | Path = "results/figures", data=None, meta: dict | None = None):
-    """Export the figure as vector PDF + SVG and 600 dpi TIFF + PNG, plus the source data.
+    """Export a figure in every format we might need, plus its source data.
 
-    Nature-portfolio journals ask for the source data of each figure; we keep it next to the image.
+    - PDF (primary submission file): vector, TrueType-embedded editable text, raster parts at 600 dpi.
+    - SVG: editable in Inkscape for final assembly of multi-panel figures.
+    - TIFF (LZW) + PNG at 600 dpi: for PLOS, Extended Data, slides and the web.
+    - <name>_source_data.csv: Nature Portfolio asks for the source data behind each figure.
+    - <name>_meta.json: journal profile, code version and any extra provenance.
     """
     out = Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
-    for ext in ("pdf", "svg"):
-        fig.savefig(out / f"{name}.{ext}")
+    fig.savefig(out / f"{name}.pdf", dpi=600)
+    fig.savefig(out / f"{name}.svg")
     fig.savefig(out / f"{name}.png", dpi=600)
     fig.savefig(out / f"{name}.tiff", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
     if data is not None:
         data.to_csv(out / f"{name}_source_data.csv", index=False)
-    if meta:
-        (out / f"{name}_meta.json").write_text(json.dumps(meta, indent=2, default=str))
+    info = {"journal_profile": ACTIVE["journal"], **(meta or {})}
+    try:
+        import subprocess
+        info["git_commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
+                                            text=True, check=False).stdout.strip()
+    except OSError:
+        pass
+    (out / f"{name}_meta.json").write_text(json.dumps(info, indent=2, default=str))
     return out / name

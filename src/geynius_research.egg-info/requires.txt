@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib>=3.8
+seaborn
+scipy
+scikit-learn
+pillow

@@ -1,0 +1,5 @@
+{
+  "journal_profile": "nature",
+  "script": "scripts/make_palette_sheet.py",
+  "git_commit": "2ab3385"
+}

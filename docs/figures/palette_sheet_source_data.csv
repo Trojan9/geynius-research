@@ -1,0 +1,15 @@
+name,hex,set
+blue,#0072B2,categorical
+orange,#E69F00,categorical
+green,#009E73,categorical
+vermillion,#D55E00,categorical
+sky,#56B4E9,categorical
+purple,#CC79A7,categorical
+yellow,#F0E442,categorical
+charcoal,#333333,categorical
+dna,#0072B2,modality
+rna,#009E73,modality
+protein_metabolite,#E69F00,modality
+imaging,#CC79A7,modality
+clinical,#56B4E9,modality
+model_output,#D55E00,modality
