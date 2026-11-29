@@ -32,10 +32,38 @@ CATEGORICAL = {
     "vermillion": "#D55E00",
     "sky": "#56B4E9",
     "purple": "#CC79A7",
-    "yellow": "#F0E442",
-    "grey": "#7F7F7F",
+    "yellow": "#F0E442",  # fills only: 1.3:1 contrast on white, never lines or text
+    "charcoal": "#333333",  # not mid-grey: #7F7F7F vs green falls to dE~10 under deuteranopia
 }
 CYCLE = list(CATEGORICAL.values())
+
+# Data-type colours for pipeline schematics (see docs/figures/house-style.md section 4.2).
+# A data type keeps its hue in Fig 1 and in every plot after it.
+MODALITY = {
+    "dna": CATEGORICAL["blue"],
+    "rna": CATEGORICAL["green"],
+    "protein_metabolite": CATEGORICAL["orange"],
+    "imaging": CATEGORICAL["purple"],
+    "clinical": CATEGORICAL["sky"],
+    "model_output": CATEGORICAL["vermillion"],
+}
+
+# Neutrals for schematic machinery (banners, tiles, pills, model blocks).
+NEUTRAL = {
+    "ink": "#222222",
+    "banner": "#EDEEEF",
+    "tile": "#F7F7F7",
+    "block": "#E3E4E6",
+    "pill": "#7A7A7A",
+    "rule": "#E6E6E6",
+    "ns": "#BDBDBD",
+}
+
+
+def tint(hex_colour: str, amount: float) -> str:
+    """Mix a colour with white. amount=0.2 gives a 20% tint for schematic fills."""
+    rgb = [int(hex_colour[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(c + (255 - c) * (1 - amount)):02X}" for c in rgb)
 
 # Semantic colours used in pipeline schematics and in plots.
 SEMANTIC = {
