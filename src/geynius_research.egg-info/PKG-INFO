@@ -9,3 +9,13 @@ Requires-Dist: seaborn
 Requires-Dist: scipy
 Requires-Dist: scikit-learn
 Requires-Dist: pillow
+Requires-Dist: pyyaml
+Requires-Dist: lifelines
+Requires-Dist: scikit-survival
+Requires-Dist: cobra
+Requires-Dist: highspy
+Requires-Dist: osqp
+Requires-Dist: pyarrow
+Requires-Dist: statsmodels
+Requires-Dist: requests
+Requires-Dist: openpyxl

@@ -73,9 +73,9 @@ class FluxConfig:
     medium: str | None = "hams"
     or_rule: str = "max"
     null_seed: int | None = None
-    eflux_transform: str = "linear"
+    eflux_transform: str = "log1p"   # amendment A6
     eflux_quantile: float = 0.99
-    eflux_floor: float = 0.0
+    eflux_floor: float = 0.01   # amendment A6: smallest floor giving growth in >=95% of a label-free calibration set
     pfba_fraction: float = 1.0
     gimme_percentile: float = 25.0
     gimme_fraction: float = 0.9

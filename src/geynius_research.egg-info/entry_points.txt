@@ -1,0 +1,2 @@
+[console_scripts]
+geynius-flux = geynius_flux.cli:main

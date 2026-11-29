@@ -5,3 +5,13 @@ seaborn
 scipy
 scikit-learn
 pillow
+pyyaml
+lifelines
+scikit-survival
+cobra
+highspy
+osqp
+pyarrow
+statsmodels
+requests
+openpyxl

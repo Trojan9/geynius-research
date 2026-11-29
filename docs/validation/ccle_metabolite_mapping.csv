@@ -1,0 +1,226 @@
+measured,status,parts,model_ids
+2-aminoadipate,matched,2-aminoadipate->L-2-aminoadipate (L-prefix),MAM02322
+3-phosphoglycerate,matched,3-phosphoglycerate->3-phospho-D-glycerate (synonym),MAM00913
+alpha-glycerophosphate,matched,alpha-glycerophosphate->sn-glycerol-3-phosphate (synonym),MAM02914
+4-pyridoxate,matched,4-pyridoxate->4-pyridoxate (exact),MAM01033
+aconitate,matched,aconitate->cis-aconitate (synonym),MAM01580
+adenine,matched,adenine->adenine (exact),MAM01279
+adipate,unmatched,,
+alpha-ketoglutarate,matched,alpha-ketoglutarate->AKG (synonym),MAM01306
+AMP,matched,AMP->AMP (exact),MAM01334
+citrate,matched,citrate->citrate (exact),MAM01587
+isocitrate,matched,isocitrate->isocitrate (exact),MAM02183
+CMP,matched,CMP->CMP (exact),MAM01590
+cystathionine,matched,cystathionine->L-cystathionine (L-prefix),MAM02349
+cytidine,matched,cytidine->cytidine (exact),MAM01630
+dCMP,matched,dCMP->dCMP (exact),MAM01644
+DHAP/glyceraldehyde 3P,matched,DHAP->DHAP (exact); glyceraldehyde 3P->D-glyceraldehyde 3-phosphate (synonym),MAM01690;MAM01939
+erythrose-4-phosphate,matched,erythrose-4-phosphate->erythrose-4-phosphate (exact),MAM01785
+F1P/F6P/G1P/G6P,matched,F1P->F1P (exact); F6P->F6P (exact); G1P->G1P (exact); G6P->G6P (exact),MAM01842;MAM01845;MAM01967;MAM01968
+hexoses (HILIC neg),unmatched,,
+fumarate/maleate/alpha-ketoisovalerate,matched,fumarate->fumarate (exact),MAM01862
+glucuronate,matched,glucuronate->glucuronate (exact),MAM01973
+glutathione oxidized,matched,glutathione oxidized->GSSG (synonym),MAM02027
+glutathione reduced,matched,glutathione reduced->GSH (synonym),MAM02026
+GMP,matched,GMP->GMP (exact),MAM02016
+guanosine,matched,guanosine->guanosine (exact),MAM02038
+hippurate,matched,hippurate->hippurate (exact),MAM02123
+hypoxanthine,matched,hypoxanthine->hypoxanthine (exact),MAM02159
+inosine,matched,inosine->inosine (exact),MAM02170
+kynurenine,matched,kynurenine->kynurenine (exact),MAM02319
+lactate,matched,lactate->L-lactate (synonym),MAM02403
+lactose,matched,lactose->lactose (exact),MAM02332
+malate,matched,malate->malate (exact),MAM02439
+NAD,matched,NAD->NAD (exact),MAM02552
+NADP,matched,NADP->NADP (exact),MAM02554
+oxalate,matched,oxalate->oxalate (exact),MAM02661
+pantothenate,matched,pantothenate->pantothenate (exact),MAM02680
+PEP,matched,PEP->PEP (exact),MAM02696
+ribose-5-P/ribulose5-P,matched,ribose-5-P->ribose-5-phosphate (synonym); ribulose5-P->ribulose-5-phosphate (synonym),MAM02845;MAM02846
+sorbitol,unmatched,,
+succinate/methylmalonate,matched,succinate->succinate (exact); methylmalonate->methylmalonate (exact),MAM02479;MAM02943
+sucrose,matched,sucrose->sucrose (exact),MAM02945
+thymine,matched,thymine->thymine (exact),MAM02997
+UMP,matched,UMP->UMP (exact),MAM03114
+UDP-galactose/UDP-glucose,matched,UDP-galactose->UDP-galactose (exact); UDP-glucose->UDP-glucose (exact),MAM03107;MAM03108
+uracil,matched,uracil->uracil (exact),MAM03118
+urate,matched,urate->urate (exact),MAM03120
+uridine,matched,uridine->uridine (exact),MAM03123
+xanthine,matched,xanthine->xanthine (exact),MAM03148
+taurocholate,matched,taurocholate->taurocholate (exact),MAM02963
+glycodeoxycholate/glycochenodeoxycholate,matched,glycodeoxycholate->glycodeoxycholate (exact); glycochenodeoxycholate->glycochenodeoxycholate (exact),MAM01987;MAM01989
+taurodeoxycholate/taurochenodeoxycholate,matched,taurodeoxycholate->taurodeoxycholate (exact); taurochenodeoxycholate->taurochenodeoxycholate (exact),MAM02962;MAM02964
+phosphocreatine,matched,phosphocreatine->creatine-phosphate (synonym),MAM01620
+3-methyladipate/pimelate,unmatched,,
+6-phosphogluconate,matched,6-phosphogluconate->6-phospho-D-gluconate (synonym),MAM01169
+alpha-hydroxybutyrate,matched,alpha-hydroxybutyrate->2-hydroxybutyrate (synonym),MAM00648
+2-hydroxyglutarate,matched,2-hydroxyglutarate->(S)-2-hydroxyglutarate (synonym),MAM03188
+inositol,matched,inositol->inositol (exact),MAM02171
+malondialdehyde,unmatched,,
+glycine,matched,glycine->glycine (exact),MAM01986
+alanine,matched,alanine->alanine (exact),MAM01307
+serine,matched,serine->serine (exact),MAM02896
+threonine,matched,threonine->threonine (exact),MAM02993
+methionine,matched,methionine->methionine (exact),MAM02471
+aspartate,matched,aspartate->aspartate (exact),MAM01370
+glutamate,matched,glutamate->glutamate (exact),MAM01974
+asparagine,matched,asparagine->asparagine (exact),MAM01369
+glutamine,matched,glutamine->glutamine (exact),MAM01975
+histidine,matched,histidine->histidine (exact),MAM02125
+arginine,matched,arginine->arginine (exact),MAM01365
+lysine,matched,lysine->lysine (exact),MAM02426
+valine,matched,valine->valine (exact),MAM03135
+leucine,matched,leucine->leucine (exact),MAM02360
+isoleucine,matched,isoleucine->isoleucine (exact),MAM02184
+phenylalanine,matched,phenylalanine->phenylalanine (exact),MAM02724
+tyrosine,matched,tyrosine->tyrosine (exact),MAM03101
+tryptophan,matched,tryptophan->tryptophan (exact),MAM03089
+proline,matched,proline->proline (exact),MAM02770
+cis/trans-hydroxyproline,unmatched,,
+ornithine,matched,ornithine->ornithine (exact),MAM02658
+citrulline,matched,citrulline->citrulline (exact),MAM01588
+taurine,matched,taurine->taurine (exact),MAM02961
+5-HIAA,matched,5-HIAA->5-hydroxyindoleacetate (synonym),MAM01103
+serotonin,matched,serotonin->serotonin (exact),MAM02897
+GABA,matched,GABA->4-aminobutyrate (synonym),MAM00970
+acetylglycine,matched,acetylglycine->acetylglycine (exact),MAM03397
+dimethylglycine,matched,dimethylglycine->dimethylglycine (exact),MAM01708
+homocysteine,matched,homocysteine->homocysteine (exact),MAM02133
+SDMA/ADMA,unmatched,,
+NMMA,unmatched,,
+allantoin,matched,allantoin->allantoin (exact),MAM01313
+anthranilic acid,matched,anthranilic acid->anthranilate (synonym),MAM01342
+kynurenic acid,unmatched,,
+5-adenosylhomocysteine,unmatched,,
+carnosine,matched,carnosine->carnosine (exact),MAM01423
+N-carbamoyl-beta-alanine,unmatched,,
+thiamine,unmatched,,
+niacinamide,matched,niacinamide->nicotinamide (synonym),MAM02583
+betaine,matched,betaine->betaine (exact),MAM01393
+choline,matched,choline->choline (exact),MAM01513
+alpha-glycerophosphocholine,unmatched,,
+acetylcholine,matched,acetylcholine->acetylcholine (exact),MAM01260
+creatine,matched,creatine->creatine (exact),MAM01619
+creatinine,matched,creatinine->creatinine (exact),MAM01621
+thyroxine,matched,thyroxine->thyroxine (exact),MAM02998
+trimethylamine-N-oxide,matched,trimethylamine-N-oxide->trimethylamine-N-oxide (exact),MAM03054
+hexoses (HILIC pos),unmatched,,
+adenosine,matched,adenosine->adenosine (exact),MAM01280
+thymidine,matched,thymidine->thymidine (exact),MAM02996
+xanthosine,matched,xanthosine->xanthosine (exact),MAM03149
+2-deoxyadenosine,matched,2-deoxyadenosine->deoxyadenosine (synonym),MAM01666
+2-deoxycytidine,matched,2-deoxycytidine->deoxycytidine (synonym),MAM01668
+cAMP,matched,cAMP->cAMP (exact),MAM01419
+cotinine,unmatched,,
+pipecolic acid,matched,pipecolic acid->L-pipecolate (synonym),MAM02413
+pyroglutamic acid,matched,pyroglutamic acid->5-oxoproline (synonym),MAM01127
+1-methylnicotinamide,matched,1-methylnicotinamide->1-methylnicotinamide (exact),MAM00536
+butyrobetaine,matched,butyrobetaine->gamma-butyrobetaine (synonym),MAM01922
+putrescine,matched,putrescine->putrescine (exact),MAM02812
+methionine sulfoxide,unmatched,,
+carnitine,excluded_lipid,,
+acetylcarnitine,matched,acetylcarnitine->O-acetylcarnitine (synonym),MAM02634
+propionylcarnitine,excluded_lipid,,
+malonylcarnitine,excluded_lipid,,
+butyrylcarnitine/isobutyrylcarnitine,excluded_lipid,,
+valerylcarnitine/isovalerylcarnitine/2-methylbutyroylcarnitine,excluded_lipid,,
+hexanoylcarnitine,excluded_lipid,,
+heptanoylcarnitine,excluded_lipid,,
+lauroylcarnitine,excluded_lipid,,
+myristoylcarnitine,excluded_lipid,,
+palmitoylcarnitine,excluded_lipid,,
+stearoylcarnitine,excluded_lipid,,
+oleylcarnitine,excluded_lipid,,
+arachidonyl_carnitine,excluded_lipid,,
+sarcosine,matched,sarcosine->sarcosine (exact),MAM02880
+beta-alanine,matched,beta-alanine->beta-alanine (exact),MAM01383
+anserine,unmatched,,
+C14:0 LPC,excluded_lipid,,
+C16:1 LPC,excluded_lipid,,
+C16:0 LPC,excluded_lipid,,
+C18:2 LPC,excluded_lipid,,
+C18:1 LPC,excluded_lipid,,
+C18:0 LPC,excluded_lipid,,
+C20:4 LPC,excluded_lipid,,
+C20:3 LPC,excluded_lipid,,
+C22:6 LPC,excluded_lipid,,
+C16:0 LPE,excluded_lipid,,
+C18:1 LPE,excluded_lipid,,
+C18:0 LPE,excluded_lipid,,
+C20:4 LPE,excluded_lipid,,
+C22:6 LPE,excluded_lipid,,
+C32:2 PC,excluded_lipid,,
+C32:1 PC,excluded_lipid,,
+C32:0 PC,excluded_lipid,,
+C34:4 PC,excluded_lipid,,
+C34:3 PC,excluded_lipid,,
+C34:2 PC,excluded_lipid,,
+C34:1 PC,excluded_lipid,,
+C36:4 PC-A,excluded_lipid,,
+C36:4 PC-B,excluded_lipid,,
+C36:3 PC,excluded_lipid,,
+C36:2 PC,excluded_lipid,,
+C36:1 PC,excluded_lipid,,
+C38:6 PC,excluded_lipid,,
+C38:5 PC,excluded_lipid,,
+C38:4 PC,excluded_lipid,,
+C38:2 PC,excluded_lipid,,
+C40:6 PC,excluded_lipid,,
+C14:0 SM,excluded_lipid,,
+C16:1 SM,excluded_lipid,,
+C16:0 SM,excluded_lipid,,
+C18:2 SM,excluded_lipid,,
+C18:1 SM,excluded_lipid,,
+C18:0 SM,excluded_lipid,,
+C22:1 SM,excluded_lipid,,
+C22:0 SM,excluded_lipid,,
+C24:1 SM,excluded_lipid,,
+C24:0 SM,excluded_lipid,,
+C34:2 DAG,excluded_lipid,,
+C34:1 DAG,excluded_lipid,,
+C36:2 DAG,excluded_lipid,,
+C36:1 DAG,excluded_lipid,,
+C14:0 CE,excluded_lipid,,
+C16:1 CE,excluded_lipid,,
+C16:0 CE,excluded_lipid,,
+C18:3 CE,excluded_lipid,,
+C18:2 CE,excluded_lipid,,
+C18:1 CE,excluded_lipid,,
+C18:0 CE,excluded_lipid,,
+C20:5 CE,excluded_lipid,,
+C20:4 CE,excluded_lipid,,
+C20:3 CE,excluded_lipid,,
+C22:6 CE,excluded_lipid,,
+C46:2 TAG,excluded_lipid,,
+C46:1 TAG,excluded_lipid,,
+C46:0 TAG,excluded_lipid,,
+C48:3 TAG,excluded_lipid,,
+C48:2 TAG,excluded_lipid,,
+C48:1 TAG,excluded_lipid,,
+C48:0 TAG,excluded_lipid,,
+C50:3 TAG,excluded_lipid,,
+C50:2 TAG,excluded_lipid,,
+C50:1 TAG,excluded_lipid,,
+C50:0 TAG,excluded_lipid,,
+C52:5 TAG,excluded_lipid,,
+C52:4 TAG,excluded_lipid,,
+C52:3 TAG,excluded_lipid,,
+C52:2 TAG,excluded_lipid,,
+C52:1 TAG,excluded_lipid,,
+C54:7 TAG,excluded_lipid,,
+C54:6 TAG,excluded_lipid,,
+C54:5 TAG,excluded_lipid,,
+C54:4 TAG,excluded_lipid,,
+C54:3 TAG,excluded_lipid,,
+C54:2 TAG,excluded_lipid,,
+C54:1 TAG,excluded_lipid,,
+C56:8 TAG,excluded_lipid,,
+C56:7 TAG,excluded_lipid,,
+C56:6 TAG,excluded_lipid,,
+C56:5 TAG,excluded_lipid,,
+C56:4 TAG,excluded_lipid,,
+C56:3 TAG,excluded_lipid,,
+C56:2 TAG,excluded_lipid,,
+C58:8 TAG,excluded_lipid,,
+C58:7 TAG,excluded_lipid,,
+C58:6 TAG,excluded_lipid,,

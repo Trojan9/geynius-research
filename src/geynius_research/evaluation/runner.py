@@ -70,7 +70,7 @@ def _clin_features(clin: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_cohort(dataset: str, cohort: str, blocks: set[str], flux0_variant: str | None = None,
-                emb_file: str = "emb", by: str = "cohort") -> tuple[pd.DataFrame, np.ndarray]:
+                emb_file: str = "emb", by: str = "cohort", flux_file: str = "flux") -> tuple[pd.DataFrame, np.ndarray]:
     """Assemble the prefixed feature table for one cohort (by='cohort') or for every external sample
     mapped to a TCGA cohort (by='train_cohort'). Columns that are all-missing or constant are dropped."""
     data, _ = paths()
@@ -84,6 +84,8 @@ def load_cohort(dataset: str, cohort: str, blocks: set[str], flux0_variant: str 
             f = data / "features" / dataset / f"{flux0_variant}.parquet"
         elif b == "emb":
             f = data / "features" / dataset / f"{emb_file}.parquet"
+        elif b == "flux":
+            f = data / "features" / dataset / f"{flux_file}.parquet"
         else:
             f = data / "features" / dataset / f"{BLOCK_FILES[b]}.parquet"
         blk = _read_block(f).reindex(ids)
@@ -109,7 +111,10 @@ def common_ids(dataset: str, ids) -> pd.Index:
         if status.exists():  # flux blocks: drop samples whose LP was not optimal (stored as NaN rows)
             st = pd.read_parquet(status)
             st.index = st.index.astype(str)
-            idx = st.index[st["status"].astype(str).str.lower().eq("optimal")]
+            ok = st["status"].astype(str).str.lower().eq("optimal")
+            if "objective" in st:  # amendment A6: zero-growth solutions give degenerate all-zero fluxes
+                ok &= st["objective"].astype(float) > 1e-9
+            idx = st.index[ok]
         else:
             idx = pd.read_parquet(fp, columns=[]).index.astype(str)
         keep = keep.intersection(idx)
@@ -122,17 +127,20 @@ def _ey(dataset: str, cohort: str, ids):
 
 
 def _variants(arm: str, cfg: dict):
-    """(variant name, flux0 file, emb file, pca components) for an arm."""
+    """(variant name, flux0 file, emb file, pca components, flux file) for an arm."""
     out = []
     pcs = cfg["preprocess"]["pca_components"]
-    flux0 = [f"flux0_s{k}" for k in range(cfg["flux"]["shuffled_gpr_repeats"])] if "flux0" in models.ARMS[arm] else [None]
+    blocks = models.ARMS[arm]
+    flux0 = [f"flux0_s{k}" for k in range(cfg["flux"]["shuffled_gpr_repeats"])] if "flux0" in blocks else [None]
     for f0 in flux0:
-        out.append(("primary" if f0 is None else f0, f0, "emb", pcs))
-    if cfg.get("sensitivity_no_pca") and set(models.ARMS[arm]) & models.PCA_BLOCKS:
+        out.append(("primary" if f0 is None else f0, f0, "emb", pcs, "flux"))
+    if cfg.get("sensitivity_no_pca") and set(blocks) & models.PCA_BLOCKS:
         for f0 in flux0:
-            out.append(("nopca" if f0 is None else f"nopca_{f0}", f0, "emb", None))
-    if "emb" in models.ARMS[arm]:
-        out.append(("emb2", flux0[0], "emb2", pcs))
+            out.append(("nopca" if f0 is None else f"nopca_{f0}", f0, "emb", None, "flux"))
+    if "emb" in blocks:
+        out.append(("emb2", flux0[0], "emb2", pcs, "flux"))
+    if "flux" in blocks:  # amendment A6 sensitivity: linear E-Flux
+        out.append(("flux_lin", None, "emb", pcs, "flux_lin"))
     return out
 
 
@@ -156,16 +164,17 @@ def run_cohort(dataset: str, cohort: str, arms=None, cfg_path="configs/models.ya
         splits.save_splits(sp, f"{dataset}_{cohort}", res / "splits")
 
     for arm in arms:
-        for variant, f0, emb_file, pcs in _variants(arm, cfg):
+        for variant, f0, emb_file, pcs, flux_file in _variants(arm, cfg):
             out = outdir / f"{dataset}__{cohort}__{arm}__{variant}.parquet"
             if out.exists():
                 continue
-            emb2 = (Path(paths()[0]) / "features" / dataset / "emb2.parquet")
-            if emb_file == "emb2" and not emb2.exists():
-                log.info("skip %s %s %s: no secondary embedding", cohort, arm, variant)
+            fdir = Path(paths()[0]) / "features" / dataset
+            if (emb_file == "emb2" and not (fdir / "emb2.parquet").exists()) or \
+                    (flux_file != "flux" and not (fdir / f"{flux_file}.parquet").exists()):
+                log.info("skip %s %s %s: sensitivity block not available", cohort, arm, variant)
                 continue
             t0 = time.time()
-            X, y = load_cohort(dataset, cohort, set(models.ARMS[arm]), f0, emb_file)
+            X, y = load_cohort(dataset, cohort, set(models.ARMS[arm]), f0, emb_file, flux_file=flux_file)
             cfg_v = {**cfg, "preprocess": {**cfg["preprocess"], "pca_components": pcs}}
             rows = []
             X = X.loc[X.index.intersection(pd.Index(sp["sample_id"].unique()))]
@@ -224,8 +233,17 @@ def run_learning_curve(dataset: str, cohort: str, cfg_path="configs/models.yaml"
             log.info("LC %s %s %s n=%s done", dataset, cohort, arm, size)
 
 
+def _dataset_z(X: pd.DataFrame) -> pd.DataFrame:
+    """Z-score every non-clinical column within one dataset (uses no outcome information)."""
+    X = X.copy()
+    cols = [c for c in X.columns if not c.startswith("clin__")]
+    mu, sd = X[cols].mean(), X[cols].std(ddof=0).replace(0, 1)
+    X[cols] = (X[cols] - mu) / sd
+    return X
+
+
 def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="configs/models.yaml",
-                 train_dataset: str = "tcga"):
+                 train_dataset: str = "tcga", harmonise: bool = True):
     """Q4 external validation (protocol §6): fit on the whole TCGA cohort (patients in its CV splits),
     tune by inner CV, predict once on every external sample mapped to that cohort. No retraining or
     recalibration on external data. Feature columns are aligned to training; genes missing externally
@@ -238,10 +256,11 @@ def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="confi
     sp = pd.read_csv(res / "splits" / f"{train_dataset}_{train_cohort}.csv", dtype={"sample_id": str})
     train_ids = pd.Index(sp["sample_id"].unique())
     for arm in arms:
-        for variant, f0, emb_file, pcs in _variants(arm, cfg):
-            if variant.startswith("nopca") or emb_file == "emb2":
+        for variant, f0, emb_file, pcs, flux_file in _variants(arm, cfg):
+            if variant.startswith("nopca") or emb_file == "emb2" or flux_file != "flux":
                 continue  # external validation is run for the primary specification only
-            out = outdir / f"{ext_dataset}__{train_cohort}__{arm}__{variant}.parquet"
+            tag = variant if harmonise else f"{variant}_noharm"
+            out = outdir / f"{ext_dataset}__{train_cohort}__{arm}__{tag}.parquet"
             if out.exists():
                 continue
             Xtr, ytr = load_cohort(train_dataset, train_cohort, set(models.ARMS[arm]), f0, emb_file)
@@ -249,6 +268,8 @@ def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="confi
             ytr = metrics.to_surv(*_ey(train_dataset, train_cohort, Xtr.index))
             Xte, yte = load_cohort(ext_dataset, train_cohort, set(models.ARMS[arm]), f0, emb_file, by="train_cohort")
             Xte = Xte.reindex(columns=Xtr.columns)
+            if harmonise:  # amendment A5: label-free per-dataset z-scoring of omics features (not clinical)
+                Xtr, Xte = _dataset_z(Xtr), _dataset_z(Xte)
             # fraction of each training block's features entirely absent in the external data
             missing = {b: float(Xte.filter(regex=rf"^{b}__").isna().all().mean())
                        for b in models.ARMS[arm] if Xtr.filter(regex=rf"^{b}__").shape[1]}
@@ -259,7 +280,7 @@ def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="confi
             for ext_cohort, idx in clin.groupby("cohort").indices.items():
                 e, t, r = yte["event"][idx], yte["time"][idx], risk[idx]
                 row = {"ext_dataset": ext_dataset, "ext_cohort": ext_cohort, "train_cohort": train_cohort,
-                       "arm": arm, "variant": variant, "n_train": len(Xtr), "n_test": len(idx),
+                       "arm": arm, "variant": tag, "harmonised": harmonise, "n_train": len(Xtr), "n_test": len(idx),
                        "events_test": int(e.sum()), "harrell_c": metrics.harrell_c(e, t, r),
                        "missing_feature_frac": json.dumps(missing), "params": json.dumps(params, default=str)}
                 try:
