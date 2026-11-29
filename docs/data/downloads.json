@@ -1,0 +1,500 @@
+{
+  "ccle_metabolomics_li2019": {
+    "accessed": "2026-11-29",
+    "bytes": 25133786,
+    "file": "data/raw/ccle/li2019_nat_med_supp_table1.xlsx",
+    "note": "Li et al. Nat Med 2019 Supplementary Table 1",
+    "sha256": "214a31514d813687c2c7b0786c0c57e8c6fc9aaafc3a160418c06774a73f3fea",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-019-0404-8/MediaObjects/41591_2019_404_MOESM2_ESM.xlsx"
+  },
+  "cptac_BRCA_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 7369,
+    "file": "data/raw/cptac/BRCA_meta.txt",
+    "sha256": "16d00a3022fbafa9d29e74c0ee689ae63279911f04aeef2d21344ed51a0a5cb7",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/BRCA/BRCA_meta.txt"
+  },
+  "cptac_BRCA_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2444,
+    "file": "data/raw/cptac/BRCA_survival.txt",
+    "sha256": "5fbd6f8e00efb747f3a0c8b98415ab77914f65e086f0db11bf14d2c2ea90dc30",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/BRCA/BRCA_survival.txt"
+  },
+  "cptac_CCRCC_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 10979,
+    "file": "data/raw/cptac/CCRCC_meta.txt",
+    "sha256": "c332231f3cbd204094236dfd302977e70bbdddcf0049e862b60dd10244d04dae",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/CCRCC/CCRCC_meta.txt"
+  },
+  "cptac_CCRCC_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2365,
+    "file": "data/raw/cptac/CCRCC_survival.txt",
+    "sha256": "79a02dd8f4bea4a5246d26c5d1433d4289961b34461f914ba305d1ec3bce9120",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/CCRCC/CCRCC_survival.txt"
+  },
+  "cptac_COAD_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 11672,
+    "file": "data/raw/cptac/COAD_meta.txt",
+    "sha256": "5242103f57fb5d919ab7e228dd36c97b669915d6bee88ae1e5a43c3aa270295e",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/COAD/COAD_meta.txt"
+  },
+  "cptac_COAD_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2196,
+    "file": "data/raw/cptac/COAD_survival.txt",
+    "sha256": "42cb95dde9c4f67fd2cb33d30c86de0a3483bd9bec8f69ca024e44d514f51acb",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/COAD/COAD_survival.txt"
+  },
+  "cptac_GBM_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 6809,
+    "file": "data/raw/cptac/GBM_meta.txt",
+    "sha256": "6617ef2f9010acec1eba09a765ca3e35e4ba2ea7ba75ba9e8734ed9ad94feecc",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/GBM/GBM_meta.txt"
+  },
+  "cptac_GBM_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2206,
+    "file": "data/raw/cptac/GBM_survival.txt",
+    "sha256": "92db5ea227ada51cecf14d9f3f8a79cb99489d30ac05e0cc071d1461ca6e659c",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/GBM/GBM_survival.txt"
+  },
+  "cptac_HNSCC_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 12087,
+    "file": "data/raw/cptac/HNSCC_meta.txt",
+    "sha256": "3c9e32ff8b51b4a22f967ca753185e01d79f69d860f9530f5587314bd06c80ac",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/HNSCC/HNSCC_meta.txt"
+  },
+  "cptac_HNSCC_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2476,
+    "file": "data/raw/cptac/HNSCC_survival.txt",
+    "sha256": "fad996eb4d0744421b47bbda1b993b1430e917c78995b41f2f21e6ec7576a2c7",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/HNSCC/HNSCC_survival.txt"
+  },
+  "cptac_LSCC_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 12051,
+    "file": "data/raw/cptac/LSCC_meta.txt",
+    "sha256": "6c334bbd8c9c4acfc94709a7fea5fd0181efa0881cee8ce1793085a5281a9d99",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/LSCC/LSCC_meta.txt"
+  },
+  "cptac_LSCC_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2471,
+    "file": "data/raw/cptac/LSCC_survival.txt",
+    "sha256": "58561010e511669bb8f5484f51aaad50862454c57de12a8f9ab02c73b31edc75",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/LSCC/LSCC_survival.txt"
+  },
+  "cptac_LUAD_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 12232,
+    "file": "data/raw/cptac/LUAD_meta.txt",
+    "sha256": "f9facf713af130ad097c56794f1fbc9107334e02ad9bf0df3958b40d68b6af10",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/LUAD/LUAD_meta.txt"
+  },
+  "cptac_LUAD_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2485,
+    "file": "data/raw/cptac/LUAD_survival.txt",
+    "sha256": "ec420eae54ddc38eb4edc2b9ec5522f066f28f8e37675dde9394f59518de3080",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/LUAD/LUAD_survival.txt"
+  },
+  "cptac_OV_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 6029,
+    "file": "data/raw/cptac/OV_meta.txt",
+    "sha256": "ab6b3bb70460c682492a98f7620cbbeda61baab6e4d8bc1e25d19c0580390123",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/OV/OV_meta.txt"
+  },
+  "cptac_OV_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 1689,
+    "file": "data/raw/cptac/OV_survival.txt",
+    "sha256": "b1f5907fafb1594e39c6e3b196dfa791c3b8086ce0a9c6e4c93ad724553d3bb8",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/OV/OV_survival.txt"
+  },
+  "cptac_PDAC_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 11358,
+    "file": "data/raw/cptac/PDAC_meta.txt",
+    "sha256": "ce53f0acf92cbbbf165c8c27425c27b7b6de301c2e95279eaf124c37a2316d33",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/PDAC/PDAC_meta.txt"
+  },
+  "cptac_PDAC_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2340,
+    "file": "data/raw/cptac/PDAC_survival.txt",
+    "sha256": "d953102e92d1cd8749d47b85fba99ad6fe67ff70737edf5bbbbe945033510ed4",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/PDAC/PDAC_survival.txt"
+  },
+  "cptac_UCEC_meta": {
+    "accessed": "2026-11-29",
+    "bytes": 13972,
+    "file": "data/raw/cptac/UCEC_meta.txt",
+    "sha256": "4058a8420129dd37f4d9035e1d87beb70a800ce9cb42754f74e7ad3d35f3020b",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/UCEC/UCEC_meta.txt"
+  },
+  "cptac_UCEC_survival": {
+    "accessed": "2026-11-29",
+    "bytes": 2212,
+    "file": "data/raw/cptac/UCEC_survival.txt",
+    "sha256": "2f5b5396a65d86a057275abf8f8ec9c3b3d6cd721179f705f8c19b74a19f4088",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/UCEC/UCEC_survival.txt"
+  },
+  "cptac_gbm_proteome": {
+    "accessed": "2026-11-29",
+    "bytes": 18033471,
+    "file": "data/raw/cptac_gbm/GBM_proteomics_gene_abundance_log2_reference_intensity_normalized_Tumor.txt",
+    "note": "CPTAC pan-cancer data freeze v1.2 (LinkedOmics), GBM tumour proteome",
+    "sha256": "d7393915eb8ec10c1c48bea03d78cd9ee2a3477f7bb4b93f808ffade03c2f01b",
+    "url": "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/GBM/GBM_proteomics_gene_abundance_log2_reference_intensity_normalized_Tumor.txt"
+  },
+  "cptac_gdc_file_manifest": {
+    "accessed": "2026-11-29",
+    "bytes": 204032,
+    "file": "cptac_gdc_files.csv",
+    "note": "list of GDC file_ids + md5 used; each file md5-verified on download",
+    "sha256": "d533c8d0962e3bc14b8ba03ed33897fb9042d00b89e171136b827ca267d86dc5",
+    "url": "https://api.gdc.cancer.gov/files (CPTAC-2/3 STAR - Counts, tumour)"
+  },
+  "depmap24q4_CRISPRGeneEffect.csv": {
+    "accessed": "2026-11-29",
+    "bytes": 428678699,
+    "file": "data/raw/depmap/CRISPRGeneEffect.csv",
+    "note": "DepMap Public 24Q4, figshare article 27993248",
+    "sha256": "3d8f3ec6dbf2db7ff834b79b508622ec0b226f3518003fe96ecf5a4fcf167e3b",
+    "url": "https://ndownloader.figshare.com/files/51064667"
+  },
+  "depmap24q4_Model.csv": {
+    "accessed": "2026-11-29",
+    "bytes": 645696,
+    "file": "data/raw/depmap/Model.csv",
+    "note": "DepMap Public 24Q4, figshare article 27993248",
+    "sha256": "b7a0c1385e6cef30132b56aff61f1261d11e3f490490b355c430d32ee0dbdcfa",
+    "url": "https://ndownloader.figshare.com/files/51065297"
+  },
+  "depmap24q4_OmicsExpressionProteinCodingGenesTPMLogp1.csv": {
+    "accessed": "2026-11-29",
+    "bytes": 506628654,
+    "file": "data/raw/depmap/OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+    "note": "DepMap Public 24Q4, figshare article 27993248",
+    "sha256": "2a71dc94110efcc0221eae821bb93a9f03b54bea16f005818911a09d33383d56",
+    "url": "https://ndownloader.figshare.com/files/51065489"
+  },
+  "gencode_v36_gtf": {
+    "accessed": "2026-11-29",
+    "bytes": 44507458,
+    "file": "data/raw/reference/gencode.v36.annotation.gtf.gz",
+    "sha256": "81359865bab048361cbeaf91c9441aac4c700b63978e6691d579d78bf2322d30",
+    "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.annotation.gtf.gz"
+  },
+  "hgnc_complete_set": {
+    "accessed": "2026-11-29",
+    "bytes": 17037207,
+    "file": "data/raw/reference/hgnc_complete_set.txt",
+    "sha256": "46b83736ec351f15e22331575dce2f08416c5233765b26a08c65e6b42e56b651",
+    "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+  },
+  "metabric_data_clinical_patient.txt": {
+    "accessed": "2026-11-29",
+    "bytes": 408387,
+    "file": "data/raw/metabric/data_clinical_patient.txt",
+    "note": "cBioPortal datahub commit 1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f",
+    "sha256": "2a6bbadc6e4b2b07c0505559d438da959fc5c9aba55c7194abc394e2d6454995",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f/public/brca_metabric/data_clinical_patient.txt"
+  },
+  "metabric_data_clinical_sample.txt": {
+    "accessed": "2026-11-29",
+    "bytes": 299020,
+    "file": "data/raw/metabric/data_clinical_sample.txt",
+    "note": "cBioPortal datahub commit 1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f",
+    "sha256": "9a2291e065e2a0a5337b4eaeb09836e70b1bc3e1ed17714a013b53515697e6dc",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f/public/brca_metabric/data_clinical_sample.txt"
+  },
+  "metabric_data_mrna_illumina_microarray.txt": {
+    "accessed": "2026-11-29",
+    "bytes": 689254846,
+    "file": "data/raw/metabric/data_mrna_illumina_microarray.txt",
+    "note": "cBioPortal datahub commit 1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f",
+    "sha256": "4470069455a4ed38ffed5d12513e468bbf5b9a57d66fa1162e7bd9a64889ab7a",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/1f0dbae0c4b335fabf6b836f4be1ecd560e21f8f/public/brca_metabric/data_mrna_illumina_microarray.txt"
+  },
+  "tcga_ACC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 20537076,
+    "file": "data/raw/tcga/TCGA-ACC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "7428a0dae182a9edfa838098761cd0afa5d791e024653090a3b35965b2d1a67a",
+    "url": "https://gdc.xenahubs.net/download/TCGA-ACC.star_tpm.tsv.gz"
+  },
+  "tcga_BLCA_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 116449832,
+    "file": "data/raw/tcga/TCGA-BLCA.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "491a4e6035599dded8655d0bcb36abb7d54f9814a7a4fa0255ea00cb6d84c239",
+    "url": "https://gdc.xenahubs.net/download/TCGA-BLCA.star_tpm.tsv.gz"
+  },
+  "tcga_BRCA_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 342300776,
+    "file": "data/raw/tcga/TCGA-BRCA.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "d14b127a98e71e4aef15196bdee0f6b0c4d5a236a61fbc7b99ae7e825ed052cc",
+    "url": "https://gdc.xenahubs.net/download/TCGA-BRCA.star_tpm.tsv.gz"
+  },
+  "tcga_CESC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 84704732,
+    "file": "data/raw/tcga/TCGA-CESC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "977137fde408f880c24ec866801e6ebc0b65aa62c0400857c98adc1c46446cae",
+    "url": "https://gdc.xenahubs.net/download/TCGA-CESC.star_tpm.tsv.gz"
+  },
+  "tcga_CHOL_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 11957443,
+    "file": "data/raw/tcga/TCGA-CHOL.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "37c5dc4e05a94cbb3e1cb226edea4fe428a4dff328d571da5d8fa0e3dab3c033",
+    "url": "https://gdc.xenahubs.net/download/TCGA-CHOL.star_tpm.tsv.gz"
+  },
+  "tcga_COAD_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 134941644,
+    "file": "data/raw/tcga/TCGA-COAD.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "037e559cc9c3e34c979b9e75e7a5b2d31305127d638eea6963a737c8181cc603",
+    "url": "https://gdc.xenahubs.net/download/TCGA-COAD.star_tpm.tsv.gz"
+  },
+  "tcga_DLBC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 13359971,
+    "file": "data/raw/tcga/TCGA-DLBC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "bb0eca1aaa00e872e611ed1837280fd7a78928413706680fd0d62603d37cf0a0",
+    "url": "https://gdc.xenahubs.net/download/TCGA-DLBC.star_tpm.tsv.gz"
+  },
+  "tcga_ESCA_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 67189685,
+    "file": "data/raw/tcga/TCGA-ESCA.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "2b2ea55e1c8e7f8dae5c3a9d5d5976d5360cde8ea0b34ce3438faa27acd91cda",
+    "url": "https://gdc.xenahubs.net/download/TCGA-ESCA.star_tpm.tsv.gz"
+  },
+  "tcga_GBM_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 52431838,
+    "file": "data/raw/tcga/TCGA-GBM.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "22252a1f5c69bc27e45915e04a37321784b3622341f3a27e7789243a4c9b2652",
+    "url": "https://gdc.xenahubs.net/download/TCGA-GBM.star_tpm.tsv.gz"
+  },
+  "tcga_HNSC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 151842761,
+    "file": "data/raw/tcga/TCGA-HNSC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "a9edac563fbb8a6de251047f1ea571abdcc4d69cb7b352cda713b217c80c6d7d",
+    "url": "https://gdc.xenahubs.net/download/TCGA-HNSC.star_tpm.tsv.gz"
+  },
+  "tcga_KICH_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 24942297,
+    "file": "data/raw/tcga/TCGA-KICH.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "4b433fcba9becbb3ca4e0829d2686d8a2dbd3d0a7ed1061511fe7a5ede0e02ec",
+    "url": "https://gdc.xenahubs.net/download/TCGA-KICH.star_tpm.tsv.gz"
+  },
+  "tcga_KIRC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 178315217,
+    "file": "data/raw/tcga/TCGA-KIRC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "70ab9bb0faa27cc76003626546c2f87658606a240781f591552d88176de3c3b9",
+    "url": "https://gdc.xenahubs.net/download/TCGA-KIRC.star_tpm.tsv.gz"
+  },
+  "tcga_KIRP_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 89010323,
+    "file": "data/raw/tcga/TCGA-KIRP.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "f106735ddc6e4c1e26cef9fd0961c9b9bf17bdae6853da3091ceed14ba7fbccf",
+    "url": "https://gdc.xenahubs.net/download/TCGA-KIRP.star_tpm.tsv.gz"
+  },
+  "tcga_LAML_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 50303117,
+    "file": "data/raw/tcga/TCGA-LAML.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "cf3c45d8be0899e71dc7d0decf4830deecc279d787e30a1fec3922b591298b05",
+    "url": "https://gdc.xenahubs.net/download/TCGA-LAML.star_tpm.tsv.gz"
+  },
+  "tcga_LGG_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 154741311,
+    "file": "data/raw/tcga/TCGA-LGG.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "19b43eba185ef5fa599177209ea6eea7315eddf559e4920054eaf318ef0f8904",
+    "url": "https://gdc.xenahubs.net/download/TCGA-LGG.star_tpm.tsv.gz"
+  },
+  "tcga_LIHC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 103292380,
+    "file": "data/raw/tcga/TCGA-LIHC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "90bff7e2227ecccf80e41b201a126260423100e16835eafe72ade73a360e2df8",
+    "url": "https://gdc.xenahubs.net/download/TCGA-LIHC.star_tpm.tsv.gz"
+  },
+  "tcga_LUAD_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 168463406,
+    "file": "data/raw/tcga/TCGA-LUAD.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "460dab5f84d8fa7da8ef17c913d2816cd66a34e837908e64e0b3c7d65e3d40ee",
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUAD.star_tpm.tsv.gz"
+  },
+  "tcga_LUSC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 160216338,
+    "file": "data/raw/tcga/TCGA-LUSC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "ba4cc22264ef56bc6f53644223c815837e7a0a4e008677b9bc72b46ae89ec6bf",
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUSC.star_tpm.tsv.gz"
+  },
+  "tcga_MESO_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 24225551,
+    "file": "data/raw/tcga/TCGA-MESO.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "5a0478508499629cfd7f54ffeea84d42eaffdb477cf30f91045d556bd830dbd0",
+    "url": "https://gdc.xenahubs.net/download/TCGA-MESO.star_tpm.tsv.gz"
+  },
+  "tcga_OV_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 132552458,
+    "file": "data/raw/tcga/TCGA-OV.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "fced19956ba76ac133608fd9eb3cd4ba0cc5f452ac1eae65fd3e331371540f8a",
+    "url": "https://gdc.xenahubs.net/download/TCGA-OV.star_tpm.tsv.gz"
+  },
+  "tcga_PAAD_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 52024338,
+    "file": "data/raw/tcga/TCGA-PAAD.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "ba3a9c263486c8c52942a338cc2b95cc1ea9031b66a8462d7e20579fd6d4add7",
+    "url": "https://gdc.xenahubs.net/download/TCGA-PAAD.star_tpm.tsv.gz"
+  },
+  "tcga_PCPG_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 50450206,
+    "file": "data/raw/tcga/TCGA-PCPG.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "276560c1e42221ab7da8b9d4a80664c610272bac833941dff1bbfce659ace7e4",
+    "url": "https://gdc.xenahubs.net/download/TCGA-PCPG.star_tpm.tsv.gz"
+  },
+  "tcga_PRAD_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 153677507,
+    "file": "data/raw/tcga/TCGA-PRAD.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "ec9ef713e6c876bdb29441938435f76fdecf2d1a67b35ecb4cafbff677300dec",
+    "url": "https://gdc.xenahubs.net/download/TCGA-PRAD.star_tpm.tsv.gz"
+  },
+  "tcga_READ_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 46687874,
+    "file": "data/raw/tcga/TCGA-READ.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "afe14c978aae69a691104c44c45062cd4ffad1e3cc9a9fa31c4c82f9ad26f45c",
+    "url": "https://gdc.xenahubs.net/download/TCGA-READ.star_tpm.tsv.gz"
+  },
+  "tcga_SARC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 71379190,
+    "file": "data/raw/tcga/TCGA-SARC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "2a0a88d111f1cd87057b432de27546c1b182e714e1f7c2df0895c63877946dc0",
+    "url": "https://gdc.xenahubs.net/download/TCGA-SARC.star_tpm.tsv.gz"
+  },
+  "tcga_SKCM_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 126448471,
+    "file": "data/raw/tcga/TCGA-SKCM.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "09be254086cabbdbe7ef2ef5e1d8f497eaee0c03591f3f86bf49d0dc9ec70b6f",
+    "url": "https://gdc.xenahubs.net/download/TCGA-SKCM.star_tpm.tsv.gz"
+  },
+  "tcga_STAD_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 147329295,
+    "file": "data/raw/tcga/TCGA-STAD.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "6c0d00fe28a25e1fd41905f9c818ec39bd6f15694f85bde4609a1522adde665c",
+    "url": "https://gdc.xenahubs.net/download/TCGA-STAD.star_tpm.tsv.gz"
+  },
+  "tcga_TGCT_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 46623754,
+    "file": "data/raw/tcga/TCGA-TGCT.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "f056e1495f9c2652d44e2306ebd18490840ecb684d3c2ee5817296cd3619f96f",
+    "url": "https://gdc.xenahubs.net/download/TCGA-TGCT.star_tpm.tsv.gz"
+  },
+  "tcga_THCA_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 157428562,
+    "file": "data/raw/tcga/TCGA-THCA.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "65fa6229fb0eb17c035ed733bf57a77d21517624bdf1efdb8c4a4b1b9da98454",
+    "url": "https://gdc.xenahubs.net/download/TCGA-THCA.star_tpm.tsv.gz"
+  },
+  "tcga_THYM_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 34879453,
+    "file": "data/raw/tcga/TCGA-THYM.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "6c6611d6a6d590127cef4b0601db792dabd0fdfd94ca7f6c4e0b652cc09312e8",
+    "url": "https://gdc.xenahubs.net/download/TCGA-THYM.star_tpm.tsv.gz"
+  },
+  "tcga_UCEC_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 159929741,
+    "file": "data/raw/tcga/TCGA-UCEC.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "0a23ba6fa2e999ac5c64f4e8d104e6374c2aa957420a18317257e528df004806",
+    "url": "https://gdc.xenahubs.net/download/TCGA-UCEC.star_tpm.tsv.gz"
+  },
+  "tcga_UCS_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 16763520,
+    "file": "data/raw/tcga/TCGA-UCS.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "df359ef7a35c9b0b4bd9ab268dd7e9983588d1c04316734af233239f8541e251",
+    "url": "https://gdc.xenahubs.net/download/TCGA-UCS.star_tpm.tsv.gz"
+  },
+  "tcga_UVM_star_tpm": {
+    "accessed": "2026-11-29",
+    "bytes": 19340486,
+    "file": "data/raw/tcga/TCGA-UVM.star_tpm.tsv.gz",
+    "note": "UCSC Xena GDC hub, GDC STAR-TPM, log2(TPM+1), GENCODE v36, GDC data release 40 (Xena version 05-20-2024)",
+    "sha256": "acac86a115e4e443202ded7b6efbeeb52a2ba779c24673841096729d394a2673",
+    "url": "https://gdc.xenahubs.net/download/TCGA-UVM.star_tpm.tsv.gz"
+  },
+  "tcga_cdr": {
+    "accessed": "2026-11-29",
+    "bytes": 2945129,
+    "file": "data/raw/tcga/TCGA-CDR-SupplementalTableS1.xlsx",
+    "note": "Liu et al. Cell 2018 TCGA-CDR Supplemental Table S1 (GDC PanCanAtlas)",
+    "sha256": "ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a",
+    "url": "https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81"
+  }
+}

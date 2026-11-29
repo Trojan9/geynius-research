@@ -1,0 +1,34 @@
+cohort,OS,PFI,DFI,DSS,cdr_note
+ACC,yes,yes,caution,yes_approx,few events
+BLCA,yes,yes,yes,yes_approx,
+BRCA,caution,yes,yes,caution_approx,longer follow-up needed for OS and DSS
+CESC,yes,yes,yes,yes_accurate,
+CHOL,yes,yes,caution,caution_approx,sample too small for all endpoints
+COAD,yes,yes,yes,yes_approx,
+DLBC,no,caution,no,no,sample and events too small; longer follow-up needed
+ESCA,yes,yes,yes,yes_approx,
+GBM,yes,yes,no,yes_approx,few disease-free cases
+HNSC,yes,yes,yes,yes_approx,
+KICH,caution,caution,no,caution_approx,too few events; longer follow-up needed
+KIRC,yes,yes,caution,yes_approx,few events
+KIRP,yes,yes,yes,yes_approx,
+LAML,yes,NA,NA,NA,only OS available
+LGG,caution,yes,yes,caution_approx,longer follow-up needed for OS and DSS
+LIHC,yes,yes,yes,caution_approx,longer follow-up needed for DSS
+LUAD,yes,yes,yes,yes_approx,
+LUSC,yes,yes,yes,yes_approx,
+MESO,yes,yes,no,yes_approx,small sample for DFI
+OV,yes,yes,yes,yes_approx,
+PAAD,yes,yes,yes,yes_accurate,
+PCPG,no,no,no,no,longer follow-up needed; few events
+PRAD,caution,yes,yes,no,longer follow-up needed for OS and DSS (text: OS and DSS not recommended)
+READ,caution,yes,no,caution_approx,longer follow-up for OS DSS DFI; few DFI events
+SARC,yes,yes,yes,yes_approx,
+SKCM,yes,yes,NA,yes_approx,no information to derive DFI
+STAD,yes,yes,yes,yes_approx,
+TGCT,no,yes,yes,no,few events for OS and DSS; longer follow-up needed
+THCA,caution,yes,yes,no,few events for OS and DSS; longer follow-up needed
+THYM,no,yes,NA,no,too few events for OS and DSS; no DFI information
+UCEC,yes,yes,yes,yes_approx,
+UCS,yes,yes,caution,yes_approx,small sample
+UVM,yes,yes,NA,yes_accurate,no information to derive DFI

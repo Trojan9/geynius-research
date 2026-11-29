@@ -38,16 +38,47 @@ def paths():
     return data, res
 
 
-def load_cohort(dataset: str, cohort: str, blocks: set[str], flux0_variant: str | None = None,
-                emb_file: str = "emb") -> tuple[pd.DataFrame, np.ndarray]:
-    """Assemble the prefixed feature table for one cohort. Only requested blocks are read (RAM)."""
+_BLOCK_CACHE: dict[str, pd.DataFrame] = {}
+
+
+def _read_block(f: Path) -> pd.DataFrame:
+    """Read a feature block once per process (Drive reads are slow; TCGA RNA is ~0.8 GB)."""
+    key = str(f)
+    if key not in _BLOCK_CACHE:
+        blk = pd.read_parquet(f)
+        blk.index = blk.index.astype(str)
+        _BLOCK_CACHE[key] = blk.astype("float32", copy=False)
+    return _BLOCK_CACHE[key]
+
+
+def clear_cache():
+    _BLOCK_CACHE.clear()
+
+
+def _clinical(dataset: str) -> pd.DataFrame:
     data, _ = paths()
     clin = pd.read_parquet(data / "processed" / f"{dataset}_clinical.parquet")
-    clin = clin[(clin["cohort"] == cohort) & clin["time"].gt(0) & clin["event"].notna()]
+    clin.index = clin.index.astype(str)
+    return clin[clin["time"].gt(0) & clin["event"].notna()]
+
+
+def _clin_features(clin: pd.DataFrame) -> pd.DataFrame:
+    """age, sex, stage; missing stage gets its own indicator level (protocol §4)."""
+    X = clin[["age", "sex", "stage"]].astype(float).add_prefix("clin__")
+    X["clin__stage_missing"] = X["clin__stage"].isna().astype(float)
+    return X
+
+
+def load_cohort(dataset: str, cohort: str, blocks: set[str], flux0_variant: str | None = None,
+                emb_file: str = "emb", by: str = "cohort") -> tuple[pd.DataFrame, np.ndarray]:
+    """Assemble the prefixed feature table for one cohort (by='cohort') or for every external sample
+    mapped to a TCGA cohort (by='train_cohort'). Columns that are all-missing or constant are dropped."""
+    data, _ = paths()
+    clin = _clinical(dataset)
+    clin = clin[clin[by] == cohort]
     ids = clin.index
-    X = clin[["age", "sex", "stage"]].add_prefix("clin__")
-    X = X.loc[:, X.notna().any()]  # e.g. sex is constant/absent in single-sex cohorts
-    X = X.loc[:, X.nunique() > 1]
+    X = _clin_features(clin)
+    X = X.loc[:, X.notna().any() & (X.nunique() > 1)]
     for b in sorted(blocks):
         if b == "flux0":
             f = data / "features" / dataset / f"{flux0_variant}.parquet"
@@ -55,9 +86,7 @@ def load_cohort(dataset: str, cohort: str, blocks: set[str], flux0_variant: str 
             f = data / "features" / dataset / f"{emb_file}.parquet"
         else:
             f = data / "features" / dataset / f"{BLOCK_FILES[b]}.parquet"
-        blk = pd.read_parquet(f)
-        blk.index = blk.index.astype(str)
-        blk = blk.reindex(ids).astype("float32")
+        blk = _read_block(f).reindex(ids)
         blk.columns = [f"{b}__{c}" for c in blk.columns]
         X = X.join(blk)
     blocks_df = X.filter(regex=r"^(?!clin__)")
@@ -88,8 +117,7 @@ def common_ids(dataset: str, ids) -> pd.Index:
 
 
 def _ey(dataset: str, cohort: str, ids):
-    data, _ = paths()
-    clin = pd.read_parquet(data / "processed" / f"{dataset}_clinical.parquet").loc[ids]
+    clin = _clinical(dataset).loc[ids]
     return clin["event"].astype(bool).to_numpy(), clin["time"].astype(float).to_numpy()
 
 
@@ -194,3 +222,54 @@ def run_learning_curve(dataset: str, cohort: str, cfg_path="configs/models.yaml"
                                  "harrell_c": metrics.harrell_c(y[te]["event"], y[te]["time"], risk)})
             pd.DataFrame(rows).to_parquet(out, index=False)
             log.info("LC %s %s %s n=%s done", dataset, cohort, arm, size)
+
+
+def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="configs/models.yaml",
+                 train_dataset: str = "tcga"):
+    """Q4 external validation (protocol §6): fit on the whole TCGA cohort (patients in its CV splits),
+    tune by inner CV, predict once on every external sample mapped to that cohort. No retraining or
+    recalibration on external data. Feature columns are aligned to training; genes missing externally
+    become NaN and are imputed with the training median inside the pipeline (fraction reported)."""
+    cfg = yaml.safe_load(open(cfg_path))
+    _, res = paths()
+    outdir = res / "external"
+    outdir.mkdir(parents=True, exist_ok=True)
+    arms = arms or [a for a in models.ARMS]
+    sp = pd.read_csv(res / "splits" / f"{train_dataset}_{train_cohort}.csv", dtype={"sample_id": str})
+    train_ids = pd.Index(sp["sample_id"].unique())
+    for arm in arms:
+        for variant, f0, emb_file, pcs in _variants(arm, cfg):
+            if variant.startswith("nopca") or emb_file == "emb2":
+                continue  # external validation is run for the primary specification only
+            out = outdir / f"{ext_dataset}__{train_cohort}__{arm}__{variant}.parquet"
+            if out.exists():
+                continue
+            Xtr, ytr = load_cohort(train_dataset, train_cohort, set(models.ARMS[arm]), f0, emb_file)
+            Xtr = Xtr.loc[Xtr.index.intersection(train_ids)]
+            ytr = metrics.to_surv(*_ey(train_dataset, train_cohort, Xtr.index))
+            Xte, yte = load_cohort(ext_dataset, train_cohort, set(models.ARMS[arm]), f0, emb_file, by="train_cohort")
+            Xte = Xte.reindex(columns=Xtr.columns)
+            # fraction of each training block's features entirely absent in the external data
+            missing = {b: float(Xte.filter(regex=rf"^{b}__").isna().all().mean())
+                       for b in models.ARMS[arm] if Xtr.filter(regex=rf"^{b}__").shape[1]}
+            est = models.coxnet_model(arm, cfg, seed=0)
+            risk, surv, params = models.fit_predict(est, Xtr, ytr, Xte)
+            clin = _clinical(ext_dataset).loc[Xte.index]
+            rows = []
+            for ext_cohort, idx in clin.groupby("cohort").indices.items():
+                e, t, r = yte["event"][idx], yte["time"][idx], risk[idx]
+                row = {"ext_dataset": ext_dataset, "ext_cohort": ext_cohort, "train_cohort": train_cohort,
+                       "arm": arm, "variant": variant, "n_train": len(Xtr), "n_test": len(idx),
+                       "events_test": int(e.sum()), "harrell_c": metrics.harrell_c(e, t, r),
+                       "missing_feature_frac": json.dumps(missing), "params": json.dumps(params, default=str)}
+                try:
+                    row["calibration_slope"] = metrics.calibration_slope(e, t, r)
+                except Exception:  # noqa: BLE001
+                    row["calibration_slope"] = np.nan
+                try:
+                    row["uno_c"] = metrics.uno_c(ytr, yte[idx], r)
+                except Exception:  # noqa: BLE001
+                    row["uno_c"] = np.nan
+                rows.append(row)
+            pd.DataFrame(rows).to_parquet(out, index=False)
+            log.info("external %s %s %s %s done", ext_dataset, train_cohort, arm, variant)

@@ -1,0 +1,10 @@
+# External validation mapping (protocol §3, §6). CPTAC cohort -> TCGA training cohort.
+# Inclusion: >= 20 OS events among CPTAC cases with RNA (Data dept, docs/data/DATA.md).
+cptac:
+  PDAC: PAAD
+  GBM: GBM
+  HNSCC: HNSC
+  LSCC: LUSC
+  LUAD: LUAD
+  CCRCC: KIRC
+metabric: BRCA
