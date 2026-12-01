@@ -1,0 +1,1399 @@
+{
+ "cohorts": {
+  "n": 19,
+  "patients": 7844,
+  "events": 2666,
+  "min_events": 71,
+  "per_cohort": [
+   {
+    "cohort": "BLCA",
+    "patients": 404,
+    "events": 177
+   },
+   {
+    "cohort": "BRCA",
+    "patients": 1080,
+    "events": 145
+   },
+   {
+    "cohort": "CESC",
+    "patients": 291,
+    "events": 71
+   },
+   {
+    "cohort": "COAD",
+    "patients": 439,
+    "events": 98
+   },
+   {
+    "cohort": "ESCA",
+    "patients": 184,
+    "events": 77
+   },
+   {
+    "cohort": "GBM",
+    "patients": 155,
+    "events": 122
+   },
+   {
+    "cohort": "HNSC",
+    "patients": 519,
+    "events": 220
+   },
+   {
+    "cohort": "KIRC",
+    "patients": 531,
+    "events": 175
+   },
+   {
+    "cohort": "LGG",
+    "patients": 511,
+    "events": 192
+   },
+   {
+    "cohort": "LIHC",
+    "patients": 365,
+    "events": 130
+   },
+   {
+    "cohort": "LUAD",
+    "patients": 503,
+    "events": 182
+   },
+   {
+    "cohort": "LUSC",
+    "patients": 494,
+    "events": 212
+   },
+   {
+    "cohort": "MESO",
+    "patients": 85,
+    "events": 73
+   },
+   {
+    "cohort": "OV",
+    "patients": 419,
+    "events": 261
+   },
+   {
+    "cohort": "PAAD",
+    "patients": 177,
+    "events": 93
+   },
+   {
+    "cohort": "PRAD",
+    "patients": 497,
+    "events": 93
+   },
+   {
+    "cohort": "SARC",
+    "patients": 259,
+    "events": 98
+   },
+   {
+    "cohort": "STAD",
+    "patients": 388,
+    "events": 156
+   },
+   {
+    "cohort": "UCEC",
+    "patients": 543,
+    "events": 91
+   }
+  ]
+ },
+ "c_by_arm_primary": {
+  "C": {
+   "mean": 0.6247,
+   "median": 0.6086,
+   "min": 0.5073,
+   "max": 0.7535
+  },
+  "R": {
+   "mean": 0.603,
+   "median": 0.5946,
+   "min": 0.4756,
+   "max": 0.746
+  },
+  "M": {
+   "mean": 0.601,
+   "median": 0.5899,
+   "min": 0.4465,
+   "max": 0.744
+  },
+  "F": {
+   "mean": 0.5982,
+   "median": 0.596,
+   "min": 0.4644,
+   "max": 0.7474
+  },
+  "F0": {
+   "mean": 0.6023,
+   "median": 0.5897,
+   "min": 0.5009,
+   "max": 0.7464
+  },
+  "P": {
+   "mean": 0.6079,
+   "median": 0.5913,
+   "min": 0.4535,
+   "max": 0.7483
+  },
+  "E": {
+   "mean": 0.593,
+   "median": 0.5801,
+   "min": 0.4803,
+   "max": 0.7386
+  },
+  "E+F": {
+   "mean": 0.5863,
+   "median": 0.5657,
+   "min": 0.484,
+   "max": 0.7378
+  },
+  "E+M": {
+   "mean": 0.5891,
+   "median": 0.5778,
+   "min": 0.4554,
+   "max": 0.7384
+  },
+  "E+F0": {
+   "mean": 0.588,
+   "median": 0.5696,
+   "min": 0.4768,
+   "max": 0.7374
+  }
+ },
+ "c_by_arm_clinunpen": {
+  "C": {
+   "mean": 0.6259,
+   "median": 0.6101,
+   "min": 0.5097,
+   "max": 0.7539
+  },
+  "R": {
+   "mean": 0.6193,
+   "median": 0.6062,
+   "min": 0.4897,
+   "max": 0.7531
+  },
+  "M": {
+   "mean": 0.6199,
+   "median": 0.6072,
+   "min": 0.4904,
+   "max": 0.7541
+  },
+  "F": {
+   "mean": 0.615,
+   "median": 0.6063,
+   "min": 0.4789,
+   "max": 0.7463
+  },
+  "F0": {
+   "mean": 0.618,
+   "median": 0.606,
+   "min": 0.503,
+   "max": 0.7489
+  },
+  "P": {
+   "mean": 0.62,
+   "median": 0.6055,
+   "min": 0.4777,
+   "max": 0.7532
+  },
+  "E": {
+   "mean": 0.618,
+   "median": 0.6085,
+   "min": 0.4821,
+   "max": 0.7535
+  },
+  "E+F": {
+   "mean": 0.6169,
+   "median": 0.6074,
+   "min": 0.4875,
+   "max": 0.754
+  },
+  "E+M": {
+   "mean": 0.6181,
+   "median": 0.6086,
+   "min": 0.4957,
+   "max": 0.7536
+  },
+  "E+F0": {
+   "mean": 0.6177,
+   "median": 0.6086,
+   "min": 0.4812,
+   "max": 0.7525
+  }
+ },
+ "clinunpen_fallback": {
+  "folds": 8550,
+  "pf_0": 8533,
+  "pf_0.01": 17,
+  "pf_0.1": 0
+ },
+ "primary": {
+  "Q1": {
+   "a": "E+F",
+   "b": "E",
+   "pooled": -0.0002,
+   "ci_low": -0.0018,
+   "ci_high": 0.0014,
+   "p": 0.771762,
+   "i2": 0.0,
+   "k": 19,
+   "n_cohorts_a_better": 6,
+   "p_adj": 1.0
+  },
+  "Q2a": {
+   "a": "F",
+   "b": "M",
+   "pooled": 0.0,
+   "ci_low": -0.0085,
+   "ci_high": 0.0086,
+   "p": 0.994705,
+   "i2": 0.0,
+   "k": 19,
+   "n_cohorts_a_better": 9,
+   "p_adj": 1.0
+  },
+  "Q2b": {
+   "a": "F",
+   "b": "F0",
+   "pooled": -0.0002,
+   "ci_low": -0.0071,
+   "ci_high": 0.0066,
+   "p": 0.944974,
+   "i2": 0.0,
+   "k": 19,
+   "n_cohorts_a_better": 5,
+   "p_adj": 1.0
+  }
+ },
+ "secondary": {
+  "clinunpen": {
+   "C+R vs C": {
+    "a": "R",
+    "b": "C",
+    "pooled": -0.0007,
+    "ci_low": -0.0019,
+    "ci_high": 0.0006,
+    "p": 0.28597,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 0.770875
+   },
+   "F vs C": {
+    "a": "F",
+    "b": "C",
+    "pooled": -0.0018,
+    "ci_low": -0.0047,
+    "ci_high": 0.001,
+    "p": 0.201153,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.593879
+   },
+   "E vs C": {
+    "a": "E",
+    "b": "C",
+    "pooled": -0.0009,
+    "ci_low": -0.0022,
+    "ci_high": 0.0004,
+    "p": 0.159098,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 3,
+    "p_adj": 0.505849
+   },
+   "F vs E": {
+    "a": "F",
+    "b": "E",
+    "pooled": 0.0001,
+    "ci_low": -0.0035,
+    "ci_high": 0.0036,
+    "p": 0.977009,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "F vs R": {
+    "a": "F",
+    "b": "R",
+    "pooled": -0.0009,
+    "ci_low": -0.0057,
+    "ci_high": 0.0039,
+    "p": 0.724841,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 7,
+    "p_adj": 0.994705
+   },
+   "E vs R": {
+    "a": "E",
+    "b": "R",
+    "pooled": -0.0003,
+    "ci_low": -0.0021,
+    "ci_high": 0.0014,
+    "p": 0.69385,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "F vs P": {
+    "a": "F",
+    "b": "P",
+    "pooled": 0.0004,
+    "ci_low": -0.0043,
+    "ci_high": 0.0052,
+    "p": 0.853452,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "E+M vs E": {
+    "a": "E+M",
+    "b": "E",
+    "pooled": 0.0002,
+    "ci_low": -0.0002,
+    "ci_high": 0.0006,
+    "p": 0.377629,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 13,
+    "p_adj": 0.918157
+   },
+   "E+F vs E+F0": {
+    "a": "E+F",
+    "b": "E+F0",
+    "pooled": 0.0002,
+    "ci_low": -0.0013,
+    "ci_high": 0.0017,
+    "p": 0.84326,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+M": {
+    "a": "E+F",
+    "b": "E+M",
+    "pooled": -0.0002,
+    "ci_low": -0.0018,
+    "ci_high": 0.0013,
+    "p": 0.767329,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "Q1": {
+    "a": "E+F",
+    "b": "E",
+    "pooled": 0.0,
+    "ci_low": -0.0004,
+    "ci_high": 0.0005,
+    "p": 0.907784,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "Q2a": {
+    "a": "F",
+    "b": "M",
+    "pooled": -0.0009,
+    "ci_low": -0.0051,
+    "ci_high": 0.0033,
+    "p": 0.687562,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 6,
+    "p_adj": 0.994705
+   },
+   "Q2b": {
+    "a": "F",
+    "b": "F0",
+    "pooled": 0.0015,
+    "ci_low": -0.0017,
+    "ci_high": 0.0047,
+    "p": 0.352003,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.897529
+   }
+  },
+  "emb2": {
+   "C+R vs C": {
+    "a": "R",
+    "b": "C",
+    "pooled": -0.0161,
+    "ci_low": -0.0246,
+    "ci_high": -0.0076,
+    "p": 0.000195,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.002019
+   },
+   "F vs C": {
+    "a": "F",
+    "b": "C",
+    "pooled": -0.0126,
+    "ci_low": -0.0202,
+    "ci_high": -0.0049,
+    "p": 0.001266,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 0,
+    "p_adj": 0.009231
+   },
+   "E vs C": {
+    "a": "E",
+    "b": "C",
+    "pooled": -0.0148,
+    "ci_low": -0.023,
+    "ci_high": -0.0067,
+    "p": 0.000336,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.003208
+   },
+   "F vs E": {
+    "a": "F",
+    "b": "E",
+    "pooled": -0.0003,
+    "ci_low": -0.0088,
+    "ci_high": 0.0082,
+    "p": 0.949995,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "F vs R": {
+    "a": "F",
+    "b": "R",
+    "pooled": -0.0003,
+    "ci_low": -0.009,
+    "ci_high": 0.0084,
+    "p": 0.947836,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "E vs R": {
+    "a": "E",
+    "b": "R",
+    "pooled": -0.0006,
+    "ci_low": -0.0081,
+    "ci_high": 0.0068,
+    "p": 0.865787,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "F vs P": {
+    "a": "F",
+    "b": "P",
+    "pooled": -0.0012,
+    "ci_low": -0.0098,
+    "ci_high": 0.0075,
+    "p": 0.79291,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 10,
+    "p_adj": 0.994705
+   },
+   "E+M vs E": {
+    "a": "E+M",
+    "b": "E",
+    "pooled": -0.0017,
+    "ci_low": -0.0065,
+    "ci_high": 0.0032,
+    "p": 0.499888,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 5,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+F0": {
+    "a": "E+F",
+    "b": "E+F0",
+    "pooled": -0.0014,
+    "ci_low": -0.0095,
+    "ci_high": 0.0067,
+    "p": 0.73947,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 7,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+M": {
+    "a": "E+F",
+    "b": "E+M",
+    "pooled": -0.0019,
+    "ci_low": -0.0095,
+    "ci_high": 0.0056,
+    "p": 0.616223,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 7,
+    "p_adj": 0.994705
+   },
+   "Q1": {
+    "a": "E+F",
+    "b": "E",
+    "pooled": -0.0039,
+    "ci_low": -0.0104,
+    "ci_high": 0.0026,
+    "p": 0.23618,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.665598
+   },
+   "Q2a": {
+    "a": "F",
+    "b": "M",
+    "pooled": 0.0009,
+    "ci_low": -0.0079,
+    "ci_high": 0.0098,
+    "p": 0.837548,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "Q2b": {
+    "a": "F",
+    "b": "F0",
+    "pooled": 0.0008,
+    "ci_low": -0.006,
+    "ci_high": 0.0075,
+    "p": 0.822104,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   }
+  },
+  "flux_lin": {
+   "C+R vs C": {
+    "a": "R",
+    "b": "C",
+    "pooled": -0.0161,
+    "ci_low": -0.0246,
+    "ci_high": -0.0076,
+    "p": 0.000195,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.002019
+   },
+   "F vs C": {
+    "a": "F",
+    "b": "C",
+    "pooled": -0.0133,
+    "ci_low": -0.0208,
+    "ci_high": -0.0058,
+    "p": 0.000494,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 0.004375
+   },
+   "E vs C": {
+    "a": "E",
+    "b": "C",
+    "pooled": -0.0273,
+    "ci_low": -0.038,
+    "ci_high": -0.0167,
+    "p": 1e-06,
+    "i2": 0.0137,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 1.6e-05
+   },
+   "F vs E": {
+    "a": "F",
+    "b": "E",
+    "pooled": 0.0096,
+    "ci_low": 0.0007,
+    "ci_high": 0.0185,
+    "p": 0.035137,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 12,
+    "p_adj": 0.145233
+   },
+   "F vs R": {
+    "a": "F",
+    "b": "R",
+    "pooled": -0.0001,
+    "ci_low": -0.007,
+    "ci_high": 0.0069,
+    "p": 0.978457,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "E vs R": {
+    "a": "E",
+    "b": "R",
+    "pooled": -0.0093,
+    "ci_low": -0.0167,
+    "ci_high": -0.0019,
+    "p": 0.01358,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 5,
+    "p_adj": 0.064766
+   },
+   "F vs P": {
+    "a": "F",
+    "b": "P",
+    "pooled": -0.0008,
+    "ci_low": -0.0078,
+    "ci_high": 0.0063,
+    "p": 0.82802,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "E+M vs E": {
+    "a": "E+M",
+    "b": "E",
+    "pooled": -0.0001,
+    "ci_low": -0.0022,
+    "ci_high": 0.0019,
+    "p": 0.906616,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+F0": {
+    "a": "E+F",
+    "b": "E+F0",
+    "pooled": 0.0009,
+    "ci_low": -0.002,
+    "ci_high": 0.0037,
+    "p": 0.547393,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 12,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+M": {
+    "a": "E+F",
+    "b": "E+M",
+    "pooled": -0.0002,
+    "ci_low": -0.0013,
+    "ci_high": 0.0009,
+    "p": 0.715412,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "Q1": {
+    "a": "E+F",
+    "b": "E",
+    "pooled": -0.0005,
+    "ci_low": -0.0034,
+    "ci_high": 0.0024,
+    "p": 0.717283,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "Q2a": {
+    "a": "F",
+    "b": "M",
+    "pooled": 0.0006,
+    "ci_low": -0.0077,
+    "ci_high": 0.0089,
+    "p": 0.894473,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 10,
+    "p_adj": 0.994705
+   },
+   "Q2b": {
+    "a": "F",
+    "b": "F0",
+    "pooled": 0.0001,
+    "ci_low": -0.0053,
+    "ci_high": 0.0055,
+    "p": 0.972395,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 10,
+    "p_adj": 0.994705
+   }
+  },
+  "nopca": {
+   "C+R vs C": {
+    "a": "R",
+    "b": "C",
+    "pooled": -0.0376,
+    "ci_low": -0.0522,
+    "ci_high": -0.0229,
+    "p": 1e-06,
+    "i2": 0.2821,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 1.6e-05
+   },
+   "F vs C": {
+    "a": "F",
+    "b": "C",
+    "pooled": -0.0212,
+    "ci_low": -0.031,
+    "ci_high": -0.0113,
+    "p": 2.6e-05,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 0.000359
+   },
+   "E vs C": {
+    "a": "E",
+    "b": "C",
+    "pooled": -0.0273,
+    "ci_low": -0.038,
+    "ci_high": -0.0167,
+    "p": 1e-06,
+    "i2": 0.0137,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 1.6e-05
+   },
+   "F vs E": {
+    "a": "F",
+    "b": "E",
+    "pooled": 0.0042,
+    "ci_low": -0.0051,
+    "ci_high": 0.0135,
+    "p": 0.3765,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 10,
+    "p_adj": 0.918157
+   },
+   "F vs R": {
+    "a": "F",
+    "b": "R",
+    "pooled": 0.0099,
+    "ci_low": -0.0009,
+    "ci_high": 0.0208,
+    "p": 0.072375,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 14,
+    "p_adj": 0.263957
+   },
+   "E vs R": {
+    "a": "E",
+    "b": "R",
+    "pooled": 0.0051,
+    "ci_low": -0.0029,
+    "ci_high": 0.013,
+    "p": 0.210374,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 15,
+    "p_adj": 0.606659
+   },
+   "F vs P": {
+    "a": "F",
+    "b": "P",
+    "pooled": -0.008,
+    "ci_low": -0.0173,
+    "ci_high": 0.0013,
+    "p": 0.092754,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 4,
+    "p_adj": 0.328613
+   },
+   "E+M vs E": {
+    "a": "E+M",
+    "b": "E",
+    "pooled": -0.0038,
+    "ci_low": -0.0105,
+    "ci_high": 0.003,
+    "p": 0.272578,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 5,
+    "p_adj": 0.751105
+   },
+   "E+F vs E+F0": {
+    "a": "E+F",
+    "b": "E+F0",
+    "pooled": 0.0003,
+    "ci_low": -0.0044,
+    "ci_high": 0.005,
+    "p": 0.904048,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+M": {
+    "a": "E+F",
+    "b": "E+M",
+    "pooled": 0.002,
+    "ci_low": -0.0042,
+    "ci_high": 0.0082,
+    "p": 0.531474,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 11,
+    "p_adj": 0.994705
+   },
+   "Q1": {
+    "a": "E+F",
+    "b": "E",
+    "pooled": -0.0006,
+    "ci_low": -0.006,
+    "ci_high": 0.0048,
+    "p": 0.829015,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 7,
+    "p_adj": 0.994705
+   },
+   "Q2a": {
+    "a": "F",
+    "b": "M",
+    "pooled": 0.0071,
+    "ci_low": -0.0027,
+    "ci_high": 0.0169,
+    "p": 0.156741,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 12,
+    "p_adj": 0.505849
+   },
+   "Q2b": {
+    "a": "F",
+    "b": "F0",
+    "pooled": -0.0019,
+    "ci_low": -0.0097,
+    "ci_high": 0.0059,
+    "p": 0.637076,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 6,
+    "p_adj": 0.994705
+   }
+  },
+  "primary": {
+   "C+R vs C": {
+    "a": "R",
+    "b": "C",
+    "pooled": -0.0161,
+    "ci_low": -0.0246,
+    "ci_high": -0.0076,
+    "p": 0.000195,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 2,
+    "p_adj": 0.002019
+   },
+   "F vs C": {
+    "a": "F",
+    "b": "C",
+    "pooled": -0.0126,
+    "ci_low": -0.0202,
+    "ci_high": -0.0049,
+    "p": 0.001266,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 0,
+    "p_adj": 0.009231
+   },
+   "E vs C": {
+    "a": "E",
+    "b": "C",
+    "pooled": -0.0273,
+    "ci_low": -0.038,
+    "ci_high": -0.0167,
+    "p": 1e-06,
+    "i2": 0.0137,
+    "k": 19,
+    "n_cohorts_a_better": 1,
+    "p_adj": 1.6e-05
+   },
+   "F vs E": {
+    "a": "F",
+    "b": "E",
+    "pooled": 0.0114,
+    "ci_low": 0.0016,
+    "ci_high": 0.0211,
+    "p": 0.021965,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 13,
+    "p_adj": 0.093919
+   },
+   "F vs R": {
+    "a": "F",
+    "b": "R",
+    "pooled": -0.0003,
+    "ci_low": -0.009,
+    "ci_high": 0.0084,
+    "p": 0.947836,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 8,
+    "p_adj": 0.994705
+   },
+   "E vs R": {
+    "a": "E",
+    "b": "R",
+    "pooled": -0.0093,
+    "ci_low": -0.0167,
+    "ci_high": -0.0019,
+    "p": 0.01358,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 5,
+    "p_adj": 0.064766
+   },
+   "F vs P": {
+    "a": "F",
+    "b": "P",
+    "pooled": -0.0012,
+    "ci_low": -0.0098,
+    "ci_high": 0.0075,
+    "p": 0.79291,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 10,
+    "p_adj": 0.994705
+   },
+   "E+M vs E": {
+    "a": "E+M",
+    "b": "E",
+    "pooled": -0.0001,
+    "ci_low": -0.0022,
+    "ci_high": 0.0019,
+    "p": 0.906616,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+F0": {
+    "a": "E+F",
+    "b": "E+F0",
+    "pooled": 0.001,
+    "ci_low": -0.0019,
+    "ci_high": 0.0039,
+    "p": 0.503422,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 14,
+    "p_adj": 0.994705
+   },
+   "E+F vs E+M": {
+    "a": "E+F",
+    "b": "E+M",
+    "pooled": -0.0,
+    "ci_low": -0.0014,
+    "ci_high": 0.0014,
+    "p": 0.972039,
+    "i2": 0.0,
+    "k": 19,
+    "n_cohorts_a_better": 9,
+    "p_adj": 0.994705
+   }
+  }
+ },
+ "learning_curve": {
+  "F vs E": {
+   "slope": 0.001957,
+   "ci_low": 0.000366,
+   "ci_high": 0.003548,
+   "p_one_sided_negative": 0.992032,
+   "p_bh": 0.999852
+  },
+  "E+F vs E": {
+   "slope": -0.000381,
+   "ci_low": -0.001294,
+   "ci_high": 0.000532,
+   "p_one_sided_negative": 0.206907,
+   "p_bh": 0.827629
+  },
+  "F vs M": {
+   "slope": 0.002771,
+   "ci_low": 0.001271,
+   "ci_high": 0.004272,
+   "p_one_sided_negative": 0.999852,
+   "p_bh": 0.999852
+  },
+  "F vs F0": {
+   "slope": 0.001742,
+   "ci_low": 0.000229,
+   "ci_high": 0.003255,
+   "p_one_sided_negative": 0.987985,
+   "p_bh": 0.999852
+  }
+ },
+ "external": {
+  "E vs C (not harmonised)": {
+   "n": 7,
+   "median": -0.0011,
+   "mean": -0.013,
+   "n_positive": 3,
+   "n_abs_below_001": 3
+  },
+  "E vs C (harmonised)": {
+   "n": 7,
+   "median": -0.0011,
+   "mean": -0.0123,
+   "n_positive": 3,
+   "n_abs_below_001": 4
+  },
+  "F vs C (not harmonised)": {
+   "n": 7,
+   "median": -0.0044,
+   "mean": -0.0194,
+   "n_positive": 2,
+   "n_abs_below_001": 4
+  },
+  "F vs C (harmonised)": {
+   "n": 7,
+   "median": 0.0,
+   "mean": -0.0071,
+   "n_positive": 3,
+   "n_abs_below_001": 4
+  },
+  "F vs E (not harmonised)": {
+   "n": 7,
+   "median": -0.0089,
+   "mean": -0.0064,
+   "n_positive": 3,
+   "n_abs_below_001": 2
+  },
+  "F vs E (harmonised)": {
+   "n": 7,
+   "median": 0.0066,
+   "mean": 0.0052,
+   "n_positive": 4,
+   "n_abs_below_001": 3
+  },
+  "Q1 (not harmonised)": {
+   "n": 7,
+   "median": -0.0181,
+   "mean": -0.0246,
+   "n_positive": 1,
+   "n_abs_below_001": 2
+  },
+  "Q1 (harmonised)": {
+   "n": 7,
+   "median": -0.012,
+   "mean": -0.0221,
+   "n_positive": 1,
+   "n_abs_below_001": 2
+  },
+  "Q2a (not harmonised)": {
+   "n": 7,
+   "median": -0.007,
+   "mean": -0.0186,
+   "n_positive": 2,
+   "n_abs_below_001": 4
+  },
+  "Q2a (harmonised)": {
+   "n": 7,
+   "median": 0.0109,
+   "mean": -0.0009,
+   "n_positive": 5,
+   "n_abs_below_001": 0
+  },
+  "Q2b (not harmonised)": {
+   "n": 7,
+   "median": -0.002,
+   "mean": -0.0018,
+   "n_positive": 3,
+   "n_abs_below_001": 3
+  },
+  "Q2b (harmonised)": {
+   "n": 7,
+   "median": -0.004,
+   "mean": -0.0025,
+   "n_positive": 3,
+   "n_abs_below_001": 1
+  }
+ },
+ "external_c": {
+  "C": {
+   "median": 0.5846,
+   "min": 0.5242,
+   "max": 0.8042,
+   "median_cal_slope": 1.4694
+  },
+  "E": {
+   "median": 0.5785,
+   "min": 0.5,
+   "max": 0.8201,
+   "median_cal_slope": 0.6978
+  },
+  "E+F": {
+   "median": 0.5166,
+   "min": 0.4772,
+   "max": 0.8201,
+   "median_cal_slope": 0.2518
+  },
+  "E+F0": {
+   "median": 0.5704,
+   "min": 0.4868,
+   "max": 0.82,
+   "median_cal_slope": 0.878
+  },
+  "E+M": {
+   "median": 0.5657,
+   "min": 0.473,
+   "max": 0.8197,
+   "median_cal_slope": 0.8891
+  },
+  "F": {
+   "median": 0.5799,
+   "min": 0.4716,
+   "max": 0.8267,
+   "median_cal_slope": 1.9464
+  },
+  "F0": {
+   "median": 0.5838,
+   "min": 0.4908,
+   "max": 0.8157,
+   "median_cal_slope": 5.5145
+  },
+  "M": {
+   "median": 0.5716,
+   "min": 0.4932,
+   "max": 0.8159,
+   "median_cal_slope": 1.2217
+  },
+  "P": {
+   "median": 0.6053,
+   "min": 0.4783,
+   "max": 0.8201,
+   "median_cal_slope": 2.9077
+  },
+  "R": {
+   "median": 0.5889,
+   "min": 0.496,
+   "max": 0.8201,
+   "median_cal_slope": 3.8433
+  }
+ },
+ "external_cohorts": [
+  {
+   "ext_cohort": "CPTAC-CCRCC",
+   "n_test": 94,
+   "events_test": 20
+  },
+  {
+   "ext_cohort": "CPTAC-GBM",
+   "n_test": 90,
+   "events_test": 64
+  },
+  {
+   "ext_cohort": "CPTAC-HNSCC",
+   "n_test": 102,
+   "events_test": 33
+  },
+  {
+   "ext_cohort": "CPTAC-LSCC",
+   "n_test": 94,
+   "events_test": 23
+  },
+  {
+   "ext_cohort": "CPTAC-LUAD",
+   "n_test": 105,
+   "events_test": 23
+  },
+  {
+   "ext_cohort": "CPTAC-PDAC",
+   "n_test": 97,
+   "events_test": 71
+  },
+  {
+   "ext_cohort": "METABRIC",
+   "n_test": 1980,
+   "events_test": 1144
+  }
+ ],
+ "q5a": {
+  "n_lines": 895,
+  "n_metabolites": 106,
+  "n_scored": {
+   "F": 106,
+   "noexpr": 106,
+   "M": 106,
+   "F0": 106
+  },
+  "median_rho": {
+   "F": 0.0,
+   "noexpr": 0.0,
+   "M": 0.0272,
+   "F0": 0.0
+  },
+  "tests": [
+   {
+    "contrast": "F vs F0",
+    "median_diff": 0.0,
+    "p": 0.04828309532388648,
+    "p_bh": 0.07242464298582972
+   },
+   {
+    "contrast": "F vs M",
+    "median_diff": -0.06274869815142257,
+    "p": 4.874860666491037e-05,
+    "p_bh": 0.0001462458199947311
+   },
+   {
+    "contrast": "F vs noexpr",
+    "median_diff": 0.0,
+    "p": 0.14610478703179644,
+    "p_bh": 0.14610478703179644
+   }
+  ]
+ },
+ "q5b": {
+  "median_auroc": {
+   "auroc_F": 0.7354,
+   "auroc_F0": 0.4986,
+   "auroc_noexpr": 0.7213
+  },
+  "tests": [
+   {
+    "contrast": "F vs F0",
+    "median_diff": 0.23522289030149815,
+    "p": 1.6295557943119345e-11,
+    "n_lines": 60,
+    "p_bh": 3.259111588623869e-11
+   },
+   {
+    "contrast": "F vs noexpr",
+    "median_diff": 0.012015306155136019,
+    "p": 1.5930986002049958e-07,
+    "n_lines": 60,
+    "p_bh": 1.5930986002049958e-07
+   }
+  ]
+ },
+ "q6": {
+  "E+F": [
+   {
+    "subsystem": "Ubiquinone synthesis",
+    "n_cohorts_sig": 13,
+    "n_cohorts": 19,
+    "median_fold": 17.88
+   },
+   {
+    "subsystem": "Fatty acid biosynthesis",
+    "n_cohorts_sig": 11,
+    "n_cohorts": 19,
+    "median_fold": 10.43
+   },
+   {
+    "subsystem": "Acyl-CoA hydrolysis",
+    "n_cohorts_sig": 10,
+    "n_cohorts": 19,
+    "median_fold": 7.56
+   },
+   {
+    "subsystem": "Fatty acid activation (cytosolic)",
+    "n_cohorts_sig": 10,
+    "n_cohorts": 19,
+    "median_fold": 14.9
+   },
+   {
+    "subsystem": "Vitamin B6 metabolism",
+    "n_cohorts_sig": 3,
+    "n_cohorts": 19,
+    "median_fold": 0.0
+   }
+  ],
+  "F": [
+   {
+    "subsystem": "Ubiquinone synthesis",
+    "n_cohorts_sig": 11,
+    "n_cohorts": 19,
+    "median_fold": 8.02
+   },
+   {
+    "subsystem": "Fatty acid biosynthesis",
+    "n_cohorts_sig": 9,
+    "n_cohorts": 19,
+    "median_fold": 4.35
+   },
+   {
+    "subsystem": "Acyl-CoA hydrolysis",
+    "n_cohorts_sig": 9,
+    "n_cohorts": 19,
+    "median_fold": 0.38
+   },
+   {
+    "subsystem": "Fatty acid activation (cytosolic)",
+    "n_cohorts_sig": 9,
+    "n_cohorts": 19,
+    "median_fold": 0.0
+   },
+   {
+    "subsystem": "Vitamin B6 metabolism",
+    "n_cohorts_sig": 3,
+    "n_cohorts": 19,
+    "median_fold": 0.0
+   }
+  ]
+ },
+ "q6_collapsed": {
+  "E+F": [
+   {
+    "subsystem": "Ubiquinone synthesis",
+    "n_cohorts_sig": 11,
+    "n_cohorts": 19,
+    "median_fold": 15.8
+   },
+   {
+    "subsystem": "Fatty acid biosynthesis",
+    "n_cohorts_sig": 6,
+    "n_cohorts": 19,
+    "median_fold": 2.11
+   }
+  ],
+  "F": [
+   {
+    "subsystem": "Ubiquinone synthesis",
+    "n_cohorts_sig": 9,
+    "n_cohorts": 19,
+    "median_fold": 9.97
+   },
+   {
+    "subsystem": "Fatty acid biosynthesis",
+    "n_cohorts_sig": 5,
+    "n_cohorts": 19,
+    "median_fold": 2.1
+   }
+  ]
+ }
+}
