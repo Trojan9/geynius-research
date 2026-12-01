@@ -65,6 +65,16 @@ def write_numbers(res: str | Path) -> dict:
                                       "min": _r(g.min()[a]), "max": _r(g.max()[a])}
                                   for a in ARMS if a in g.mean()}
 
+    # A8: how often the unpenalised-clinical fit needed the small-penalty fallback
+    pf = []
+    for f in sorted((res / "cv" / "coxnet").glob("*__clinunpen*.parquet")):
+        for prm in pd.read_parquet(f, columns=["params"])["params"]:
+            pf.append(json.loads(prm).get("clinical_penalty_factor", 0.0))
+    if pf:
+        pf = pd.Series(pf, dtype=float)
+        n["clinunpen_fallback"] = {"folds": int(len(pf)), "pf_0": int((pf == 0).sum()),
+                                   "pf_0.01": int((pf == 0.01).sum()), "pf_0.1": int((pf == 0.1).sum())}
+
     n["primary"] = _contrast_rows(pd.read_csv(t / "primary_pooled.csv"))
     sec = pd.read_csv(t / "secondary_pooled.csv")
     n["secondary"] = {v: _contrast_rows(d) for v, d in sec.groupby("variant")}
