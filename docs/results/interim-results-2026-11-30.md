@@ -20,9 +20,13 @@ Flux 0.598 · FM + metabolic genes 0.589 · FM + shuffled flux 0.588 · FM 0.593
 Secondary (BH): adding any omics block to clinical lowers C — E vs C −0.020 (p_BH 1e-4), F vs C −0.011
 (p_BH 0.02), C+R vs C −0.011 (p_BH 0.02). F vs E +0.009 (13/19 cohorts; p_BH 0.15, not significant).
 
-**Interpretation / open decision (founder + supervisors):** clinical covariates are penalised together with
-omics in the elastic net. A common sensitivity analysis leaves clinical covariates unpenalised. It was not
-pre-registered; if run it must be labelled post hoc. Not run.
+**Post-hoc sensitivity (amendment A8, run 1 Dec): clinical covariates unpenalised.** Every arm moves up to
+within 0.011 of clinical-only (mean C: C 0.626, P 0.620, M 0.620, R 0.619, E 0.618, F0 0.618, E+M 0.618,
+E+F0 0.618, E+F 0.617, F 0.615). No omics arm differs from clinical-only any more (E vs C −0.0009, 95% CI
+−0.0022 to 0.0004; F vs C −0.0018, −0.0047 to 0.0010; both p_BH > 0.5), and Q1 tightens to
+0.0000 (−0.0004, 0.0005). So the loss in the primary analysis comes from shrinking clinical covariates
+together with omics; even without that, no omics representation adds to clinical covariates. The
+small-penalty fallback (clinical penalty factor 0.01) was needed in 17 of 8,550 folds.
 
 ## Q3 learning curves (mixed model dC ~ log2 n + (1|cohort); pre-registered: negative slope)
 | Contrast | Slope per doubling (95% CI) | one-sided p (negative) |
@@ -34,9 +38,12 @@ pre-registered; if run it must be labelled post hoc. Not run.
 Not supported: mechanism does not help more in small cohorts; flux's small edge grows slightly with n.
 Clinical-only stays best at every training size (Fig. 3a).
 
-## Q4 external validation
-252 result files (6 CPTAC cohorts + METABRIC, with and without per-dataset harmonisation, A5). See Fig. 4.
-Summary statistics to be extracted in the final 06 run.
+## Q4 external validation (7 cohorts: 6 CPTAC + METABRIC; harmonised per A5 unless stated)
+Median external C: clinical 0.585, pathways 0.605, RNA 0.589, F 0.580, E 0.579, E+F 0.517.
+Q1 direction (E+F vs E): median −0.012, positive in 1/7 cohorts (unharmonised −0.018, 1/7) — flux does
+not help the FM externally either, and E+F transfers worst (median calibration slope 0.25, i.e. overfit
+risk scores). Q2a F vs M: median +0.011, 5/7 (unharmonised −0.007, 2/7: not robust). Q2b F vs F0:
+median −0.004, 3/7. Descriptive only: one prediction per cohort, no resampling.
 
 ## Q5 flux validation
 - **Part A, CCLE metabolomics (895 lines, 106 metabolites):** median Spearman ρ — flux 0.00, shuffled 0.00,
@@ -51,9 +58,13 @@ Summary statistics to be extracted in the final 06 run.
 ## Q6 interpretability (amendment A7; subsystems significant in ≥3 cohorts)
 Both F and E+F: ubiquinone synthesis (13/19 cohorts for E+F), fatty-acid biosynthesis (11), acyl-CoA
 hydrolysis (10), cytosolic fatty-acid activation (10), vitamin B6 metabolism (3).
-Caveat to address: reactions in linear pathways carry identical flux (fully coupled), so they share SHAP
-values and enter the top 5% together, inflating subsystem enrichment. Add a sensitivity analysis that
-collapses fully coupled reaction sets before the hypergeometric test.
+Sensitivity (run 1 Dec): fully coupled reaction sets (identical flux up to scale) collapsed to one unit
+before the test. Robust: ubiquinone synthesis (E+F 11/19 cohorts, F 9/19; median fold 15.8 and 10.0) and
+fatty-acid biosynthesis (6/19, 5/19). Acyl-CoA hydrolysis, cytosolic FA activation and vitamin B6 drop out:
+they were artefacts of coupled reactions.
+
+## Figures
+All six figures re-rendered 1 Dec in Arial (TrueType embedded); widths ≤183 mm; 600 dpi TIFF/PNG; source data per figure.
 
 ## Engineering changes made during the run (all synced to Drive; not yet committed)
 - runner: fold-level parallelism (joblib/loky, BLAS 1 thread/worker) — results unchanged (fixed seeds)
