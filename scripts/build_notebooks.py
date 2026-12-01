@@ -182,6 +182,11 @@ fetch_human_gem(MODEL_DIR)
 model = load_model(f"{MODEL_DIR}/Human-GEM.xml")
 data = Path(os.environ["GEYNIUS_DATA"])
 SUMMARY = {}
+if PART in ("all", "A") and (data / "raw" / "cptac_gbm" / "wang2021_tableS2.xlsx").exists():
+    # Tumour metabolome (CPTAC-GBM, Wang 2021 Table S2) -> processed parquet, once; large file, takes a few minutes.
+    sys.path.insert(0, f"{CODE}/scripts/data")
+    import cptac_gbm
+    cptac_gbm.metabolome()
 if RUN_METABOLITES and PART in ("all", "A"):
     names = [c for c in pd.read_parquet(data / "processed" / "ccle_metabolomics.parquet").columns if c != "ModelID"]
     mapping = map_metabolites(names, build_lookup(model, f"{MODEL_DIR}/metabolites.tsv"))
@@ -210,6 +215,16 @@ from geynius_research.analysis import summarise
 res = Path(os.environ["GEYNIUS_RESULTS"])
 pooled = summarise.write_all(res, res / "tables")
 print(pooled[["name", "pooled", "ci_low", "ci_high", "p", "p_holm", "i2"]])
+'''),
+    code('''# Q6 interpretability (protocol §9): exact linear SHAP of the Cox models with F and E+F, aggregated to
+# Human-GEM subsystems. Refits one model per cohort and arm (about 1 h in total, resumable).
+RUN_Q6 = True
+if RUN_Q6:
+    from geynius_flux import load_model
+    from geynius_research.analysis import interpret
+    gem = load_model(f"{ROOT}/data/raw/models/human-gem-v2.1.1/Human-GEM.xml")
+    q6 = interpret.run_q6(gem, progress=lambda **k: ctx.update(**k))
+    print(q6[q6["reported"]] if len(q6) else "no Q6 results")
 '''),
     code('''from geynius_research.analysis import figures
 made = figures.make_all(res, res / "figures")

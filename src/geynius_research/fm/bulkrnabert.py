@@ -129,10 +129,35 @@ def jax_params_to_state_dict(params: dict, prefix: str = "bulk_bert") -> dict:
     return {k: v.contiguous() for k, v in sd.items()}
 
 
+def _numpy_reconstruct_array(fun, args, arr_state, aval_state=None):
+    """Rebuild a pickled jax Array as a plain numpy array (ignores the jax abstract-value state)."""
+    arr = fun(*args)
+    arr.__setstate__(arr_state)
+    return arr
+
+
 def load_jax_params(path: str | Path) -> dict:
+    """Load the Haiku params pickle as numpy arrays.
+
+    The checkpoint was pickled with an older jax whose ShapedArray took `named_shape`; current jax
+    (e.g. on Colab) rejects it on unpickle. We never need jax arrays here, so jax's reconstructor is
+    swapped for a numpy one during the load (and restored after), whether or not jax is installed."""
     import joblib
     _install_jax_unpickle_shim()
-    return joblib.load(path)
+    mod = sys.modules.get("jax._src.array")
+    if mod is None:
+        try:
+            import jax._src.array as mod  # noqa: F401
+        except ImportError:
+            mod = None
+    original = getattr(mod, "_reconstruct_array", None) if mod is not None else None
+    if mod is not None:
+        mod._reconstruct_array = _numpy_reconstruct_array
+    try:
+        return joblib.load(path)
+    finally:
+        if mod is not None and original is not None:
+            mod._reconstruct_array = original
 
 
 # ------------------------------------------------------------------------------------------

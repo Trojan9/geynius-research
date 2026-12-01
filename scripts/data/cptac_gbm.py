@@ -50,12 +50,14 @@ def metabolome() -> None:
               f"    (NIHMS1665743-supplement-3.xlsx) and save it as {x}")
         return
     log_file("cptac_gbm_wang2021_tableS2", SUPP_URL, x, note="manual browser download")
-    sheets = pd.read_excel(x, sheet_name=None, header=None, nrows=0)
-    for name in sheets:
+    for name in pd.ExcelFile(x).sheet_names:
         low = name.lower()
-        if "metabol" in low or "lipid" in low:
+        if ("metabol" in low or "lipid" in low) and not low.startswith("cbttc"):
+            out = f"cptac_gbm_{low.replace('_normalized', '')}.parquet"   # metabolome, lipidome_positive/negative
+            if (PROC / out).exists():
+                print(f"  [done] {out}")
+                continue
             d = pd.read_excel(x, sheet_name=name)
-            out = "cptac_gbm_" + ("lipidome" if "lipid" in low else "metabolome") + ".parquet"
             d.columns = d.columns.astype(str)
             d.to_parquet(PROC / out)
             print(f"  wrote {out} from sheet '{name}' shape={d.shape}")

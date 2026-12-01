@@ -25,10 +25,24 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
+from joblib import Parallel, delayed, parallel_config
 
 from . import metrics, models, splits
 
 log = logging.getLogger("geynius.runner")
+
+
+def _n_jobs() -> int:
+    """Worker processes for fold-level parallelism (GEYNIUS_N_JOBS overrides; default all cores)."""
+    return int(os.environ.get("GEYNIUS_N_JOBS", os.cpu_count() or 1))
+
+
+def _parallel(tasks):
+    """Run independent model fits in separate processes. Each fit is single-threaded (BLAS pinned to
+    one thread per worker), and every fit keeps its own fixed seed, so results do not depend on the
+    number of workers."""
+    with parallel_config(backend="loky", inner_max_num_threads=1):
+        return Parallel(n_jobs=_n_jobs())(tasks)
 BLOCK_FILES = {"rna": "rna", "met": "met", "flux": "flux", "path": "path", "emb": "emb"}
 
 
@@ -144,6 +158,33 @@ def _variants(arm: str, cfg: dict):
     return out
 
 
+def _cv_fold(X, y, arm, cfg_v, model, r, f, tr, te, meta):
+    """Fit one outer fold and score it (runs inside a worker process)."""
+    import warnings
+    warnings.filterwarnings("ignore")
+    est = models.coxnet_model(arm, cfg_v, seed=r) if model == "coxnet" else \
+        models.rsf_search(arm, cfg_v, int(y[tr]["event"].sum()), r)
+    risk, surv, params = models.fit_predict(est, X.iloc[tr], y[tr], X.iloc[te])
+    row = {**meta, "repeat": r, "fold": f, "n_train": len(tr), "n_test": len(te),
+           "events_test": int(y[te]["event"].sum()),
+           "harrell_c": metrics.harrell_c(y[te]["event"], y[te]["time"], risk),
+           "params": json.dumps(params, default=str)}
+    try:
+        row["uno_c"] = metrics.uno_c(y[tr], y[te], risk)
+    except Exception:  # noqa: BLE001
+        row["uno_c"] = np.nan
+    try:
+        row.update(metrics.td_auc(y[tr], y[te], risk))
+    except Exception:  # noqa: BLE001 - secondary metric; never lose a fold to it
+        pass
+    try:
+        row["ibs"] = metrics.ibs(y[tr], y[te], surv) if surv is not None else np.nan
+    except Exception:  # noqa: BLE001 - IBS is a secondary metric; never lose a fold to it
+        row["ibs"] = np.nan
+    row["risk_finite"] = bool(np.isfinite(risk).all())
+    return row
+
+
 def run_cohort(dataset: str, cohort: str, arms=None, cfg_path="configs/models.yaml", model="coxnet"):
     cfg = yaml.safe_load(open(cfg_path))
     _, res = paths()
@@ -180,25 +221,25 @@ def run_cohort(dataset: str, cohort: str, arms=None, cfg_path="configs/models.ya
             X = X.loc[X.index.intersection(pd.Index(sp["sample_id"].unique()))]
             y = metrics.to_surv(*_ey(dataset, cohort, X.index))
             pos = {s: i for i, s in enumerate(X.index)}
+            folds = []
             for r, f, tr_ids, te_ids in splits.iter_folds(sp):
-                tr = np.array([pos[s] for s in tr_ids if s in pos])
-                te = np.array([pos[s] for s in te_ids if s in pos])
-                est = models.coxnet_model(arm, cfg_v, seed=r) if model == "coxnet" else models.rsf_search(arm, cfg_v, int(y[tr]["event"].sum()), r)
-                risk, surv, params = models.fit_predict(est, X.iloc[tr], y[tr], X.iloc[te])
-                row = {"dataset": dataset, "cohort": cohort, "arm": arm, "variant": variant, "model": model,
-                       "repeat": r, "fold": f, "n_train": len(tr), "n_test": len(te),
-                       "events_test": int(y[te]["event"].sum()),
-                       "harrell_c": metrics.harrell_c(y[te]["event"], y[te]["time"], risk),
-                       "params": json.dumps(params, default=str)}
-                try:
-                    row["uno_c"] = metrics.uno_c(y[tr], y[te], risk)
-                except Exception:  # noqa: BLE001
-                    row["uno_c"] = np.nan
-                row.update(metrics.td_auc(y[tr], y[te], risk))
-                row["ibs"] = metrics.ibs(y[tr], y[te], surv) if surv is not None else np.nan
-                rows.append(row)
+                folds.append((r, f, np.array([pos[s] for s in tr_ids if s in pos]),
+                              np.array([pos[s] for s in te_ids if s in pos])))
+            meta = {"dataset": dataset, "cohort": cohort, "arm": arm, "variant": variant, "model": model}
+            rows = _parallel(delayed(_cv_fold)(X, y, arm, cfg_v, model, r, f, tr, te, meta)
+                             for r, f, tr, te in folds)
             pd.DataFrame(rows).to_parquet(out, index=False)
             log.info("%s %s %s %s done in %.0fs", dataset, cohort, arm, variant, time.time() - t0)
+
+
+def _lc_fit(X, y, arm, cfg, f, sz, rep, sub, te, meta):
+    """One learning-curve fit (runs inside a worker process)."""
+    import warnings
+    warnings.filterwarnings("ignore")
+    est = models.coxnet_model(arm, cfg, seed=rep)
+    risk, _, _ = models.fit_predict(est, X.iloc[sub], y[sub], X.iloc[te])
+    return {**meta, "size": str(sz), "rep": rep, "fold": f, "n_train": len(sub),
+            "harrell_c": metrics.harrell_c(y[te]["event"], y[te]["time"], risk)}
 
 
 def run_learning_curve(dataset: str, cohort: str, cfg_path="configs/models.yaml"):
@@ -208,7 +249,11 @@ def run_learning_curve(dataset: str, cohort: str, cfg_path="configs/models.yaml"
     _, res = paths()
     outdir = res / "learning_curve"
     outdir.mkdir(parents=True, exist_ok=True)
-    sp = pd.read_csv(res / "splits" / f"{dataset}_{cohort}.csv", dtype={"sample_id": str})
+    split_file = res / "splits" / f"{dataset}_{cohort}.csv"
+    if not split_file.exists():  # notebook 03 has not reached this cohort yet; a later rerun fills it in
+        log.warning("LC %s %s: no splits yet (run notebook 03 first) - skipped", dataset, cohort)
+        return
+    sp = pd.read_csv(split_file, dtype={"sample_id": str})
     sp = sp[sp["repeat"] == lc["outer_repeat"]]
     for arm in lc["arms"]:
         f0 = "flux0_s0" if "flux0" in models.ARMS[arm] else None
@@ -218,17 +263,16 @@ def run_learning_curve(dataset: str, cohort: str, cfg_path="configs/models.yaml"
             out = outdir / f"{dataset}__{cohort}__{arm}__n{size}.parquet"
             if out.exists():
                 continue
-            rows = []
+            jobs = []
             for r, f, tr_ids, te_ids in splits.iter_folds(sp):
                 tr_all = np.array([pos[s] for s in tr_ids if s in pos])
                 te = np.array([pos[s] for s in te_ids if s in pos])
                 for sz, rep, sub in splits.learning_curve_subsets(tr_all, y[tr_all]["event"], [size],
                                                                   lc["repeats"], seed=1000 * f + 7):
-                    est = models.coxnet_model(arm, cfg, seed=rep)
-                    risk, _, _ = models.fit_predict(est, X.iloc[sub], y[sub], X.iloc[te])
-                    rows.append({"dataset": dataset, "cohort": cohort, "arm": arm, "size": str(sz), "rep": rep,
-                                 "fold": f, "n_train": len(sub),
-                                 "harrell_c": metrics.harrell_c(y[te]["event"], y[te]["time"], risk)})
+                    jobs.append((f, sz, rep, sub, te))
+            meta = {"dataset": dataset, "cohort": cohort, "arm": arm}
+            rows = _parallel(delayed(_lc_fit)(X, y, arm, cfg, f, sz, rep, sub, te, meta)
+                             for f, sz, rep, sub, te in jobs)
             pd.DataFrame(rows).to_parquet(out, index=False)
             log.info("LC %s %s %s n=%s done", dataset, cohort, arm, size)
 

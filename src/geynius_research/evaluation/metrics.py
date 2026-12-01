@@ -36,11 +36,31 @@ def _valid_times(y_train, y_test, times):
 
 def td_auc(y_train, y_test, risk, times_days=(365, 1095, 1825)) -> dict:
     """Time-dependent AUC at 1/3/5 years (times in days). Times outside follow-up are skipped (NaN)."""
-    t = _valid_times(y_train, y_test, times_days)
     out = {f"auc_{int(x)}d": np.nan for x in times_days}
+    out["auc_restricted"] = False
+    risk = np.asarray(risk, float)
+    t = _valid_times(y_train, y_test, times_days)
     if len(t):
-        aucs, _ = cumulative_dynamic_auc(y_train, y_test, np.asarray(risk, float), t)
-        out.update({f"auc_{int(x)}d": float(a) for x, a in zip(t, aucs)})
+        try:
+            aucs, _ = cumulative_dynamic_auc(y_train, y_test, risk, t)
+            out.update({f"auc_{int(x)}d": float(a) for x, a in zip(t, aucs)})
+            return out
+        except ValueError:
+            pass  # IPCW undefined beyond the training follow-up: fall back below (flagged)
+    # Fallback (flagged in the output): score only test patients followed within the training window,
+    # the same rule as ibs. The C-index always uses every test patient.
+    keep = y_test["time"] < y_train["time"].max()
+    if keep.sum() < 10 or not y_test["event"][keep].any():
+        return out
+    yt = y_test[keep]
+    t = _valid_times(y_train, yt, times_days)
+    if len(t):
+        try:
+            aucs, _ = cumulative_dynamic_auc(y_train, yt, risk[keep], t)
+            out.update({f"auc_{int(x)}d": float(a) for x, a in zip(t, aucs)})
+            out["auc_restricted"] = True
+        except ValueError:
+            pass
     return out
 
 
@@ -66,6 +86,8 @@ def ibs(y_train, y_test, surv_fns, n_times: int = 50) -> float:
     if len(times) < 2:
         return float("nan")
     preds = np.vstack([fn(times) for fn in fns])
+    if not np.isfinite(preds).all():  # baseline-hazard overflow at extreme risk scores: IBS undefined
+        return float("nan")            # for this fold (the C-index uses risk scores and is unaffected)
     return float(integrated_brier_score(y_train, yt, preds, times))
 
 

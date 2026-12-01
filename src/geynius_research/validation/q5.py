@@ -85,7 +85,10 @@ def _rho_table(pred: pd.DataFrame, meas: pd.DataFrame) -> pd.Series:
     for m in pred.columns:
         x, y = pred[m], meas[m]
         ok = x.notna() & y.notna()
-        if ok.sum() < 20 or x[ok].nunique() < 3:
+        if ok.sum() < 20:
+            out[m] = np.nan  # too few lines with both values: missing, never silently zero
+            continue
+        if x[ok].nunique() < 3:
             out[m] = 0.0  # no variation across lines (e.g. expression-free pFBA): no agreement by construction
             continue
         out[m] = spearmanr(x[ok], y[ok]).statistic
@@ -112,6 +115,7 @@ def run_part_a(model, mapping: pd.DataFrame, n_null: int = 5) -> dict:
     null = [flux_pred(f"flux0_s{k}.parquet") for k in range(n_null) if (fdir / f"flux0_s{k}.parquet").exists()]
     met = pd.read_parquet(fdir / "met.parquet")
     met.index = met.index.astype(str)
+    met = met.loc[:, met.notna().any()]  # genes never measured would turn every score that uses them into NaN
     W, names = gene_score_matrix(model, mapping, list(met.columns))
     preds["M"] = pd.DataFrame(met.fillna(met.mean()).to_numpy(np.float64) @ W.T.toarray(), index=met.index,
                               columns=names)
@@ -127,6 +131,7 @@ def run_part_a(model, mapping: pd.DataFrame, n_null: int = 5) -> dict:
     rho.to_csv(out / "q5a_rho_per_metabolite.csv")
 
     summary = {"n_lines": int(len(lines)), "n_metabolites": int(len(rho)),
+               "n_scored": rho.notna().sum().astype(int).to_dict(),
                "median_rho": rho.median().round(4).to_dict()}
     tests = []
     for comp in [c for c in ["F0", "M", "noexpr"] if c in rho]:
@@ -219,6 +224,16 @@ def screen_line(engine, rxn_expr: np.ndarray | None, ko: dict[str, list[str]], f
     return pd.Series(out, dtype=float)
 
 
+def _screen_and_save(model, cfg, shuffled: bool, expr_row, out_file, line):
+    """Worker: knock out every gene in one cell line and save the biomass ratios."""
+    from geynius_flux import FluxEngine
+    from geynius_flux.gpr import gene_label_permutation
+    engine = FluxEngine(model, cfg)
+    perm = gene_label_permutation(len(model.genes), 0) if shuffled else None
+    screen_line(engine, expr_row, knockout_map(model, perm)).rename("ratio").to_frame().to_parquet(out_file)
+    return line
+
+
 def run_part_b(model, n_lines: int = 60, seed: int = 0, part: slice = slice(None), progress=None) -> None:
     """Checkpointed per (variant, line) to results/validation/depmap/."""
     from geynius_flux import FluxConfig, FluxEngine
@@ -227,23 +242,25 @@ def run_part_b(model, n_lines: int = 60, seed: int = 0, part: slice = slice(None
     out = res / "validation" / "depmap"
     out.mkdir(parents=True, exist_ok=True)
     lines = select_lines(n_lines, seed)
-    (out / "lines.json").write_text(json.dumps(lines))
+    if not (out / "lines.json").exists():  # parallel PART tabs must not race to create the same file
+        (out / "lines.json").write_text(json.dumps(lines))
     tpm = pd.read_parquet(data / "processed" / "ccle_tpm.parquet")
     tpm.index = tpm.index.astype(str)
     variants = {"F": FluxConfig(method="eflux_pfba"), "F0": FluxConfig(method="eflux_pfba", null_seed=0)}
+    from joblib import Parallel, delayed, parallel_config
+    import os
+    n_jobs = int(os.environ.get("GEYNIUS_N_JOBS", os.cpu_count() or 1))
     for name, cfg in variants.items():
         engine = FluxEngine(model, cfg)
-        perm = gene_label_permutation(len(model.genes), 0) if name == "F0" else None
-        ko = knockout_map(model, perm)
         rxn = engine.mapper.map(tpm.loc[[l for l in lines if l in tpm.index]])
-        for i, line in enumerate(lines[part]):
-            f = out / f"{name}__{line}.parquet"
-            if f.exists() or line not in rxn.index:
-                continue
-            s = screen_line(engine, rxn.loc[line].to_numpy(), ko)
-            s.rename("ratio").to_frame().to_parquet(f)
-            if progress:
-                progress(variant=name, line=line, done=i + 1)
+        todo = [l for l in lines[part] if l in rxn.index and not (out / f"{name}__{l}.parquet").exists()]
+        # One cell line per worker process; each worker builds its own LP, results are checkpointed per line.
+        with parallel_config(backend="loky", inner_max_num_threads=1):
+            for k, line in enumerate(Parallel(n_jobs=n_jobs, return_as="generator_unordered")(
+                    delayed(_screen_and_save)(model, cfg, name == "F0", rxn.loc[l].to_numpy(),
+                                              out / f"{name}__{l}.parquet", l) for l in todo)):
+                if progress:
+                    progress(variant=name, line=line, done=k + 1, of=len(todo))
     f = out / "noexpr__generic.parquet"
     if not f.exists():
         engine = FluxEngine(model, FluxConfig(method="eflux_pfba"))

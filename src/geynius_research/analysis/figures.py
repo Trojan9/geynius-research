@@ -73,7 +73,7 @@ def fig2_performance(tables: Path, out: Path):
         ax.plot([row["ci_low"], row["ci_high"]], [y, y], color=style.SEMANTIC["ink"], lw=1.2, zorder=3)
         ax.scatter([row["pooled"]], [y], marker="D", s=22, color=ARM_COLOUR[row["a"]],
                    edgecolor=style.SEMANTIC["ink"], lw=0.6, zorder=4)
-        ax.text(1.02, y, f"{row['pooled']:+.3f}\nP(Holm) = {row['p_holm']:.2g}", transform=ax.get_yaxis_transform(),
+        ax.text(1.02, y, f"ΔC {row['pooled']:+.4f}\nP(Holm) = {row['p_holm']:.2g}", transform=ax.get_yaxis_transform(),
                 va="center", fontsize=5)
     ax.axvline(0, color=style.SEMANTIC["ink"], lw=0.6)
     for x in (-0.01, 0.01):
@@ -90,39 +90,69 @@ def fig2_performance(tables: Path, out: Path):
 
 
 # ------------------------------------------------------------------------------- Fig 3
+def _spread_labels(ys, min_gap):
+    """Nudge label y-positions apart (keeps order) so direct labels never overlap."""
+    order = np.argsort(ys)
+    out = np.asarray(ys, float).copy()
+    for i in range(1, len(order)):
+        prev, cur = order[i - 1], order[i]
+        if out[cur] - out[prev] < min_gap:
+            out[cur] = out[prev] + min_gap
+    return out
+
+
 def fig3_learning_curves(res: Path, tables: Path, out: Path):
     files = sorted((res / "learning_curve").glob("*.parquet"))
     if not files:
         return None
     lc = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
-    # per cohort/arm/size mean over folds and reps, then across-cohort mean and 95% CI
+    lc = lc[lc["size"].astype(str) != "all"].copy()
+    lc["size"] = lc["size"].astype(int)
+    # Per cohort/arm/size: mean over folds and subsamples. A cohort counts at a nominal size only if it
+    # actually reached it (small cohorts cannot provide 400 training patients).
     g = lc.groupby(["cohort", "arm", "size"], as_index=False).agg(c=("harrell_c", "mean"), n=("n_train", "mean"))
-    agg = g.groupby(["arm", "size"], as_index=False).agg(c=("c", "mean"), sd=("c", "std"), k=("c", "size"), n=("n", "median"))
+    g = g[g["n"] >= 0.9 * g["size"]]
+    agg = g.groupby(["arm", "size"], as_index=False).agg(c=("c", "mean"), sd=("c", "std"), k=("cohort", "nunique"))
     agg["se"] = agg["sd"] / np.sqrt(agg["k"])
+    sizes = sorted(agg["size"].unique())
     fig, axes = style.figure("double", 62, ncols=2, gridspec_kw={"wspace": 0.75})
     ax = axes[0]
-    for arm in [a for a in ARM_ORDER if a in agg.arm.unique()]:
-        d = agg[agg.arm == arm].sort_values("n")
-        ax.plot(d["n"], d["c"], color=ARM_COLOUR[arm], marker="o", ms=3)
-        ax.fill_between(d["n"], d["c"] - 1.96 * d["se"], d["c"] + 1.96 * d["se"], color=ARM_COLOUR[arm], alpha=0.15, lw=0)
-        ax.text(d["n"].iloc[-1] * 1.08, d["c"].iloc[-1], ARM_LABEL[arm], fontsize=5, va="center")
+    arms = [a for a in ARM_ORDER if a in agg.arm.unique()]
+    ends = []
+    for j, arm in enumerate(arms):
+        d = agg[agg.arm == arm].sort_values("size")
+        xo = d["size"] * (1 + (j - (len(arms) - 1) / 2) * 0.025)  # small dodge so error bars do not stack
+        ax.errorbar(xo, d["c"], yerr=1.96 * d["se"], color=ARM_COLOUR[arm], marker="o", ms=2.5, lw=1,
+                    capsize=1, elinewidth=0.6)
+        ends.append((arm, d["size"].iloc[-1], d["c"].iloc[-1]))
+    span = agg["c"].max() - agg["c"].min()
+    ly = _spread_labels([e[2] for e in ends], 0.075 * span)
+    for (arm, x, _), y in zip(ends, ly):
+        ax.text(x * 1.25, y, ARM_LABEL[arm], fontsize=5, va="center", color=style.NEUTRAL["ink"])
     ax.set_xscale("log", base=2)
-    ax.set_xlabel("Training patients (log scale)")
-    ax.set_ylabel("C-index (mean over cohorts)")
+    ax.set_xticks(sizes, [str(s_) for s_ in sizes])
+    ax.set_xlabel("Training patients")
+    ax.set_ylabel("C-index (mean over cohorts, 95% CI)")
     style.panel_label(ax, "a")
     ax = axes[1]
     w = g.pivot_table(index=["cohort", "size"], columns="arm", values="c")
-    nmap = g.groupby(["cohort", "size"])["n"].mean()
-    for a, b, col in [("F", "E", ARM_COLOUR["F"]), ("E+F", "E", ARM_COLOUR["E+F"]), ("F", "M", ARM_COLOUR["M"])]:
-        if a in w and b in w:
-            d = pd.DataFrame({"dc": w[a] - w[b], "n": nmap}).dropna()
-            s = d.groupby(d["n"].round(-1)).agg(m=("dc", "mean"), se=("dc", "sem"))
-            ax.errorbar(s.index, s["m"], yerr=1.96 * s["se"], color=col, marker="o", ms=3, capsize=1.5, lw=1)
-            ax.text(s.index[-1] * 1.08, s["m"].iloc[-1], f"{ARM_LABEL[a]} − {ARM_LABEL[b]}", fontsize=5, va="center")
+    ends = []
+    for a_, b_, col in [("F", "E", ARM_COLOUR["F"]), ("E+F", "E", ARM_COLOUR["E+F"]), ("F", "M", ARM_COLOUR["M"])]:
+        if a_ in w and b_ in w:
+            d = (w[a_] - w[b_]).dropna().rename("dc").reset_index()
+            s_ = d.groupby("size").agg(m=("dc", "mean"), se=("dc", "sem"), k=("cohort", "nunique"))
+            ax.errorbar(s_.index, s_["m"], yerr=1.96 * s_["se"], color=col, marker="o", ms=2.5, capsize=1,
+                        lw=1, elinewidth=0.6)
+            ends.append((f"{ARM_LABEL[a_]} − {ARM_LABEL[b_]}", s_.index[-1], s_["m"].iloc[-1]))
+            kk = s_["k"]
+    ly = _spread_labels([e[2] for e in ends], 0.006)
+    for (lab, x, _), y in zip(ends, ly):
+        ax.text(x * 1.25, y, lab, fontsize=5, va="center", color=style.NEUTRAL["ink"])
     ax.axhline(0, color=style.SEMANTIC["ink"], lw=0.6)
     ax.set_xscale("log", base=2)
-    ax.set_xlabel("Training patients (log scale)")
-    ax.set_ylabel("ΔC-index")
+    ax.set_xticks(sizes, [f"{s_}\n(k={int(kk.get(s_, 0))})" for s_ in sizes])
+    ax.set_xlabel("Training patients (k = cohorts)")
+    ax.set_ylabel("ΔC-index (95% CI)")
     style.panel_label(ax, "b")
     slopes = tables / "learning_curve_slopes.csv"
     meta = {"slopes": pd.read_csv(slopes).to_dict("records")} if slopes.exists() else {}
@@ -149,16 +179,28 @@ def fig4_external(res: Path, out: Path):
                    edgecolor="white", zorder=3)
     ax.axhline(0.5, color=style.NEUTRAL["ns"], lw=0.6, ls=(0, (2, 2)))
     lab = prim.groupby("ext_cohort")[["n_test", "events_test"]].first().reindex(cohorts)
-    ax.set_xticks(range(len(cohorts)), [f"{c}\nn={int(r.n_test)}, ev={int(r.events_test)}" for c, r in lab.iterrows()],
+    short = lambda c: c.replace("CPTAC-", "")  # noqa: E731
+    ax.set_xticks(range(len(cohorts)), [f"{short(c)}\n{int(r.n_test)} / {int(r.events_test)}" for c, r in lab.iterrows()],
                   rotation=0, fontsize=5)
+    ax.set_xlabel("External cohort (CPTAC unless stated): patients / deaths", fontsize=5.5)
     ax.set_ylabel("External C-index")
     ax.legend(ncol=2, loc="upper left", bbox_to_anchor=(0, 1.32), fontsize=5, handletextpad=0.2, columnspacing=0.8)
     style.panel_label(ax, "a", y=1.33)
     ax = axes[1]
+    lo, hi = -1.0, 6.0  # display window; slopes outside it are drawn at the edge as open markers and counted
+    n_out = 0
     for j, arm in enumerate(arms):
         d = prim[prim.arm == arm]
-        ax.scatter(d["calibration_slope"], np.full(len(d), j) + np.random.default_rng(j).uniform(-0.15, 0.15, len(d)),
-                   s=8, color=ARM_COLOUR[arm], lw=0)
+        v = d["calibration_slope"].to_numpy()
+        yj = np.full(len(d), j) + np.random.default_rng(j).uniform(-0.15, 0.15, len(d))
+        inside = (v >= lo) & (v <= hi)
+        n_out += int((~inside & np.isfinite(v)).sum())
+        ax.scatter(v[inside], yj[inside], s=8, color=ARM_COLOUR[arm], lw=0)
+        ax.scatter(np.clip(v[~inside], lo, hi), yj[~inside], s=10, facecolor="white", edgecolor=ARM_COLOUR[arm], lw=0.6)
+    ax.set_xlim(lo - 0.2, hi + 0.2)
+    if n_out:
+        ax.text(1.0, 1.02, f"open markers: {n_out} slopes outside [{lo:g}, {hi:g}], shown at the edge",
+                transform=ax.transAxes, ha="right", va="bottom", fontsize=4.5, color=style.NEUTRAL["pill"])
     ax.axvline(1, color=style.SEMANTIC["ink"], lw=0.6)
     ax.set_yticks(range(len(arms)), [ARM_LABEL[a] for a in arms])
     ax.set_xlabel("Calibration slope (ideal = 1)")
@@ -223,7 +265,7 @@ def fig6_validation(res: Path, out: Path):
         srcs.append(rho.reset_index().melt(id_vars="metabolite", var_name="method", value_name="rho").assign(panel="a"))
     if auc_f.exists():
         auc = pd.read_csv(auc_f)
-        cols = [c for c in ["auroc_noexpr", "auroc_F0", "auroc_F"] if c in auc]
+        cols = [c for c in ["auroc_F0", "auroc_noexpr", "auroc_F"] if c in auc]  # null -> generic -> line-specific
         names = {"auroc_noexpr": "Generic model", "auroc_F0": "Shuffled", "auroc_F": "Line-specific flux"}
         ax = axes[1]
         for _, r in auc[cols].iterrows():
@@ -240,11 +282,98 @@ def fig6_validation(res: Path, out: Path):
     return style.save(fig, "fig6_flux_validation", out, data=pd.concat(srcs, ignore_index=True))
 
 
+def _study_counts(data: Path) -> dict:
+    """Sample counts for the overview figure, read from the processed data (never typed by hand)."""
+    n = {}
+    try:
+        clin = pd.read_parquet(data / "processed" / "tcga_clinical.parquet")
+        n["tcga"] = len(clin)
+        n["tcga_cohorts"] = clin["cohort"].nunique()
+    except Exception:  # noqa: BLE001
+        pass
+    for ds in ["cptac", "metabric", "ccle"]:
+        f = data / "features" / ds / "emb.parquet"
+        if f.exists():
+            n[ds] = len(pd.read_parquet(f, columns=[]))
+    return n
+
+
+def fig1_overview(data: Path, out: Path):
+    """Study overview: data -> feature arms -> models -> questions (reference-paper recipe: left-to-right
+    flow, modality colours shared with every other figure, rounded tiles, one arrow style)."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    n = _study_counts(data)
+    fmt = lambda k, unit="": f"n = {n[k]:,}{unit}" if k in n else ""  # noqa: E731
+    fig, ax = style.figure("double", 78)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 60)
+    ax.axis("off")
+    ink, tile = style.NEUTRAL["ink"], style.NEUTRAL["tile"]
+
+    def box(x, y, w, h, title, sub="", colour=None, fs=6):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
+                                    fc=style.tint(colour, 0.85) if colour else tile,
+                                    ec=colour or style.NEUTRAL["ns"], lw=0.8))
+        if not sub:
+            ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=fs, fontweight="bold",
+                    color=ink)
+            return
+        # Centre the title + subtitle block vertically, whatever the number of subtitle lines.
+        n_sub = sub.count("\n") + 1
+        block = 2.3 + 1.9 * n_sub
+        top = y + h / 2 + block / 2
+        ax.text(x + w / 2, top, title, ha="center", va="top", fontsize=fs, fontweight="bold", color=ink)
+        ax.text(x + w / 2, top - 2.4, sub, ha="center", va="top", fontsize=5, color=ink, linespacing=1.1)
+
+    def arrow(x0, y0, x1, y1):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=6,
+                                     lw=0.7, color=style.NEUTRAL["pill"]))
+
+    heads = [(2, "Data"), (27, "Features (arms)"), (55, "Model"), (77, "Questions")]
+    for x, h in heads:
+        ax.text(x, 59.5, h, fontsize=7, fontweight="bold", color=ink, va="top")
+
+    M = style.MODALITY
+    tcga_sub = f"{n.get('tcga_cohorts', '')} cancer types, {fmt('tcga')}".strip(", ")
+    box(1, 43, 21, 9, "TCGA (development)", tcga_sub, M["rna"])
+    ext = "; ".join(f"{lab} {fmt(k)}" for lab, k in [("CPTAC", "cptac"), ("METABRIC", "metabric")] if fmt(k))
+    box(1, 31, 21, 8, "External test", ext, M["clinical"])
+    box(1, 19, 21, 8, "CCLE + DepMap", "metabolomics, CRISPR " + fmt('ccle'), M["protein_metabolite"])
+
+    arms = [("Clinical (C)", M["clinical"]), ("RNA (R) · pathways (P)", M["rna"]),
+            ("Foundation model (E)", M["dna"]), ("Metabolic genes (M)", style.tint(M["rna"], 0.4)),
+            ("Flux: E-Flux + pFBA (F)", M["protein_metabolite"]), ("Shuffled-GPR flux (F0)", "#9E9E9E")]
+    for i, (lab, col) in enumerate(arms):
+        box(26, 50 - i * 7.2, 24, 5.4, lab, colour=col, fs=5.5)
+    for y in (47.5, 35):
+        arrow(22.6, y, 25.4, y)
+    ax.text(38, 4.5, "Human-GEM v2.1.1 · BulkFormer (no TCGA pretraining)\nall arms share patients and splits",
+            ha="center", fontsize=5, color=ink)
+
+    box(54, 33, 19, 15, "Elastic-net Cox", "5×5 repeated CV\nnested tuning\nPCA within folds", M["model_output"])
+    for i in range(6):
+        arrow(50.6, 52.7 - i * 7.2, 53.6, 41)
+
+    qs = [("Q1", "Does flux add to the FM?"), ("Q2", "Is the network needed?\n(F vs M, F vs F0)"),
+          ("Q3", "Small cohorts\n(learning curves)"), ("Q4", "External validation"),
+          ("Q5", "Fluxes vs measured\nmetabolism"), ("Q6", "Which subsystems\ndrive risk?")]
+    for i, (q, t) in enumerate(qs):
+        y = 48.5 - i * 8.0
+        box(77, y, 21, 7.2, q, t, M["model_output"] if q in ("Q1", "Q2") else None, fs=6)
+        arrow(73.6, 40.5, 76.4, y + 3.6)
+    style.panel_label(ax, "a", x=0.0, y=1.0)
+    return style.save(fig, "fig1_study_overview", out, data=pd.DataFrame([n]),
+                      meta={"counts_source": "data/processed and data/features"})
+
+
 def make_all(res: str | Path, out: str | Path, journal: str = "nature"):
     style.apply(journal)
     res, out = Path(res), Path(out)
     tables = res / "tables"
-    made = [fig2_performance(tables, out), fig3_learning_curves(res, tables, out), fig4_external(res, out),
+    import os
+    data = Path(os.environ.get("GEYNIUS_DATA", "data"))
+    made = [fig1_overview(data, out), fig2_performance(tables, out), fig3_learning_curves(res, tables, out),
+            fig4_external(res, out),
             fig5_mechanism(res, tables, out), fig6_validation(res, out)]
     plt.close("all")
     return [m for m in made if m is not None]
