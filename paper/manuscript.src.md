@@ -1,7 +1,7 @@
 ---
 title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
 author:
-  - "Oluwatimilehin Emmanuel Banjo, Independent researcher (ORCID: https://orcid.org/0009-0002-5521-9942) {{TBD: corresponding-author email}}"
+  - "Oluwatimilehin Emmanuel Banjo, Independent researcher (ORCID: https://orcid.org/0009-0002-5521-9942); correspondence: timmybanjo2@gmail.com"
 bibliography: references.bib
 link-citations: true
 # Build (CI, not locally): python scripts/render_manuscript.py && pandoc manuscript.md --citeproc --csl nature.csl -o manuscript.docx

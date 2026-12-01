@@ -93,7 +93,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 ### B3. Data
 | Item | Answer |
 |---|---|
-| Accessions | GDC projects TCGA-* and CPTAC-3/CPTAC-2; cBioPortal `brca_metabric`; DepMap release {{TBD}}; Human-GEM v2.1.1; FM checkpoints with commit hashes (`docs/methods/foundation-models.md`) |
+| Accessions | GDC projects TCGA-* and CPTAC-3/CPTAC-2; cBioPortal `brca_metabric`; DepMap Public 24Q4 (figshare 27993248); Human-GEM v2.1.1; FM checkpoints with commit hashes (`docs/methods/foundation-models.md`) |
 | Source data | One CSV per figure (`*_source_data.csv`) |
 | Restrictions | None for the processed open-access data used |
 | Data generated | Derived features, folds and per-fold results on Zenodo at submission |
