@@ -105,7 +105,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 | Race and ethnicity | Not used and not analysed; noted as a limitation on generalisability |
 | Population characteristics | Per-cohort n, events, endpoint, follow-up, age, sex and stage (ST1) |
 | Recruitment | Not applicable: secondary analysis of consortium data |
-| Ethics oversight | De-identified open-access data; no new ethics approval needed. {{TBD: confirm with the author's institution if required}} |
+| Ethics oversight | De-identified open-access data; no new ethics approval needed. The author is an independent researcher without an institutional review board |
 
 ### B5. Life sciences study design
 | Item | Answer |
@@ -125,5 +125,5 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 - [x] References trimmed to about 70 (73 cited).
 - [x] Exclusion counts and age/sex/stage summaries in ST1.
 - [x] TRIPOD+AI checklist (`docs/standards/tripod-ai.md`).
-- [ ] Author details: affiliation, ORCID, ethics confirmation.
+- [x] Author details: independent researcher, ORCID, no funding.
 - [ ] Data DOI deposited; v1.0.0 release.
