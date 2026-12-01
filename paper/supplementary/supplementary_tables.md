@@ -4,29 +4,29 @@
 
 ## Supplementary Table 1 | TCGA cohorts
 
-Patients and events in the shared analysis set (every model uses the same patients and folds). Endpoint per TCGA-CDR (OS, overall survival; PFI, progression-free interval).
+Eligible: primary tumour with RNA-seq and the TCGA-CDR endpoint (OS, overall survival; PFI, progression-free interval). Of 7,923 eligible patients in the 19 included cohorts, 79 were excluded because their patient-specific flux model had no feasible growth solution (A6), giving the shared analysis set used by every model. 14 further cohorts had fewer than 60 events and were not included: THCA (52), KIRP (44), READ (37), TGCT (35), UCS (35), SKCM (29), ACC (28), UVM (23), THYM (21), CHOL (18), DLBC (12), KICH (11), LAML (0), PCPG (0). Age: median (IQR), years. Stage: AJCC pathological stage, else clinical stage (for example FIGO), as used by the models; cohorts without either (for example gliomas and prostate cancer) have only age and sex plus the missing-stage indicator in their clinical block.
 
-| Cohort | Endpoint | Patients | Events | Median follow-up (years) |
-|---|---|---|---|---|
-| BLCA | OS | 404 | 177 | 2.44 |
-| BRCA | PFI | 1080 | 145 | 2.55 |
-| CESC | OS | 291 | 71 | 2.27 |
-| COAD | OS | 439 | 98 | 2.2 |
-| ESCA | OS | 184 | 77 | 1.52 |
-| GBM | OS | 155 | 122 | 2.62 |
-| HNSC | OS | 519 | 220 | 2.89 |
-| KIRC | OS | 531 | 175 | 4.56 |
-| LGG | PFI | 511 | 192 | 2.34 |
-| LIHC | OS | 365 | 130 | 2.24 |
-| LUAD | OS | 503 | 182 | 2.41 |
-| LUSC | OS | 494 | 212 | 3.03 |
-| MESO | OS | 85 | 73 | 5.25 |
-| OV | OS | 419 | 261 | 6.4 |
-| PAAD | OS | 177 | 93 | 2.02 |
-| PRAD | PFI | 497 | 93 | 2.57 |
-| SARC | OS | 259 | 98 | 3.78 |
-| STAD | OS | 388 | 156 | 1.86 |
-| UCEC | OS | 543 | 91 | 2.92 |
+| Cohort | Endpoint | Eligible | Excluded (flux) | Patients | Events | Median follow-up (y) | Age | Female (%) | Stage III–IV (%) | Stage missing (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BLCA | OS | 405 | 1 | 404 | 177 | 2.44 | 69 (60–76) | 26 | 67 | 0 |
+| BRCA | PFI | 1093 | 13 | 1080 | 145 | 2.55 | 58 (49–67) | 99 | 24 | 2 |
+| CESC | OS | 304 | 13 | 291 | 71 | 2.27 | 46 (38–56) | 100 | 21 | 2 |
+| COAD | OS | 455 | 16 | 439 | 98 | 2.2 | 68 (58–77) | 47 | 43 | 2 |
+| ESCA | OS | 184 | 0 | 184 | 77 | 1.52 | 61 (54–72) | 14 | 42 | 3 |
+| GBM | OS | 155 | 0 | 155 | 122 | 2.62 | 60 (52–70) | 36 | 0 | 100 |
+| HNSC | OS | 519 | 0 | 519 | 220 | 2.89 | 61 (53–69) | 26 | 79 | 0 |
+| KIRC | OS | 533 | 2 | 531 | 175 | 4.56 | 61 (52–70) | 35 | 39 | 1 |
+| LGG | PFI | 514 | 3 | 511 | 192 | 2.34 | 41 (33–53) | 45 | 0 | 100 |
+| LIHC | OS | 370 | 5 | 365 | 130 | 2.24 | 61 (52–69) | 33 | 24 | 7 |
+| LUAD | OS | 507 | 4 | 503 | 182 | 2.41 | 66 (59–72) | 54 | 21 | 2 |
+| LUSC | OS | 495 | 1 | 494 | 212 | 3.03 | 68 (62–73) | 26 | 18 | 1 |
+| MESO | OS | 86 | 1 | 85 | 73 | 5.25 | 64 (57–69) | 19 | 71 | 0 |
+| OV | OS | 419 | 0 | 419 | 261 | 6.4 | 59 (51–68) | 100 | 93 | 1 |
+| PAAD | OS | 178 | 1 | 177 | 93 | 2.02 | 65 (57–73) | 45 | 4 | 2 |
+| PRAD | PFI | 497 | 0 | 497 | 93 | 2.57 | 61 (56–66) | 0 | 0 | 100 |
+| SARC | OS | 259 | 0 | 259 | 98 | 3.78 | 61 (53–71) | 54 | 0 | 100 |
+| STAD | OS | 406 | 18 | 388 | 156 | 1.86 | 67 (58–72) | 35 | 52 | 4 |
+| UCEC | OS | 544 | 1 | 543 | 91 | 2.92 | 64 (57–71) | 100 | 28 | 0 |
 
 ## Supplementary Table 2 | Held-out C-index by model and specification
 
