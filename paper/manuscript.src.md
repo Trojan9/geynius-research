@@ -1,7 +1,7 @@
 ---
 title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
 author:
-  - "Oluwatimilehin Emmanuel Banjo {{TBD: affiliation, ORCID iD, corresponding-author email}}"
+  - "Oluwatimilehin Emmanuel Banjo, Independent researcher (ORCID: https://orcid.org/0009-0002-5521-9942) {{TBD: corresponding-author email}}"
 bibliography: references.bib
 link-citations: true
 # Build (CI, not locally): python scripts/render_manuscript.py && pandoc manuscript.md --citeproc --csl nature.csl -o manuscript.docx
@@ -169,7 +169,7 @@ Further information on research design is available in the Nature Portfolio Repo
 - TCGA RNA-seq and clinical data are openly available from the NCI Genomic Data Commons (https://portal.gdc.cancer.gov). Survival endpoints are from TCGA-CDR [@liu2018cdr].
 - CPTAC RNA-seq and clinical data are available from the GDC.
 - METABRIC expression and clinical data are available from cBioPortal (study `brca_metabric`).
-- CCLE expression and metabolomics and DepMap CRISPR data are from https://depmap.org (release {{TBD}}).
+- CCLE expression and metabolomics and DepMap CRISPR data are from https://depmap.org (DepMap Public 24Q4, figshare 27993248; CCLE metabolomics from Li et al. 2019).
 - Human-GEM v2.1.1 is from https://github.com/SysBioChalmers/Human-GEM.
 - BulkFormer-Atlas weights are from https://github.com/KangBoming/BulkFormer and BulkRNABert checkpoints from https://github.com/instadeepai/multiomics-open-research.
 - All derived features (patient fluxes, embeddings, pathway scores), fold assignments and per-fold results are deposited at Zenodo (DOI {{TBD}}).
@@ -186,15 +186,19 @@ All code is available at https://github.com/Trojan9/geynius-research and archive
 
 # Acknowledgements
 
-The author thanks Claude (Anthropic) for substantial assistance with study design, software, analysis, figures and drafting (see Methods, Use of large language models). {{TBD: other acknowledgements; funding goes in a separate statement.}}
+The author thanks Claude (Anthropic) for substantial assistance with study design, software, analysis, figures and drafting (see Methods, Use of large language models). 
 
 # Author contributions
 
 O.E.B.: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing (original draft, review and editing), project administration.
 
+# Funding
+
+This research received no specific funding.
+
 # Competing interests
 
-{{TBD: confirm}} The author declares no competing interests.
+The author declares no competing interests.
 
 # Figure legends
 

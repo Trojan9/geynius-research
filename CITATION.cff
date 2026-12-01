@@ -12,6 +12,8 @@ type: software
 authors:
   - given-names: "Oluwatimilehin Emmanuel"
     family-names: "Banjo"
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0002-5521-9942"
 license: MIT
 repository-code: "https://github.com/Trojan9/geynius-research"
 keywords:

@@ -38,8 +38,8 @@ Updated 1 December 2026 against manuscript draft v0.2. ☑ done · ◐ partly ·
 | 15 | Model output and thresholds | Continuous risk score; no thresholds | ☑ |
 | 16 | Differences between development and evaluation data | External cohorts differ in platform (METABRIC microarray) and endpoint; stated | ☑ |
 | 17 | Ethics | M "Ethics" | ☑ |
-| 18a | Funding | {{TBD}} | ◐ |
-| 18b | Conflicts of interest | Competing interests section | ◐ |
+| 18a | Funding | None (Funding statement) | ☑ |
+| 18b | Conflicts of interest | None declared | ☑ |
 | 18c | Protocol | `docs/protocol/study-protocol.md`, tag `protocol-v1.0`, amendments A1–A9 | ☑ |
 | 18d | Registration | Git tag and public repository (Zenodo 10.5281/zenodo.24722569); no external registry | ◐ |
 | 18e | Data sharing | Data availability; derived data DOI at submission | ◐ |
