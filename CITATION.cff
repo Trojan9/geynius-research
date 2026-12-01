@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it using the metadata below."
+title: "geynius-research: foundation-model embeddings vs mechanistic metabolic fluxes for cancer prognosis"
+abstract: >-
+  Code, pre-registered protocol and manuscript for a benchmark of transcriptomic representations for
+  survival prediction in 19 TCGA cancer cohorts (clinical covariates, expression, metabolic-gene
+  expression, patient-specific Human-GEM fluxes, shuffled-network fluxes, pathway activity and
+  foundation-model embeddings), with external validation in CPTAC and METABRIC and flux validation
+  against CCLE metabolomics and DepMap essentiality. Includes geynius_flux, an open Python library
+  for cohort-scale metabolic-flux featurisation.
+type: software
+authors:
+  - given-names: "Oluwatimilehin Emmanuel"
+    family-names: "Banjo"
+license: MIT
+repository-code: "https://github.com/Trojan9/geynius-research"
+keywords:
+  - cancer prognosis
+  - survival analysis
+  - genome-scale metabolic models
+  - flux balance analysis
+  - foundation models
+  - TCGA
+  - benchmark
+version: "0.2.0"
+date-released: "2026-12-01"
