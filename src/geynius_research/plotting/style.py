@@ -154,7 +154,7 @@ def _register_fonts() -> str:
     if d and Path(d).is_dir():
         for f in sorted(Path(d).glob("*.tt[fc]")):
             font_manager.fontManager.addfont(str(f))
-    resolved = font_manager.FontProperties(family="sans-serif")
+    resolved = font_manager.FontProperties(family=["sans-serif"])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         name = font_manager.get_font(font_manager.findfont(resolved)).family_name
