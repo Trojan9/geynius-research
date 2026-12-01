@@ -1,0 +1,337 @@
+analysis,arm,subsystem,n_cohorts_sig,n_cohorts,median_fold,median_shap_share,reported
+all reactions,E+F,Ubiquinone synthesis,13,19,17.88088235294118,0.0128120472078582,True
+all reactions,E+F,Fatty acid biosynthesis,11,19,10.429971988795518,0.0241802010435701,True
+all reactions,E+F,Acyl-CoA hydrolysis,10,19,7.558604917095483,0.0033119722033753,True
+all reactions,E+F,Fatty acid activation (cytosolic),10,19,14.900735294117649,0.0002307224927258,True
+all reactions,E+F,Vitamin B6 metabolism,3,19,0.0,0.0071403323721007,True
+all reactions,E+F,Transport reactions,2,19,0.7767984554688157,0.3641523799015033,False
+all reactions,E+F,Purine metabolism,2,19,0.0,0.0353174376418384,False
+all reactions,E+F,"Phenylalanine, tyrosine and tryptophan biosynthesis",2,19,0.0,0.0121810859043106,False
+all reactions,E+F,Exchange/demand reactions,1,19,0.0,0.0479208310191156,False
+all reactions,E+F,Glycolysis / Gluconeogenesis,1,19,0.0,0.0382804142258554,False
+all reactions,E+F,Tricarboxylic acid cycle and glyoxylate/dicarboxylate metabolism,1,19,0.0,0.0254636255603173,False
+all reactions,E+F,Cysteine and methionine metabolism,1,19,0.0,0.0170397044465273,False
+all reactions,E+F,Cholesterol metabolism,1,19,4.006060606060606,0.0096428731261476,False
+all reactions,E+F,Propanoate metabolism,1,19,0.0,0.0034935596025277,False
+all reactions,E+F,Pyrimidine metabolism,0,19,0.0,0.0257732373908343,False
+all reactions,E+F,Retinol metabolism,0,19,0.0,0.0240792662540041,False
+all reactions,E+F,Nucleotide metabolism,0,19,0.0,0.0237595950082041,False
+all reactions,E+F,"Alanine, aspartate and glutamate metabolism",0,19,0.0,0.0210720443553936,False
+all reactions,E+F,Fatty acid oxidation,0,19,0.0,0.0172301003704749,False
+all reactions,E+F,Bile acid biosynthesis,0,19,0.0,0.0170498132054524,False
+all reactions,E+F,Pentose phosphate pathway,0,19,0.0,0.0165322830125542,False
+all reactions,E+F,Glycerophospholipid metabolism,0,19,0.7655086848635236,0.0157522864242357,False
+all reactions,E+F,Arginine and proline metabolism,0,19,0.0,0.0113548004746196,False
+all reactions,E+F,"Glycine, serine and threonine metabolism",0,19,0.0,0.0111453765774439,False
+all reactions,E+F,"Valine, leucine, and isoleucine metabolism",0,19,0.0,0.0109389780813446,False
+all reactions,E+F,Oxidative phosphorylation,0,19,0.0,0.0089531312501823,False
+all reactions,E+F,Folate metabolism,0,19,0.0,0.0085285531726568,False
+all reactions,E+F,Miscellaneous,0,19,0.0,0.0082582584239366,False
+all reactions,E+F,Carnitine shuttle (cytosolic),0,19,2.003030303030303,0.0072694014746293,False
+all reactions,E+F,Beta oxidation of even-chain fatty acids (mitochondrial),0,19,0.0,0.0071922435103402,False
+all reactions,E+F,Vitamin D metabolism,0,19,0.0,0.0070447574442036,False
+all reactions,E+F,Glutathione metabolism,0,19,0.0,0.0069327123173543,False
+all reactions,E+F,Beta oxidation of di-unsaturated fatty acids (n-6) (mitochondrial),0,19,0.0,0.0066791579635789,False
+all reactions,E+F,Carnitine shuttle (mitochondrial),0,19,1.5282805429864252,0.0058316694607652,False
+all reactions,E+F,Cholesterol biosynthesis 2,0,19,0.0,0.0055989361326691,False
+all reactions,E+F,Omega-6 fatty acid metabolism,0,19,0.0,0.0055564834445733,False
+all reactions,E+F,Pantothenate and CoA metabolism,0,19,0.0,0.0055474121001462,False
+all reactions,E+F,Fructose and mannose metabolism,0,19,0.0,0.0053474189502796,False
+all reactions,E+F,Carnitine shuttle (endoplasmic reticular),0,19,0.0,0.0049749497679326,False
+all reactions,E+F,Formation and hydrolysis of cholesterol esters,0,19,0.0,0.0048459721232324,False
+all reactions,E+F,Cholesterol biosynthesis 1 (Bloch pathway),0,19,0.0,0.0043065861689517,False
+all reactions,E+F,Beta-alanine metabolism,0,19,0.0,0.0040779379167639,False
+all reactions,E+F,Fatty acid elongation (even-chain),0,19,0.0,0.0035889272479767,False
+all reactions,E+F,Vitamin A metabolism,0,19,0.0,0.003390245535271,False
+all reactions,E+F,Tyrosine metabolism,0,19,0.0,0.0025353840785059,False
+all reactions,E+F,Nicotinate and nicotinamide metabolism,0,19,0.0,0.0024412980186651,False
+all reactions,E+F,Steroid metabolism,0,19,0.0,0.0022755721122252,False
+all reactions,E+F,Glycerolipid metabolism,0,19,0.0,0.0022453013577974,False
+all reactions,E+F,Isolated,0,19,0.0,0.0022249327343571,False
+all reactions,E+F,Tryptophan metabolism,0,19,0.0,0.0015264197157417,False
+all reactions,E+F,Porphyrin metabolism,0,19,0.0,0.001514752943141,False
+all reactions,E+F,Pyruvate metabolism,0,19,0.0,0.0013457287752573,False
+all reactions,E+F,Omega-3 fatty acid metabolism,0,19,0.0,0.0013426112474159,False
+all reactions,E+F,Aminoacyl-tRNA biosynthesis,0,19,0.0,0.0013366598561491,False
+all reactions,E+F,Lysine metabolism,0,19,0.0,0.0012523996214372,False
+all reactions,E+F,Fatty acid biosynthesis (unsaturated),0,19,0.0,0.0012178189263931,False
+all reactions,E+F,Cholesterol biosynthesis 3 (Kandustch-Russell pathway),0,19,0.0,0.0012140678383546,False
+all reactions,E+F,Phenylalanine metabolism,0,19,0.0,0.0011992152091027,False
+all reactions,E+F,Fatty acid biosynthesis (odd-chain),0,19,0.0,0.0011036660232789,False
+all reactions,E+F,ROS detoxification,0,19,0.0,0.0010749212473259,False
+all reactions,E+F,Fatty acid desaturation (even-chain),0,19,0.0,0.0007406759311609,False
+all reactions,E+F,Thiamine metabolism,0,19,0.0,0.0007163777456073,False
+all reactions,E+F,Vitamin E metabolism,0,19,0.0,0.0005709991311764,False
+all reactions,E+F,Drug metabolism,0,19,0.0,0.0005660525150627,False
+all reactions,E+F,Fatty acid elongation (odd-chain),0,19,0.0,0.0004567122855778,False
+all reactions,E+F,Terpenoid backbone biosynthesis,0,19,0.0,0.0004511865645922,False
+all reactions,E+F,Butanoate metabolism,0,19,0.0,0.0004369422082928,False
+all reactions,E+F,Artificial reactions,0,19,0.0,0.0003341655502281,False
+all reactions,E+F,Sphingolipid metabolism,0,19,0.0,0.000304444557176,False
+all reactions,E+F,Biopterin metabolism,0,19,0.0,0.0002330051766013,False
+all reactions,E+F,Glyoxylate and dicarboxylate metabolism,0,19,0.0,0.0001702242567775,False
+all reactions,E+F,Amino sugar and nucleotide sugar metabolism,0,19,0.0,0.0001522198664551,False
+all reactions,E+F,Pool reactions,0,19,0.0,0.0001455665406493,False
+all reactions,E+F,Starch and sucrose metabolism,0,19,0.0,0.0001336707672177,False
+all reactions,E+F,Vitamin B12 metabolism,0,19,0.0,0.0001142128457138,False
+all reactions,E+F,Fatty acid biosynthesis (even-chain),0,19,0.0,7.912179696977795e-05,False
+all reactions,E+F,Riboflavin metabolism,0,19,0.0,7.61337599684634e-05,False
+all reactions,E+F,Fatty acid desaturation (odd-chain),0,19,0.0,7.611080290835656e-05,False
+all reactions,E+F,Galactose metabolism,0,19,0.0,6.683221087457324e-05,False
+all reactions,E+F,Inositol phosphate metabolism,0,19,0.0,3.807094857127149e-05,False
+all reactions,E+F,Heme degradation,0,19,0.0,3.80680748059426e-05,False
+all reactions,E+F,Sulfur metabolism,0,19,0.0,3.80628113971919e-05,False
+all reactions,E+F,Acylglycerides metabolism,0,3,0.0,3.7907715996749745e-05,False
+all reactions,E+F,Histidine metabolism,0,2,0.0,,False
+all reactions,F,Ubiquinone synthesis,11,19,8.018461538461539,0.0098278652717185,True
+all reactions,F,Fatty acid biosynthesis,9,19,4.347826086956522,0.0282468515424872,True
+all reactions,F,Acyl-CoA hydrolysis,9,19,0.3823857302118172,0.003283498968868,True
+all reactions,F,Fatty acid activation (cytosolic),9,19,0.0,0.0004375742145061,True
+all reactions,F,Vitamin B6 metabolism,3,19,0.0,0.00641786380945155,True
+all reactions,F,Pyrimidine metabolism,2,19,0.0,0.022234479818111948,False
+all reactions,F,Bile acid biosynthesis,2,19,0.0,0.016751103536233547,False
+all reactions,F,"Phenylalanine, tyrosine and tryptophan biosynthesis",2,19,0.0,0.01230609977778205,False
+all reactions,F,Cysteine and methionine metabolism,1,19,0.0,0.0167373708740982,False
+all reactions,F,Cholesterol metabolism,1,19,3.973529411764706,0.0093746296569936,False
+all reactions,F,Propanoate metabolism,1,19,0.0,0.00372507733425915,False
+all reactions,F,Transport reactions,0,19,1.0499568274330826,0.36800941885974214,False
+all reactions,F,Exchange/demand reactions,0,19,0.0,0.04681710544762245,False
+all reactions,F,Purine metabolism,0,19,0.0,0.04112054683656905,False
+all reactions,F,Glycolysis / Gluconeogenesis,0,19,1.1128205128205129,0.03240952357776665,False
+all reactions,F,Nucleotide metabolism,0,19,0.0,0.0270308474749604,False
+all reactions,F,Retinol metabolism,0,19,0.0,0.02423108324945475,False
+all reactions,F,Tricarboxylic acid cycle and glyoxylate/dicarboxylate metabolism,0,19,0.0,0.02213301701976095,False
+all reactions,F,Fatty acid oxidation,0,19,0.0,0.02022646233896445,False
+all reactions,F,Glycerophospholipid metabolism,0,19,0.7641402714932126,0.019807275803085653,False
+all reactions,F,"Alanine, aspartate and glutamate metabolism",0,19,0.0,0.0182524094018647,False
+all reactions,F,Pentose phosphate pathway,0,19,0.0,0.012135597744510701,False
+all reactions,F,"Glycine, serine and threonine metabolism",0,19,0.0,0.01009132602813395,False
+all reactions,F,"Valine, leucine, and isoleucine metabolism",0,19,0.0,0.0099719352605423,False
+all reactions,F,Beta oxidation of even-chain fatty acids (mitochondrial),0,19,0.0,0.009933360600194199,False
+all reactions,F,Beta oxidation of di-unsaturated fatty acids (n-6) (mitochondrial),0,19,0.0,0.009744931878060949,False
+all reactions,F,Arginine and proline metabolism,0,19,0.0,0.00882689488191315,False
+all reactions,F,Oxidative phosphorylation,0,19,0.0,0.008395386494107,False
+all reactions,F,Folate metabolism,0,19,0.0,0.008335757360270351,False
+all reactions,F,Miscellaneous,0,19,0.0,0.0079859077305777,False
+all reactions,F,Omega-6 fatty acid metabolism,0,19,0.0,0.007148887235951151,False
+all reactions,F,Glutathione metabolism,0,19,0.0,0.0064894075792778,False
+all reactions,F,Cholesterol biosynthesis 2,0,19,0.0,0.00627263017371445,False
+all reactions,F,Carnitine shuttle (cytosolic),0,19,1.991176470588235,0.0057385185556885,False
+all reactions,F,Steroid metabolism,0,19,0.0,0.00567990076724615,False
+all reactions,F,Carnitine shuttle (mitochondrial),0,19,0.0,0.0056787670391417,False
+all reactions,F,Pantothenate and CoA metabolism,0,19,0.0,0.00533243261066835,False
+all reactions,F,Vitamin D metabolism,0,19,0.0,0.0049640147279814,False
+all reactions,F,Carnitine shuttle (endoplasmic reticular),0,19,0.0,0.0048110711235584,False
+all reactions,F,Formation and hydrolysis of cholesterol esters,0,19,0.0,0.0047260208069537495,False
+all reactions,F,Cholesterol biosynthesis 1 (Bloch pathway),0,19,0.0,0.0047016986455132,False
+all reactions,F,Omega-3 fatty acid metabolism,0,19,0.0,0.00443886337337995,False
+all reactions,F,Tyrosine metabolism,0,19,0.0,0.0036783844719159497,False
+all reactions,F,Fructose and mannose metabolism,0,19,0.0,0.0031177954498225,False
+all reactions,F,Fatty acid elongation (even-chain),0,19,0.0,0.0029490798289123,False
+all reactions,F,Vitamin A metabolism,0,19,0.0,0.0028821852601895997,False
+all reactions,F,Tryptophan metabolism,0,19,0.0,0.0027863293394468002,False
+all reactions,F,Porphyrin metabolism,0,19,0.0,0.00250984650619415,False
+all reactions,F,Cholesterol biosynthesis 3 (Kandustch-Russell pathway),0,19,0.0,0.0024390568886746,False
+all reactions,F,Glycerolipid metabolism,0,19,0.0,0.00225859487583385,False
+all reactions,F,Pyruvate metabolism,0,19,0.0,0.0022156811437009,False
+all reactions,F,Beta-alanine metabolism,0,19,0.0,0.0021781376407501002,False
+all reactions,F,Nicotinate and nicotinamide metabolism,0,19,0.0,0.001941266943945,False
+all reactions,F,Isolated,0,19,0.0,0.00175357287357465,False
+all reactions,F,Lysine metabolism,0,19,0.0,0.00160072956194295,False
+all reactions,F,Fatty acid biosynthesis (unsaturated),0,19,0.0,0.00122509369033045,False
+all reactions,F,Fatty acid biosynthesis (odd-chain),0,19,0.0,0.0011102495102611,False
+all reactions,F,ROS detoxification,0,19,0.0,0.00103395097489655,False
+all reactions,F,Thiamine metabolism,0,19,0.0,0.00093604301267525,False
+all reactions,F,Fatty acid desaturation (even-chain),0,19,0.0,0.00089161094418665,False
+all reactions,F,Aminoacyl-tRNA biosynthesis,0,19,0.0,0.00076565743519565,False
+all reactions,F,Terpenoid backbone biosynthesis,0,19,0.0,0.0006444278379119,False
+all reactions,F,Vitamin E metabolism,0,19,0.0,0.00057421166597655,False
+all reactions,F,Drug metabolism,0,19,0.0,0.0004857162920922,False
+all reactions,F,Fatty acid elongation (odd-chain),0,19,0.0,0.00045941424503895,False
+all reactions,F,Butanoate metabolism,0,19,0.0,0.00041801276749935,False
+all reactions,F,Phenylalanine metabolism,0,19,0.0,0.0004130000570001,False
+all reactions,F,Sphingolipid metabolism,0,19,0.0,0.00030625622646759997,False
+all reactions,F,Acylglycerides metabolism,0,3,0.0,0.00027707151877539996,False
+all reactions,F,Artificial reactions,0,19,0.0,0.00019140977786955,False
+all reactions,F,Biopterin metabolism,0,19,0.0,0.00016718158148035,False
+all reactions,F,Amino sugar and nucleotide sugar metabolism,0,19,0.0,0.00015312175493605002,False
+all reactions,F,Glyoxylate and dicarboxylate metabolism,0,19,0.0,0.00014120858564000002,False
+all reactions,F,Pool reactions,0,19,0.0,0.00011484625156359999,False
+all reactions,F,Vitamin B12 metabolism,0,19,0.0,0.00011483887442665,False
+all reactions,F,Fatty acid biosynthesis (even-chain),0,19,0.0,8.285855292447991e-05,False
+all reactions,F,Fatty acid desaturation (odd-chain),0,19,0.0,7.65681985753747e-05,False
+all reactions,F,Starch and sucrose metabolism,0,19,0.0,7.656275629232377e-05,False
+all reactions,F,Riboflavin metabolism,0,19,0.0,7.656141134819102e-05,False
+all reactions,F,Heme degradation,0,19,0.0,3.828423548905317e-05,False
+all reactions,F,Sulfur metabolism,0,19,0.0,3.8281786539286774e-05,False
+all reactions,F,Galactose metabolism,0,19,0.0,3.827985298256325e-05,False
+all reactions,F,Inositol phosphate metabolism,0,19,0.0,3.827962480890416e-05,False
+all reactions,F,Histidine metabolism,0,2,0.0,,False
+coupled reactions collapsed,E+F,Ubiquinone synthesis,11,19,15.8,0.0097502365079977,True
+coupled reactions collapsed,E+F,Fatty acid biosynthesis,6,19,2.1052631578947367,0.0276480357305455,True
+coupled reactions collapsed,E+F,Purine metabolism,2,19,0.0,0.0425782140448758,False
+coupled reactions collapsed,E+F,"Phenylalanine, tyrosine and tryptophan biosynthesis",1,19,0.0,0.0105491750819826,False
+coupled reactions collapsed,E+F,Transport reactions,0,19,0.8423106947697112,0.4013362414121654,False
+coupled reactions collapsed,E+F,Exchange/demand reactions,0,19,0.3621212121212121,0.0594909217229378,False
+coupled reactions collapsed,E+F,Glycolysis / Gluconeogenesis,0,19,0.0,0.0374558683435915,False
+coupled reactions collapsed,E+F,Nucleotide metabolism,0,19,0.0,0.0306185860037251,False
+coupled reactions collapsed,E+F,Pyrimidine metabolism,0,19,0.0,0.0267747873171617,False
+coupled reactions collapsed,E+F,Tricarboxylic acid cycle and glyoxylate/dicarboxylate metabolism,0,19,0.0,0.0244742469943433,False
+coupled reactions collapsed,E+F,"Alanine, aspartate and glutamate metabolism",0,19,0.0,0.0241317815216938,False
+coupled reactions collapsed,E+F,Retinol metabolism,0,19,1.097883597883598,0.0239425970548521,False
+coupled reactions collapsed,E+F,Pentose phosphate pathway,0,19,0.0,0.0162437912578981,False
+coupled reactions collapsed,E+F,Fatty acid oxidation,0,19,0.0,0.0162347421303375,False
+coupled reactions collapsed,E+F,Bile acid biosynthesis,0,19,0.0,0.0148168844601726,False
+coupled reactions collapsed,E+F,Glycerophospholipid metabolism,0,19,1.4107142857142858,0.0135000681392794,False
+coupled reactions collapsed,E+F,"Glycine, serine and threonine metabolism",0,19,1.9878048780487805,0.0122434946776239,False
+coupled reactions collapsed,E+F,Cysteine and methionine metabolism,0,19,0.0,0.0117713062468926,False
+coupled reactions collapsed,E+F,Arginine and proline metabolism,0,19,0.0,0.0106457258393744,False
+coupled reactions collapsed,E+F,"Valine, leucine, and isoleucine metabolism",0,19,0.0,0.0097429476955265,False
+coupled reactions collapsed,E+F,Miscellaneous,0,19,0.0,0.0096046435894829,False
+coupled reactions collapsed,E+F,Oxidative phosphorylation,0,19,0.0,0.0088632377861596,False
+coupled reactions collapsed,E+F,Carnitine shuttle (cytosolic),0,19,2.225,0.0085960943509586,False
+coupled reactions collapsed,E+F,Cholesterol biosynthesis 2,0,19,0.0,0.0069821049443253,False
+coupled reactions collapsed,E+F,Glutathione metabolism,0,19,0.0,0.0065008883208708,False
+coupled reactions collapsed,E+F,Vitamin D metabolism,0,19,0.0,0.0063992256165407,False
+coupled reactions collapsed,E+F,Carnitine shuttle (mitochondrial),0,19,1.995121951219512,0.0057985744090727,False
+coupled reactions collapsed,E+F,Folate metabolism,0,19,0.0,0.0055242771407194,False
+coupled reactions collapsed,E+F,Pantothenate and CoA metabolism,0,19,0.0,0.0051633311219084,False
+coupled reactions collapsed,E+F,Cholesterol metabolism,0,19,0.0,0.0049228899573604,False
+coupled reactions collapsed,E+F,Vitamin B6 metabolism,0,19,0.0,0.0048322676126755,False
+coupled reactions collapsed,E+F,Vitamin A metabolism,0,19,0.0,0.0040424027331137,False
+coupled reactions collapsed,E+F,Fructose and mannose metabolism,0,19,0.0,0.0035458580350484,False
+coupled reactions collapsed,E+F,Beta oxidation of even-chain fatty acids (mitochondrial),0,19,0.0,0.0033746426579469,False
+coupled reactions collapsed,E+F,Carnitine shuttle (endoplasmic reticular),0,19,0.0,0.0030421734315447,False
+coupled reactions collapsed,E+F,Formation and hydrolysis of cholesterol esters,0,19,0.0,0.0029633019125814,False
+coupled reactions collapsed,E+F,Isolated,0,19,0.0,0.0029506929181766,False
+coupled reactions collapsed,E+F,Propanoate metabolism,0,19,0.0,0.0027478011940526,False
+coupled reactions collapsed,E+F,Beta-alanine metabolism,0,19,0.0,0.0027477929500851,False
+coupled reactions collapsed,E+F,Fatty acid elongation (even-chain),0,19,0.0,0.0027177863172667,False
+coupled reactions collapsed,E+F,Acyl-CoA hydrolysis,0,19,0.0,0.00257095273201,False
+coupled reactions collapsed,E+F,Nicotinate and nicotinamide metabolism,0,19,0.0,0.0018762270619497,False
+coupled reactions collapsed,E+F,Porphyrin metabolism,0,19,0.0,0.0018629812752105,False
+coupled reactions collapsed,E+F,Pyruvate metabolism,0,19,0.0,0.0018214616376864,False
+coupled reactions collapsed,E+F,Aminoacyl-tRNA biosynthesis,0,19,0.0,0.0016347291411607,False
+coupled reactions collapsed,E+F,Cholesterol biosynthesis 1 (Bloch pathway),0,19,0.0,0.0015120979112726,False
+coupled reactions collapsed,E+F,Tyrosine metabolism,0,19,0.0,0.0014990521595698,False
+coupled reactions collapsed,E+F,ROS detoxification,0,19,0.0,0.0014549200786494,False
+coupled reactions collapsed,E+F,Cholesterol biosynthesis 3 (Kandustch-Russell pathway),0,19,0.0,0.0014476093536269,False
+coupled reactions collapsed,E+F,Phenylalanine metabolism,0,19,0.0,0.0014180764565733,False
+coupled reactions collapsed,E+F,Steroid metabolism,0,19,4.98780487804878,0.0013638690647724,False
+coupled reactions collapsed,E+F,Omega-3 fatty acid metabolism,0,19,0.0,0.0011117411370986,False
+coupled reactions collapsed,E+F,Tryptophan metabolism,0,19,0.0,0.0010520877540956,False
+coupled reactions collapsed,E+F,Omega-6 fatty acid metabolism,0,19,0.0,0.0009894633967225,False
+coupled reactions collapsed,E+F,Thiamine metabolism,0,19,0.0,0.0008848761886137,False
+coupled reactions collapsed,E+F,Glycerolipid metabolism,0,19,0.0,0.0008339462782999,False
+coupled reactions collapsed,E+F,Lysine metabolism,0,19,0.0,0.000761535441817,False
+coupled reactions collapsed,E+F,Beta oxidation of di-unsaturated fatty acids (n-6) (mitochondrial),0,19,0.0,0.0007500167908442,False
+coupled reactions collapsed,E+F,Drug metabolism,0,19,0.0,0.0007281273420469,False
+coupled reactions collapsed,E+F,Fatty acid desaturation (even-chain),0,19,0.0,0.0006963256322546,False
+coupled reactions collapsed,E+F,Butanoate metabolism,0,19,0.0,0.0005397149175688,False
+coupled reactions collapsed,E+F,Artificial reactions,0,19,0.0,0.0004086830021989,False
+coupled reactions collapsed,E+F,Terpenoid backbone biosynthesis,0,19,0.0,0.0003012268333176,False
+coupled reactions collapsed,E+F,Biopterin metabolism,0,19,0.0,0.000280115061101,False
+coupled reactions collapsed,E+F,Glyoxylate and dicarboxylate metabolism,0,19,0.0,0.0002085584454587,False
+coupled reactions collapsed,E+F,Fatty acid activation (cytosolic),0,19,0.0,0.0001974324729372,False
+coupled reactions collapsed,E+F,Starch and sucrose metabolism,0,19,0.0,0.0001634787619953,False
+coupled reactions collapsed,E+F,Pool reactions,0,19,0.0,0.0001598754321192,False
+coupled reactions collapsed,E+F,Fatty acid biosynthesis (odd-chain),0,19,0.0,0.0001390010665596,False
+coupled reactions collapsed,E+F,Sphingolipid metabolism,0,19,0.0,0.0001389985043296,False
+coupled reactions collapsed,E+F,Fatty acid elongation (odd-chain),0,19,0.0,9.267032337945783e-05,False
+coupled reactions collapsed,E+F,Fatty acid biosynthesis (unsaturated),0,19,0.0,9.267032337945782e-05,False
+coupled reactions collapsed,E+F,Galactose metabolism,0,19,0.0,8.173550075754629e-05,False
+coupled reactions collapsed,E+F,Acylglycerides metabolism,0,3,0.0,5.108537692285922e-05,False
+coupled reactions collapsed,E+F,Fatty acid biosynthesis (even-chain),0,19,0.0,4.7252962555629326e-05,False
+coupled reactions collapsed,E+F,Inositol phosphate metabolism,0,19,0.0,4.6343562966042666e-05,False
+coupled reactions collapsed,E+F,Riboflavin metabolism,0,19,0.0,4.6343562966042666e-05,False
+coupled reactions collapsed,E+F,Vitamin E metabolism,0,19,0.0,4.6343562966042666e-05,False
+coupled reactions collapsed,E+F,Vitamin B12 metabolism,0,19,0.0,4.6343562966042646e-05,False
+coupled reactions collapsed,E+F,Heme degradation,0,19,19.75,4.634006474681076e-05,False
+coupled reactions collapsed,E+F,Sulfur metabolism,0,19,0.0,4.633365762736645e-05,False
+coupled reactions collapsed,E+F,Fatty acid desaturation (odd-chain),0,19,0.0,4.633042661731034e-05,False
+coupled reactions collapsed,E+F,Amino sugar and nucleotide sugar metabolism,0,19,0.0,4.632639107525333e-05,False
+coupled reactions collapsed,E+F,Histidine metabolism,0,2,0.0,,False
+coupled reactions collapsed,F,Ubiquinone synthesis,9,19,9.972972972972972,0.008419276803231849,True
+coupled reactions collapsed,F,Fatty acid biosynthesis,5,19,2.0964912280701755,0.0319120447538316,True
+coupled reactions collapsed,F,Retinol metabolism,1,19,1.1764705882352942,0.0266964463414557,False
+coupled reactions collapsed,F,Transport reactions,0,19,0.8672795851013673,0.40425066260385145,False
+coupled reactions collapsed,F,Exchange/demand reactions,0,19,0.3530701754385965,0.05679021673679065,False
+coupled reactions collapsed,F,Purine metabolism,0,19,0.0,0.0458096185506063,False
+coupled reactions collapsed,F,Glycolysis / Gluconeogenesis,0,19,0.0,0.0371111042514948,False
+coupled reactions collapsed,F,Nucleotide metabolism,0,19,0.0,0.033658442919867054,False
+coupled reactions collapsed,F,Pyrimidine metabolism,0,19,0.0,0.024027572182986498,False
+coupled reactions collapsed,F,Tricarboxylic acid cycle and glyoxylate/dicarboxylate metabolism,0,19,0.0,0.02315108326640095,False
+coupled reactions collapsed,F,"Alanine, aspartate and glutamate metabolism",0,19,0.0,0.02080926780580665,False
+coupled reactions collapsed,F,Fatty acid oxidation,0,19,0.0,0.01847788986388495,False
+coupled reactions collapsed,F,Glycerophospholipid metabolism,0,19,1.3476190476190475,0.015569056787651102,False
+coupled reactions collapsed,F,Bile acid biosynthesis,0,19,0.0,0.0138744169846116,False
+coupled reactions collapsed,F,"Phenylalanine, tyrosine and tryptophan biosynthesis",0,19,0.0,0.01083718948646075,False
+coupled reactions collapsed,F,Pentose phosphate pathway,0,19,0.0,0.0107275500402518,False
+coupled reactions collapsed,F,Arginine and proline metabolism,0,19,0.0,0.0104888607632057,False
+coupled reactions collapsed,F,"Glycine, serine and threonine metabolism",0,19,1.9878048780487805,0.01034035124065775,False
+coupled reactions collapsed,F,Cysteine and methionine metabolism,0,19,0.0,0.0096640873969874,False
+coupled reactions collapsed,F,Oxidative phosphorylation,0,19,0.0,0.009222887082081799,False
+coupled reactions collapsed,F,Miscellaneous,0,19,2.4738372093023253,0.0090537870418283,False
+coupled reactions collapsed,F,Cholesterol biosynthesis 2,0,19,0.0,0.00758618650154325,False
+coupled reactions collapsed,F,Carnitine shuttle (cytosolic),0,19,2.1944444444444446,0.0070258981089072504,False
+coupled reactions collapsed,F,"Valine, leucine, and isoleucine metabolism",0,19,0.0,0.00701943085248245,False
+coupled reactions collapsed,F,Folate metabolism,0,19,0.0,0.006826211443375949,False
+coupled reactions collapsed,F,Glutathione metabolism,0,19,0.0,0.0064869367904443,False
+coupled reactions collapsed,F,Carnitine shuttle (mitochondrial),0,19,0.0,0.006065245129031701,False
+coupled reactions collapsed,F,Vitamin D metabolism,0,19,0.0,0.005819162847145299,False
+coupled reactions collapsed,F,Cholesterol metabolism,0,19,0.0,0.0057048941251054,False
+coupled reactions collapsed,F,Pantothenate and CoA metabolism,0,19,0.0,0.0055376664499765995,False
+coupled reactions collapsed,F,Cholesterol biosynthesis 1 (Bloch pathway),0,19,0.0,0.00451851028555935,False
+coupled reactions collapsed,F,Omega-3 fatty acid metabolism,0,19,0.0,0.00430452527155415,False
+coupled reactions collapsed,F,Vitamin B6 metabolism,0,19,0.0,0.004116270253952101,False
+coupled reactions collapsed,F,Beta oxidation of even-chain fatty acids (mitochondrial),0,19,0.0,0.00363181996856095,False
+coupled reactions collapsed,F,Vitamin A metabolism,0,19,0.0,0.0035999617375061495,False
+coupled reactions collapsed,F,Steroid metabolism,0,19,0.0,0.00353497213549455,False
+coupled reactions collapsed,F,Cholesterol biosynthesis 3 (Kandustch-Russell pathway),0,19,0.0,0.0030750178499019502,False
+coupled reactions collapsed,F,Carnitine shuttle (endoplasmic reticular),0,19,0.0,0.0028538383708599,False
+coupled reactions collapsed,F,Formation and hydrolysis of cholesterol esters,0,19,0.0,0.0028222387195984003,False
+coupled reactions collapsed,F,Pyruvate metabolism,0,19,0.0,0.00281957048349475,False
+coupled reactions collapsed,F,Porphyrin metabolism,0,19,0.0,0.0024854647791831,False
+coupled reactions collapsed,F,Acyl-CoA hydrolysis,0,19,0.0,0.0023471407370814,False
+coupled reactions collapsed,F,Tyrosine metabolism,0,19,0.0,0.00234507094590575,False
+coupled reactions collapsed,F,Fatty acid elongation (even-chain),0,19,0.0,0.0022778223867460003,False
+coupled reactions collapsed,F,Isolated,0,19,0.0,0.0021436135208829,False
+coupled reactions collapsed,F,Beta-alanine metabolism,0,19,0.0,0.0021109600160184,False
+coupled reactions collapsed,F,Propanoate metabolism,0,19,0.0,0.0021109562773628998,False
+coupled reactions collapsed,F,Fructose and mannose metabolism,0,19,0.0,0.001993449220272,False
+coupled reactions collapsed,F,Tryptophan metabolism,0,19,0.0,0.00179525567385685,False
+coupled reactions collapsed,F,Nicotinate and nicotinamide metabolism,0,19,0.0,0.0014439094666959,False
+coupled reactions collapsed,F,Omega-6 fatty acid metabolism,0,19,0.0,0.00128644664981015,False
+coupled reactions collapsed,F,ROS detoxification,0,19,0.0,0.0012189086877363998,False
+coupled reactions collapsed,F,Thiamine metabolism,0,19,0.0,0.00116834329852545,False
+coupled reactions collapsed,F,Beta oxidation of di-unsaturated fatty acids (n-6) (mitochondrial),0,19,0.0,0.00106395006129245,False
+coupled reactions collapsed,F,Aminoacyl-tRNA biosynthesis,0,19,0.0,0.00095048940546755,False
+coupled reactions collapsed,F,Glycerolipid metabolism,0,19,0.0,0.0008554376895604,False
+coupled reactions collapsed,F,Fatty acid desaturation (even-chain),0,19,0.0,0.00084866570873035,False
+coupled reactions collapsed,F,Terpenoid backbone biosynthesis,0,19,0.0,0.0006200089550419,False
+coupled reactions collapsed,F,Lysine metabolism,0,19,0.0,0.0005984505685020501,False
+coupled reactions collapsed,F,Drug metabolism,0,19,0.0,0.0005942157375063,False
+coupled reactions collapsed,F,Phenylalanine metabolism,0,19,0.0,0.0005087657453865,False
+coupled reactions collapsed,F,Butanoate metabolism,0,19,0.0,0.00049894963033645,False
+coupled reactions collapsed,F,Fatty acid activation (cytosolic),0,19,0.0,0.00048378743894795,False
+coupled reactions collapsed,F,Acylglycerides metabolism,0,3,0.0,0.000354655314603,False
+coupled reactions collapsed,F,Artificial reactions,0,19,0.0,0.00023761660893455,False
+coupled reactions collapsed,F,Glyoxylate and dicarboxylate metabolism,0,19,0.0,0.00017479137134640001,False
+coupled reactions collapsed,F,Fatty acid biosynthesis (odd-chain),0,19,0.0,0.00014258364056524999,False
+coupled reactions collapsed,F,Pool reactions,0,19,0.0,0.00014257050865539998,False
+coupled reactions collapsed,F,Sphingolipid metabolism,0,19,0.0,0.0001425704365259,False
+coupled reactions collapsed,F,Biopterin metabolism,0,19,0.0,9.577519423581997e-05,False
+coupled reactions collapsed,F,Fatty acid elongation (odd-chain),0,19,0.0,9.505467877294702e-05,False
+coupled reactions collapsed,F,Fatty acid biosynthesis (unsaturated),0,19,0.0,9.505467877294699e-05,False
+coupled reactions collapsed,F,Starch and sucrose metabolism,0,19,0.0,9.504519448561474e-05,False
+coupled reactions collapsed,F,Fatty acid biosynthesis (even-chain),0,19,0.0,5.1499935538472594e-05,False
+coupled reactions collapsed,F,Fatty acid desaturation (odd-chain),0,19,0.0,4.752691053853421e-05,False
+coupled reactions collapsed,F,Heme degradation,0,19,0.0,4.752620931916159e-05,False
+coupled reactions collapsed,F,Vitamin E metabolism,0,19,0.0,4.7523376173318514e-05,False
+coupled reactions collapsed,F,Riboflavin metabolism,0,19,0.0,4.752337617331845e-05,False
+coupled reactions collapsed,F,Sulfur metabolism,0,19,0.0,4.752306081414383e-05,False
+coupled reactions collapsed,F,Amino sugar and nucleotide sugar metabolism,0,19,0.0,4.7522178338583684e-05,False
+coupled reactions collapsed,F,Galactose metabolism,0,19,0.0,4.7520731036538655e-05,False
+coupled reactions collapsed,F,Vitamin B12 metabolism,0,19,0.0,4.752031732928339e-05,False
+coupled reactions collapsed,F,Inositol phosphate metabolism,0,19,0.0,4.752031732928335e-05,False
+coupled reactions collapsed,F,Histidine metabolism,0,2,0.0,,False
