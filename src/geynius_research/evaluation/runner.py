@@ -210,7 +210,7 @@ def run_cohort(dataset: str, cohort: str, arms=None, cfg_path="configs/models.ya
     for arm in arms:
         for variant, f0, emb_file, pcs, flux_file in _variants(arm, cfg):
             out = outdir / f"{dataset}__{cohort}__{arm}__{variant}.parquet"
-            if out.exists():
+            if out.exists() or (variant.startswith("clinunpen") and model != "coxnet"):
                 continue
             fdir = Path(paths()[0]) / "features" / dataset
             if (emb_file == "emb2" and not (fdir / "emb2.parquet").exists()) or \
