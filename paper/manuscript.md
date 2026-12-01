@@ -175,7 +175,7 @@ Further information on research design is available in the Nature Portfolio Repo
 
 # Code availability
 
-All code is available at https://github.com/Trojan9/geynius-research and archived at Zenodo (DOI {{TBD}}). This includes the geynius_flux library (MIT licence), the benchmark pipeline, the Colab notebooks and the figure scripts.
+All code is available at https://github.com/Trojan9/geynius-research and archived at Zenodo (https://doi.org/10.5281/zenodo.24722569). This includes the geynius_flux library (MIT licence), the benchmark pipeline, the Colab notebooks and the figure scripts.
 
 # References
 

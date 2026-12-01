@@ -1,5 +1,7 @@
 # Foundation-model embeddings vs mechanistic metabolic fluxes for cancer prognosis
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722569.svg)](https://doi.org/10.5281/zenodo.24722569)
+
 Code, protocol and manuscript for a pre-registered benchmark of transcriptomic representations for survival
 prediction in 19 TCGA cancer cohorts, with external validation in CPTAC and METABRIC and flux validation against
 CCLE metabolomics and DepMap essentiality.
