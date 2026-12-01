@@ -233,7 +233,11 @@ if RUN_Q6:
     code('''from geynius_research.analysis import figures
 made = figures.make_all(res, res / "figures")
 log.info("figures: %s", made)
-SUMMARY = {"figures": [str(m) for m in made]}
+# Every number the manuscript quotes, in one file (no hand-typed results in the paper).
+from geynius_research.analysis import numbers
+nums = numbers.write_numbers(res)
+log.info("manuscript numbers: %s", list(nums))
+SUMMARY = {"figures": [str(m) for m in made], "numbers": str(res / "tables" / "manuscript_numbers.json")}
 '''),
 ])
 print("notebooks written")
