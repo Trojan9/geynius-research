@@ -127,6 +127,37 @@ def learning_curve_analysis(results_dir: str | Path):
     return lc, res
 
 
+def external_analysis(results_dir: str | Path):
+    """Q4 (secondary, descriptive): is the internal Q1/Q2 direction reproduced in each external cohort?
+
+    Each external cohort gets one prediction per arm (no resampling), so there is no per-cohort SE and
+    no pooled test; we report per-cohort C, the contrast differences, and how many cohorts agree in sign
+    with the internal pooled estimate. Harmonised (A5, primary) and unharmonised results are both given.
+    """
+    files = sorted((Path(results_dir) / "external").glob("*.parquet"))
+    if not files:
+        return ()
+    ex = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    ex["harmonised"] = ~ex["variant"].str.endswith("_noharm")
+    # shuffled-GPR repeats are averaged per external cohort, as in the internal analysis
+    ex = ex.groupby(["ext_cohort", "arm", "harmonised"], as_index=False)[
+        ["harrell_c", "calibration_slope", "n_test", "events_test"]].mean()
+    rows = []
+    for name, a, b in PRIMARY + [("E vs C", "E", "C"), ("F vs C", "F", "C"), ("F vs E", "F", "E")]:
+        for h, d in ex.groupby("harmonised"):
+            w = d.pivot(index="ext_cohort", columns="arm", values="harrell_c")
+            if a not in w or b not in w:
+                continue
+            for cohort, dc in (w[a] - w[b]).dropna().items():
+                rows.append({"contrast": name, "a": a, "b": b, "harmonised": h, "ext_cohort": cohort, "delta_c": dc})
+    per = pd.DataFrame(rows)
+    summ = (per.groupby(["contrast", "harmonised"])["delta_c"]
+               .agg(n="size", median="median", mean="mean", n_positive=lambda v: int((v > 0).sum()),
+                    n_abs_below_001=lambda v: int((v.abs() < 0.01).sum()))
+               .reset_index())
+    return ex, per.merge(summ, on=["contrast", "harmonised"], how="left"), summ
+
+
 def write_all(results_dir: str | Path, out_dir: str | Path):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -139,6 +170,11 @@ def write_all(results_dir: str | Path, out_dir: str | Path):
     spool.to_csv(out / "secondary_pooled.csv", index=False)
     df.groupby(["cohort", "arm", "variant_group"])[["harrell_c", "uno_c", "ibs"]].agg(["mean", "std"]).to_csv(
         out / "performance_by_cohort_arm.csv")
+    ext = external_analysis(results_dir)
+    if len(ext) == 3:
+        ext[0].to_csv(out / "external_c_by_cohort_arm.csv", index=False)
+        ext[1].to_csv(out / "external_contrasts_per_cohort.csv", index=False)
+        ext[2].to_csv(out / "external_contrasts_summary.csv", index=False)
     if (Path(results_dir) / "learning_curve").exists():
         _, lcr = learning_curve_analysis(results_dir)
         lcr.to_csv(out / "learning_curve_slopes.csv")

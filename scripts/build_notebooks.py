@@ -225,6 +225,10 @@ if RUN_Q6:
     gem = load_model(f"{ROOT}/data/raw/models/human-gem-v2.1.1/Human-GEM.xml")
     q6 = interpret.run_q6(gem, progress=lambda **k: ctx.update(**k))
     print(q6[q6["reported"]] if len(q6) else "no Q6 results")
+    # Sensitivity: collapse fully coupled reactions (linear pathways share one flux) before enrichment,
+    # so a pathway is not counted once per reaction. Reuses the saved SHAP values; no refitting.
+    q6c = interpret.run_q6_collapsed(gem, progress=lambda **k: ctx.update(**k))
+    print(q6c[q6c["reported"]] if len(q6c) else "no collapsed Q6 results")
 '''),
     code('''from geynius_research.analysis import figures
 made = figures.make_all(res, res / "figures")

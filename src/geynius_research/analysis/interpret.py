@@ -134,6 +134,58 @@ def run_q6(model, dataset: str = "tcga", cohorts=None, arms=("F", "E+F"),
     return summarise_q6(out)
 
 
+def coupled_groups(flux: pd.DataFrame, decimals: int = 6) -> pd.Series:
+    """Reaction -> group id, grouping reactions whose fluxes are perfectly correlated across patients
+    (|r| = 1, i.e. v_a = c * v_b, as in linear pathways). Columns are z-scored, sign-normalised and
+    rounded, then hashed, so the cost is linear in the number of reactions."""
+    z = (flux - flux.mean()) / flux.std()
+    z = z.loc[:, z.notna().all()]
+    first = z.apply(lambda c: np.sign(c[c.abs() > 1e-9].iloc[0]) if (c.abs() > 1e-9).any() else 1.0)
+    z = (z * first).round(decimals)
+    keys = pd.util.hash_pandas_object(z.T, index=False)
+    return pd.Series(pd.factorize(keys)[0], index=z.columns, name="group")
+
+
+def collapse_coupled(mean_abs: pd.Series, rx2sub: pd.Series, groups: pd.Series):
+    """Sensitivity analysis for Q6: each fully coupled reaction set counts once per subsystem it touches.
+    Unit importance = max member mean |SHAP| (members carry proportional signal, so max avoids rewarding
+    set size). Returns (importance per unit, subsystem per unit) for enrichment()."""
+    rx = mean_abs.index.intersection(rx2sub.index).intersection(groups.index)
+    d = pd.DataFrame({"imp": mean_abs.loc[rx], "sub": rx2sub.loc[rx], "grp": groups.loc[rx]})
+    u = d.groupby(["grp", "sub"], as_index=False)["imp"].max()
+    u.index = [f"g{g}|{sname}" for g, sname in zip(u["grp"], u["sub"])]
+    return u["imp"], u["sub"]
+
+
+def run_q6_collapsed(model, dataset: str = "tcga", out_dir: str | Path | None = None, progress=None) -> pd.DataFrame:
+    """Q6 sensitivity (amendment A7 caveat): re-run enrichment on the saved SHAP values after collapsing
+    fully coupled reactions. No refitting; needs only the saved shap_*.parquet and the flux block."""
+    _, res = runner.paths()
+    out = Path(out_dir) if out_dir else res / "interpret"
+    sens = out / "collapsed"
+    sens.mkdir(parents=True, exist_ok=True)
+    rx2sub = subsystem_map(model)
+    files = sorted(out.glob("shap_*.parquet"))
+    flux_all = None
+    for i, f in enumerate(files):
+        tag = f.stem[len("shap_"):]
+        cohort, arm = tag.rsplit("_", 1)
+        arm = arm.replace("p", "+")
+        f_enr = sens / f"enrich_{tag}.csv"
+        if f_enr.exists():
+            continue
+        X, _ = runner.load_cohort(dataset, cohort, {"flux"})
+        X = X.loc[X.index.isin(runner.common_ids(dataset, X.index))]
+        flux = X[[c for c in X.columns if c.startswith("flux__")]].rename(columns=lambda c: c.split("__", 1)[1])
+        ma = pd.read_parquet(f)["mean_abs_shap"]
+        imp, sub = collapse_coupled(ma, rx2sub, coupled_groups(flux.loc[:, ma.index.intersection(flux.columns)]))
+        enrichment(imp, sub).assign(cohort=cohort, arm=arm, n_units=len(imp), n_reactions=len(ma)).to_csv(f_enr, index=False)
+        runner.clear_cache()
+        if progress:
+            progress(q6c_done=i + 1, of=len(files), last=tag)
+    return summarise_q6(sens)
+
+
 def summarise_q6(out_dir: str | Path) -> pd.DataFrame:
     """Subsystems significant (q < 0.05) in >= MIN_COHORTS cohorts, per arm (protocol §9)."""
     files = sorted(Path(out_dir).glob("enrich_*.csv"))
