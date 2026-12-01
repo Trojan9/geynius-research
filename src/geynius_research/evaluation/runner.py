@@ -155,6 +155,9 @@ def _variants(arm: str, cfg: dict):
         out.append(("emb2", flux0[0], "emb2", pcs, "flux"))
     if "flux" in blocks:  # amendment A6 sensitivity: linear E-Flux
         out.append(("flux_lin", None, "emb", pcs, "flux_lin"))
+    if cfg.get("posthoc_clinical_unpenalised"):  # amendment A8 (post hoc): clinical covariates unpenalised
+        for f0 in flux0:
+            out.append(("clinunpen" if f0 is None else f"clinunpen_{f0}", f0, "emb", pcs, "flux"))
     return out
 
 
@@ -217,6 +220,8 @@ def run_cohort(dataset: str, cohort: str, arms=None, cfg_path="configs/models.ya
             t0 = time.time()
             X, y = load_cohort(dataset, cohort, set(models.ARMS[arm]), f0, emb_file, flux_file=flux_file)
             cfg_v = {**cfg, "preprocess": {**cfg["preprocess"], "pca_components": pcs}}
+            if variant.startswith("clinunpen"):
+                cfg_v["models"] = {**cfg["models"], "coxnet": {**cfg["models"]["coxnet"], "unpenalise_clinical": True}}
             rows = []
             X = X.loc[X.index.intersection(pd.Index(sp["sample_id"].unique()))]
             y = metrics.to_surv(*_ey(dataset, cohort, X.index))
@@ -301,7 +306,7 @@ def run_external(ext_dataset: str, train_cohort: str, arms=None, cfg_path="confi
     train_ids = pd.Index(sp["sample_id"].unique())
     for arm in arms:
         for variant, f0, emb_file, pcs, flux_file in _variants(arm, cfg):
-            if variant.startswith("nopca") or emb_file == "emb2" or flux_file != "flux":
+            if variant.startswith(("nopca", "clinunpen")) or emb_file == "emb2" or flux_file != "flux":
                 continue  # external validation is run for the primary specification only
             tag = variant if harmonise else f"{variant}_noharm"
             out = outdir / f"{ext_dataset}__{train_cohort}__{arm}__{tag}.parquet"

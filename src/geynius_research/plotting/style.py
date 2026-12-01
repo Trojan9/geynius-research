@@ -137,6 +137,33 @@ JOURNALS = {
 ACTIVE = {"journal": "nature"}
 
 
+def _register_fonts() -> str:
+    """Make Arial available and return the font family matplotlib will actually use.
+
+    Linux runtimes such as Colab ship without Arial and silently fall back to Liberation Sans,
+    which journals do not list. Arial cannot go in the repo (licence), so the .ttf files live in
+    the private data area: $GEYNIUS_FONTS, else <GEYNIUS_DATA>/../fonts.
+    """
+    import os
+    import warnings
+    from matplotlib import font_manager
+
+    d = os.environ.get("GEYNIUS_FONTS")
+    if not d and os.environ.get("GEYNIUS_DATA"):
+        d = str(Path(os.environ["GEYNIUS_DATA"]).parent / "fonts")
+    if d and Path(d).is_dir():
+        for f in sorted(Path(d).glob("*.tt[fc]")):
+            font_manager.fontManager.addfont(str(f))
+    resolved = font_manager.FontProperties(family="sans-serif")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        name = font_manager.get_font(font_manager.findfont(resolved)).family_name
+    if name not in ("Arial", "Helvetica"):
+        warnings.warn(f"Figures will use {name!r}, not Arial/Helvetica as journals require. "
+                      "Put Arial.ttf and 'Arial Bold.ttf' in $GEYNIUS_FONTS.", stacklevel=3)
+    return name
+
+
 def apply(journal: str = "nature") -> None:
     """Apply the house style globally, sized for a target journal (nature/natcomms/plos/oup)."""
     j = JOURNALS[journal]
@@ -150,6 +177,7 @@ def apply(journal: str = "nature") -> None:
         "lines.linewidth": j["line_lw"],
     })
     mpl.rcParams.update(rc)
+    ACTIVE["font"] = _register_fonts()
 
 
 def figure(width: str = "single", height_mm: float = 60, **kwargs):
@@ -182,7 +210,7 @@ def save(fig, name: str, outdir: str | Path = "results/figures", data=None, meta
     fig.savefig(out / f"{name}.tiff", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
     if data is not None:
         data.to_csv(out / f"{name}_source_data.csv", index=False)
-    info = {"journal_profile": ACTIVE["journal"], **(meta or {})}
+    info = {"journal_profile": ACTIVE["journal"], "font": ACTIVE.get("font"), **(meta or {})}
     try:
         import subprocess
         info["git_commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,

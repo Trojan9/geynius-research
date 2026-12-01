@@ -101,7 +101,9 @@ class CoxnetTuned(BaseEstimator):
     path fitted on the whole training fold. The best pair (mean inner C-index) is then refitted on the full fold.
     """
 
-    def __init__(self, l1_ratios=(0.1, 0.5, 0.9, 1.0), n_alphas=50, alpha_min_ratio=0.01, inner_folds=3, seed=0):
+    def __init__(self, l1_ratios=(0.1, 0.5, 0.9, 1.0), n_alphas=50, alpha_min_ratio=0.01, inner_folds=3, seed=0,
+                 n_unpenalised=0):
+        self.n_unpenalised = n_unpenalised  # leading columns left unpenalised (post-hoc clinical sensitivity)
         self.l1_ratios = l1_ratios
         self.n_alphas = n_alphas
         self.alpha_min_ratio = alpha_min_ratio
@@ -114,7 +116,8 @@ class CoxnetTuned(BaseEstimator):
         ratio = self.alpha_min_ratio
         for _ in range(6):
             m = CoxnetSurvivalAnalysis(l1_ratio=l1, alphas=alphas, n_alphas=self.n_alphas,
-                                       alpha_min_ratio=ratio, max_iter=100000, fit_baseline_model=False)
+                                       alpha_min_ratio=ratio, max_iter=100000, fit_baseline_model=False,
+                                       penalty_factor=self._pf(X.shape[1]))
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
@@ -128,9 +131,34 @@ class CoxnetTuned(BaseEstimator):
                     ratio = min(0.5, ratio * 3)
         raise ArithmeticError("Coxnet path failed after retries")
 
+    def _pf(self, p):
+        if not self.n_unpenalised:
+            return None
+        pf = np.ones(p)
+        pf[: self.n_unpenalised] = 0.0
+        return pf
+
+    def _fit_plain_cox(self, X, y):
+        """Every column unpenalised (clinical-only arm): ordinary Cox, with a tiny ridge only if it fails."""
+        from sksurv.linear_model import CoxPHSurvivalAnalysis
+        for a in (0.0, 1e-4, 1e-2, 1e-1):
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    self.model_ = CoxPHSurvivalAnalysis(alpha=a, ties="breslow", n_iter=200).fit(X, y)
+                if np.all(np.isfinite(self.model_.coef_)):
+                    break
+            except (ArithmeticError, ValueError, np.linalg.LinAlgError):
+                continue
+        self.plain_, self.alpha_, self.l1_ratio_, self.inner_score_ = True, a, None, np.nan
+        return self
+
     def fit(self, X, y):
         from sksurv.metrics import concordance_index_censored
         X = np.asarray(X, float)
+        self.plain_ = False
+        if self.n_unpenalised and self.n_unpenalised >= X.shape[1]:
+            return self._fit_plain_cox(X, y)
         n_ev = int(y["event"].sum())
         k = min(self.inner_folds, max(2, n_ev // 5))
         skf = StratifiedKFold(k, shuffle=True, random_state=self.seed)
@@ -166,7 +194,7 @@ class CoxnetTuned(BaseEstimator):
         # Refit along the path (warm starts) down to the chosen alpha; step back if numerically unstable.
         while True:
             m = CoxnetSurvivalAnalysis(l1_ratio=self.l1_ratio_, alphas=alphas[: j + 1], max_iter=100000,
-                                       fit_baseline_model=True)
+                                       fit_baseline_model=True, penalty_factor=self._pf(X.shape[1]))
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
@@ -180,9 +208,13 @@ class CoxnetTuned(BaseEstimator):
         return self
 
     def predict(self, X):
+        if getattr(self, "plain_", False):
+            return self.model_.predict(np.asarray(X, float))
         return self.model_.predict(np.asarray(X, float), alpha=self.alpha_)
 
     def predict_survival_function(self, X):
+        if getattr(self, "plain_", False):
+            return self.model_.predict_survival_function(np.asarray(X, float))
         return self.model_.predict_survival_function(np.asarray(X, float), alpha=self.alpha_)
 
     @property
@@ -190,9 +222,27 @@ class CoxnetTuned(BaseEstimator):
         return {"l1_ratio": self.l1_ratio_, "alpha": self.alpha_, "inner_c": self.inner_score_}
 
 
+class ClinicalUnpenalised(Pipeline):
+    """Post-hoc sensitivity (amendment A8): clinical covariates enter the Cox model unpenalised.
+
+    The preprocessor puts the clinical block first, so after it is fitted the number of clinical
+    output columns (after imputation drops empty ones) is the number of leading unpenalised columns.
+    """
+
+    def fit(self, X, y=None, **kw):
+        pre, cox = self.named_steps["pre"], self.named_steps["cox"]
+        Xt = pre.fit_transform(X, y)
+        sl = pre.output_indices_["clin"]
+        assert sl.start == 0, "clinical block must come first"
+        cox.set_params(n_unpenalised=sl.stop - sl.start)
+        cox.fit(Xt, y)
+        return self
+
+
 def coxnet_model(arm: str, cfg: dict, seed: int = 0) -> Pipeline:
     m = cfg["models"]["coxnet"]
-    return Pipeline([
+    cls = ClinicalUnpenalised if m.get("unpenalise_clinical") else Pipeline
+    return cls([
         ("pre", build_preprocessor(arm, cfg["preprocess"]["pca_components"], cfg["preprocess"]["rna_top_var_genes"])),
         ("cox", CoxnetTuned(tuple(m["l1_ratio"]), m["n_alphas"], m["alpha_min_ratio"], cfg["cv"]["inner_folds"], seed)),
     ])

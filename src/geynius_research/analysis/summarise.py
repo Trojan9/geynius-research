@@ -26,8 +26,9 @@ def load_cv(results_dir: str | Path, model: str = "coxnet") -> pd.DataFrame:
     files = sorted((Path(results_dir) / "cv" / model).glob("*.parquet"))
     df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
     # Collapse shuffled-GPR variants to one per fold (protocol §4: averaged over shuffles).
-    df["variant_group"] = df["variant"].str.replace(r"^(nopca_)?flux0_s\d+$", lambda m: "nopca" if m.group(1) else "primary",
-                                                    regex=True)
+    # nopca_flux0_sK -> nopca, clinunpen_flux0_sK -> clinunpen (amendment A8), flux0_sK -> primary
+    df["variant_group"] = df["variant"].str.replace(r"^(?:(nopca|clinunpen)_)?flux0_s\d+$",
+                                                    lambda m: m.group(1) or "primary", regex=True)
     keys = ["dataset", "cohort", "arm", "variant_group", "model", "repeat", "fold"]
     num = ["harrell_c", "uno_c", "ibs", "n_train", "n_test", "events_test"]
     return df.groupby(keys, as_index=False)[num].mean()
