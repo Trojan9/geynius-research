@@ -103,7 +103,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 |---|---|
 | Sex and gender | Sex as recorded by the consortia, used as a covariate. No sex-stratified analysis |
 | Race and ethnicity | Not used and not analysed; noted as a limitation on generalisability |
-| Population characteristics | Per-cohort n, events, endpoint, follow-up (ST1). Age and stage summaries {{TBD: add to ST1}} |
+| Population characteristics | Per-cohort n, events, endpoint, follow-up, age, sex and stage (ST1) |
 | Recruitment | Not applicable: secondary analysis of consortium data |
 | Ethics oversight | De-identified open-access data; no new ethics approval needed. {{TBD: confirm with the author's institution if required}} |
 
@@ -111,7 +111,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 | Item | Answer |
 |---|---|
 | Sample size | No power calculation; all TCGA cohorts with ≥ 60 events (pre-specified). Learning curves describe sample-size dependence |
-| Exclusions | Pre-specified: non-primary samples, duplicate aliquots, time ≤ 0, missing endpoint, zero-biomass flux solutions. {{TBD: exclusion counts / flow diagram}} |
+| Exclusions | Pre-specified: non-primary samples, duplicate aliquots, time ≤ 0, missing endpoint, zero-biomass flux solutions. Counts in ST1 (79 of 7,923 eligible patients excluded for infeasible flux models) |
 | Replication | 5 × 5 repeated CV; 19 cohorts; 7 external cohorts; two FMs; sensitivity analyses A1, A6, A8 |
 | Randomisation | Not applicable; folds assigned at random with fixed seeds |
 | Blinding | Not applicable; the analysis plan was frozen before outcome modelling (tag `protocol-v1.0`) |
@@ -122,8 +122,8 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 - [x] Analysis plan frozen and tagged before any outcome model (`protocol-v1.0`); amendments dated, post-hoc ones labelled.
 - [x] FM pretraining-corpus overlap documented for each checkpoint.
 - [x] No hand-typed results in the manuscript (`scripts/render_manuscript.py`).
-- [ ] References trimmed to about 70 (currently 83 cited).
-- [ ] Exclusion counts and age/stage summaries added to ST1 (needs one Colab run of notebook 06).
-- [ ] TRIPOD+AI checklist filled in the SI.
+- [x] References trimmed to about 70 (73 cited).
+- [x] Exclusion counts and age/sex/stage summaries in ST1.
+- [x] TRIPOD+AI checklist (`docs/standards/tripod-ai.md`).
 - [ ] Author details: affiliation, ORCID, ethics confirmation.
 - [ ] Data DOI deposited; v1.0.0 release.
