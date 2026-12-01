@@ -1,23 +1,33 @@
-# Geynius Research
+# Foundation-model embeddings vs mechanistic metabolic fluxes for cancer prognosis
 
-Private research programme of Geynius. It runs computational biology / bioinformatics studies
-(genomics, transcriptomics, tissues, multi-omics) from the first question to a paper ready to submit to a journal.
+Code, protocol and manuscript for a pre-registered benchmark of transcriptomic representations for survival
+prediction in 19 TCGA cancer cohorts, with external validation in CPTAC and METABRIC and flux validation against
+CCLE metabolomics and DepMap essentiality.
 
-## How the work is organised ("departments")
+- **Protocol** (frozen before outcome modelling, with a dated amendment log): [`docs/protocol/study-protocol.md`](docs/protocol/study-protocol.md)
+- **Manuscript**: [`paper/manuscript.md`](paper/manuscript.md), generated from [`paper/manuscript.src.md`](paper/manuscript.src.md)
+  by `python scripts/render_manuscript.py`. Every number in the text comes from `paper/manuscript_numbers.json`.
+- **Results summary**: [`docs/results/`](docs/results/)
+- **Methods notes**: flux engine [`docs/methods/flux-engine.md`](docs/methods/flux-engine.md), foundation models
+  [`docs/methods/foundation-models.md`](docs/methods/foundation-models.md), data [`docs/data/DATA.md`](docs/data/DATA.md)
+- **Reporting**: DOME checklist [`docs/standards/dome-checklist.md`](docs/standards/dome-checklist.md)
 
-| Department | Responsibility | Output |
-|---|---|---|
-| Publication Standards | What journals and reviewers check (Nature Portfolio, Bioinformatics, PLOS CB, Genome Biology, DOME/TRIPOD-AI, FAIR) | `docs/standards/` |
-| Figures & Visual Identity | One house style, one palette, used in every figure; analysis of the reference paper | `docs/figures/`, `src/geynius_research/plotting/` |
-| Topic Scouting | Candidate research topics, with data, method, artifact and impact | `docs/topics/` and GitHub issues |
-| Data & Methods | Pipelines, statistics, validation (starts once a topic is chosen) | `src/`, `results/` |
-| Writing | Manuscript, supplementary material, cover letter | `paper/` |
+## Repository layout
 
-## Flux Engine: `geynius_flux`
+| Path | Content |
+|---|---|
+| `src/geynius_flux/` | Open library: expression → patient-specific Human-GEM fluxes and ML-ready features |
+| `src/geynius_research/` | Benchmark pipeline: features, nested CV, statistics, interpretability, flux validation, figures |
+| `scripts/` | Data download and preparation, notebook builder, manuscript renderer |
+| `notebooks/colab/` | Notebooks 01–06 that run the full study on Google Colab |
+| `configs/` | Model grids, CV design and external-cohort mapping, fixed by the protocol |
+| `docs/` | Protocol, methods, data, literature review, figure style, standards |
+| `paper/` | Manuscript source, rendered text, numbers snapshot, references |
 
-Open Python library (COBRApy + the open HiGHS solver) that turns expression profiles into patient-specific
-Human-GEM fluxes and ML-ready features. It is the study's code artifact. Methods, equations, medium and references:
-[`docs/methods/flux-engine.md`](docs/methods/flux-engine.md). Timings: `results/benchmarks/flux_timing.md`.
+## Flux engine: `geynius_flux`
+
+Python library (COBRApy + the open HiGHS solver) that turns expression profiles into patient-specific
+Human-GEM fluxes. Methods, equations, medium and references: [`docs/methods/flux-engine.md`](docs/methods/flux-engine.md).
 
 ```bash
 pip install -e .                                   # installs the `geynius-flux` command
@@ -29,19 +39,17 @@ geynius-flux run --expr X.parquet --method metabolic_expression --out met.parque
 geynius-flux features --flux flux.parquet --out flux_features.parquet --level both      # reactions + subsystems
 ```
 
-- Methods: `eflux` (E-Flux bounds + pFBA, primary), `pfba_noexpr`, `gimme`, `imat` (experimental, too slow at scale).
-- Every method is sample-wise (no statistic across samples), so fluxes cannot leak between CV folds.
-- The runner is parallel (`--n-jobs`, default: all cores capped by RAM), checkpoints every `--chunk-size` samples to
-  `<out>.chunks/` and resumes after a crash or a Colab disconnect. Failed samples are logged and kept as NaN rows with
-  their solver status in `<out>.status.parquet`.
-- Full-cohort runs happen on Colab: `notebooks/colab/02_fluxes.ipynb` writes
-  `data/features/<dataset>/{met,flux,flux0_s0..s4,flux_noexpr}.parquet`.
+- Methods: `eflux` (E-Flux bounds + pFBA, primary), `pfba_noexpr`, `gimme`, `imat` (experimental, slow at scale).
+- Every method is sample-wise, so fluxes cannot leak between CV folds.
+- Parallel runner with checkpoints and resume; failed samples are kept as NaN rows with their solver status.
 
-## Rules
-- **Figures**: we always use `geynius_research.plotting`. One palette, Arial, sized to Nature's 89 / 183 mm column widths,
-  exported as vector PDF + SVG plus a 600 dpi TIFF/PNG. Every plot we produce is kept in `results/figures/` along with the data behind it.
-- **Reproducibility**: we use public data with accession IDs, pinned environments, fixed seeds and a script for every number in the paper.
-- **Decisions**: if a decision needs the founder (topic, authorship, target journal, spending money) we raise a GitHub issue labelled `needs-founder`.
+## Reproducing the study
 
-## Status
-Phase 0: standards, lab alignment, house style, topic shortlist. **Waiting for the founder to choose a topic.**
+All data are public (TCGA/CPTAC via GDC, METABRIC via cBioPortal, CCLE/DepMap via depmap.org). See
+[`docs/RUN_ON_COLAB.md`](docs/RUN_ON_COLAB.md): notebooks 01–06 download the data, compute embeddings and fluxes,
+run the cross-validation, external validation, learning curves and validation analyses, and write every table,
+figure and `manuscript_numbers.json`. Fixed seeds throughout; figures are saved with their source data.
+
+## Licence
+
+MIT (see `LICENSE`). Third-party data and model weights keep their own licences.

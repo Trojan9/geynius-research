@@ -263,7 +263,7 @@ Fluxes are a deterministic function of the same RNA (plus a fixed network). By t
 
 ### [core] Song et al. 2026, PMLR 297 [@song2026multimodal] (F-abstract + snippet)
 - **Claim:** Classical survival models on zero-shot FM embeddings (pathology, expression, report text) in TCGA. Multimodal fusion helps.
-- **Result:** Single-modality FM embeddings did not do substantially better than 5 clinical features. Per the topic-scouting notes, BulkRNABert C was about 0.75 and UCE on bulk about 0.64 (verify against Table 1 before quoting).
+- **Result:** Single-modality FM embeddings did not do substantially better than 5 clinical features. BulkRNABert C was about 0.75 and UCE on bulk about 0.64 (verify against Table 1 before quoting).
 - **Relevance:** The clinical-only baseline is strong, so our clinical arm and clinical + X fusion are mandatory.
 - **Gap:** No mechanistic arm, no small-n analysis, no external RNA cohort.
 

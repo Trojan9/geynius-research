@@ -1,7 +1,7 @@
 # Study protocol v1.0: Foundation-model embeddings versus mechanistic metabolic fluxes for cancer prognosis
 
 **Status:** frozen before any outcome-linked analysis. Git tag `protocol-v1.0`.
-**Decision record:** founder chose Topic #1 (with #3 as validation and #6 as the software) on 2026-11-29, issue #7.
+**Decision record:** study topic chosen on 2026-11-29 (benchmark, with flux validation and the geynius_flux library as companion aims).
 **Amendments:** every change after the freeze goes in §12, with date, reason and whether results had been seen. This is the protection reviewers look for against charges of HARKing or p-hacking.
 
 ---

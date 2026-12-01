@@ -6,7 +6,7 @@ Colab runner: `notebooks/colab/02_fluxes.ipynb`. Timings: `results/benchmarks/fl
 ## 1. Purpose
 
 The study asks whether foundation-model (FM) embeddings make mechanistic metabolic-flux features redundant for cancer
-prognosis (topic-scouting Candidate 5). The flux features must be (i) patient-specific, (ii) built with open software,
+prognosis. The flux features must be (i) patient-specific, (ii) built with open software,
 (iii) free of train/test leakage, and (iv) paired with controls that separate "the network adds information" from
 "the metabolic genes add information". `geynius_flux` is the open Python library that produces them (Candidate 6). It
 replaces the lab's MATLAB/COBRA Toolbox scripts with COBRApy and HiGHS, and it runs on a laptop or on Colab.
