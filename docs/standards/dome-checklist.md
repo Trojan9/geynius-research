@@ -18,7 +18,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 | Provenance | TCGA (GDC STAR TPM, release 40; TCGA-CDR endpoints), 19 cohorts, 7,844 patients, 2,666 events. External: 6 CPTAC cohorts (GDC STAR TPM) and METABRIC (cBioPortal, microarray). Validation: CCLE expression and metabolomics, DepMap CRISPR (Chronos). All previously published | M "Cohorts and endpoints"; ST1; DA | ☑ |
 | Dataset splits | 5-fold CV stratified by event, repeated 5 times (seeds 0–4), 3-fold inner CV for tuning; identical folds for every model; fold files saved (`results/splits/`). Learning curves subsample the outer training folds of repeat 1 and test on the same held-out folds. External cohorts never used in training | M "Survival model and cross-validation", "Learning curves" | ☑ |
 | Independence of train and test | One primary-tumour sample per patient (first aliquot alphabetically). External cohorts come from different consortia. Neither FM saw TCGA or CPTAC in pretraining (BulkFormer-Atlas: ARCHS4, which excludes controlled-access TCGA/CPTAC; BulkRNABert: GTEx+ENCODE checkpoint) | M "Feature sets"; `docs/methods/foundation-models.md` §3 | ☑ |
-| Availability | Raw data public. Derived features, fold assignments and per-fold results to be deposited on Zenodo at submission | DA | ◐ (data DOI at submission) |
+| Availability | Raw data public. Derived features, clinical tables, fold assignments and all results deposited on Zenodo (CC BY 4.0, DOI 10.5281/zenodo.24732980) with a SHA-256 manifest | DA | ☑ |
 
 ### A2. Optimisation
 
@@ -50,7 +50,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 | Performance measures | Harrell's C (primary, pre-registered); Uno's C and integrated Brier score per fold (ST2 CSV); calibration slope externally. Time-dependent AUC computed per fold, not reported in the text | M "Metrics and statistics"; ST2, ST4 | ☑ |
 | Baselines | Clinical-only Cox; raw expression; pathway activity; metabolic-gene and shuffled-network controls; two FMs; identical tuning for every model | R; ST2, ST3 | ☑ |
 | Confidence and significance | Nadeau–Bengio corrected resampled t-test per cohort; DerSimonian–Laird random-effects pooling with 95% CI and prediction interval; Holm (primary) and BH (secondary); Wilcoxon over cohorts as a check; equivalence margin ±0.01 | M; ST3 | ☑ |
-| Evaluation availability | Per-fold results (parquet) and all tables deposited with the data DOI; source data per figure | DA | ◐ (at submission) |
+| Evaluation availability | Per-fold results (parquet), all tables and figure source data in the data deposit (10.5281/zenodo.24732980) | DA | ☑ |
 
 ### A5. Leakage sheet (Kapoor & Narayanan)
 
@@ -96,7 +96,7 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 | Accessions | GDC projects TCGA-* and CPTAC-3/CPTAC-2; cBioPortal `brca_metabric`; DepMap Public 24Q4 (figshare 27993248); Human-GEM v2.1.1; FM checkpoints with commit hashes (`docs/methods/foundation-models.md`) |
 | Source data | One CSV per figure (`*_source_data.csv`) |
 | Restrictions | None for the processed open-access data used |
-| Data generated | Derived features, folds and per-fold results on Zenodo at submission |
+| Data generated | Derived features, clinical tables, folds and all results: Zenodo 10.5281/zenodo.24732980 |
 
 ### B4. Human participants (secondary use of public data)
 | Item | Answer |
@@ -126,4 +126,5 @@ TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil e
 - [x] Exclusion counts and age/sex/stage summaries in ST1.
 - [x] TRIPOD+AI checklist (`docs/standards/tripod-ai.md`).
 - [x] Author details: independent researcher, ORCID, no funding.
-- [ ] Data DOI deposited; v1.0.0 release.
+- [x] Data DOI deposited (10.5281/zenodo.24732980).
+- [ ] v1.0.0 release.
