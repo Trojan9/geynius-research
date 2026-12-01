@@ -1,163 +1,129 @@
 # DOME checklist and Nature Reporting Summary: study `fm-vs-flux`
 
-**Owner:** Writing & Literature department (draft for Publication Standards and Methods to complete)
-**Date:** 29 November 2026
-**Manuscript:** `paper/manuscript.md`
-**Standards:**
-- DOME [@walsh2021dome]
-- Nature Portfolio Reporting Summary (flat copy, April 2023: https://www.nature.com/documents/nr-reporting-summary-flat.pdf)
-- TRIPOD+AI [@collins2024tripodai]
-- Kapoor & Narayanan leakage sheet [@kapoor2023]
-- Heil et al. reproducibility tiers [@heil2021]
+**Updated:** 1 December 2026, against manuscript draft v0.2 (`paper/manuscript.md`) and protocol v1.0 with amendments A1–A9.
+**Standards:** DOME (Walsh et al. 2021); Nature Portfolio Reporting Summary (re-check the live form at submission);
+TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil et al. reproducibility tiers (2021).
 
-See `docs/standards/publication-standards.md` §0 and §3.
-
-**Status legend:**
-- ☐ = to do
-- ◐ = designed but not yet executed
-- ☑ = done
-
-**Section map:**
-
-| Code | Section |
-|---|---|
-| M-x | Methods subsection |
-| R-x | Results subsection |
-| SI | Supplementary Information |
-| DA | Data availability |
-| CA | Code availability |
+**Status:** ☑ done · ◐ partly done or needs a final check · ☐ not done (the reason is stated; a reviewer may ask).
+**Where:** M = Methods subsection, R = Results, ST = Supplementary Table, DA/CA = Data/Code availability.
 
 ---
 
-## Part A. DOME (Data, Optimisation, Model, Evaluation)
+## Part A. DOME
 
 ### A1. Data
 
-| DOME item | Our answer (planned) | Where it is reported | Status |
+| Item | What was done | Where | Status |
 |---|---|---|---|
-| **Provenance:** source, n, data points, previous use | TCGA (GDC STAR counts, TCGA-CDR endpoints), {{TBD}} cohorts and {{TBD}} patients; CPTAC; METABRIC (cBioPortal); CCLE/DepMap. All previously published (cite). | M "Cohorts and data acquisition"; SI Table 1 (cohort, n, events, endpoint, median follow-up); DA | ◐ |
-| **Dataset splits:** how, sizes, distribution in each split | Repeated stratified nested CV (stratified by event status and follow-up quantile), identical folds for all arms. Learning-curve subsamples with a fixed held-out test set. External cohorts never touched in training. Fold assignment files released. | M "Evaluation and statistics", "Learning curves"; SI Table (fold sizes and event counts); Zenodo | ◐ |
-| **Independence** of train and test | One primary-tumour sample per patient; duplicate-patient check across TCGA/CPTAC barcodes. External cohorts independent of TCGA. **FM pretraining overlap** (BulkRNABert on TCGA) disclosed and analysed (Fig 4d). | M "Preprocessing and leakage control", "Feature set (iv)"; R "Transfer"; SI leakage sheet | ◐ |
-| **Availability** of data and splits | Raw data public (GDC, cBioPortal, DepMap). Derived features (fluxes, embeddings, pathway scores) plus folds on Zenodo. | DA | ☐ |
+| Provenance | TCGA (GDC STAR TPM, release 40; TCGA-CDR endpoints), 19 cohorts, 7,844 patients, 2,666 events. External: 6 CPTAC cohorts (GDC STAR TPM) and METABRIC (cBioPortal, microarray). Validation: CCLE expression and metabolomics, DepMap CRISPR (Chronos). All previously published | M "Cohorts and endpoints"; ST1; DA | ☑ |
+| Dataset splits | 5-fold CV stratified by event, repeated 5 times (seeds 0–4), 3-fold inner CV for tuning; identical folds for every model; fold files saved (`results/splits/`). Learning curves subsample the outer training folds of repeat 1 and test on the same held-out folds. External cohorts never used in training | M "Survival model and cross-validation", "Learning curves" | ☑ |
+| Independence of train and test | One primary-tumour sample per patient (first aliquot alphabetically). External cohorts come from different consortia. Neither FM saw TCGA or CPTAC in pretraining (BulkFormer-Atlas: ARCHS4, which excludes controlled-access TCGA/CPTAC; BulkRNABert: GTEx+ENCODE checkpoint) | M "Feature sets"; `docs/methods/foundation-models.md` §3 | ☑ |
+| Availability | Raw data public. Derived features, fold assignments and per-fold results to be deposited on Zenodo at submission | DA | ◐ (data DOI at submission) |
 
 ### A2. Optimisation
 
-| DOME item | Our answer (planned) | Where | Status |
+| Item | What was done | Where | Status |
 |---|---|---|---|
-| **Algorithm:** class, novelty | Standard survival learners (elastic-net Cox, RSF, gradient-boosted survival, DeepSurv-style MLP; optional in-context tabular learner). Early and late fusion. The novelty is the comparison and the controls, not a new learner. | M "Survival models and fusion" | ◐ |
-| **Meta-predictions:** are other models' outputs used as inputs? | Yes: frozen FM embeddings (BulkFormer, BulkRNABert) and pFBA flux solutions are inputs. Late fusion stacks risk scores fitted in inner folds only. | M "Feature set (iii)", "(iv)", "Survival models and fusion" | ◐ |
-| **Data encoding** | log-TPM; within-fold gene filtering and PCA; GPR evaluation (AND = min, OR = sum); E-Flux bound scaling; signed-log fluxes; mean-pooled embeddings; GSVA/decoupleR scores; clinical one-hot plus missing indicators. | M "Preprocessing", "Feature sets (i)–(v)" | ◐ |
-| **Parameters:** p, selection method | Hyperparameters tuned by inner CV with an **equal budget** across arms ({{TBD}} Optuna trials). Feature counts per arm reported (p vs n table). | M "Survival models"; SI Table (p per arm per cohort) | ☐ |
-| **Features:** number, selection, done on training only? | All selection within training folds only. Metabolic-gene and shuffled-network controls are matched for dimension. | M "Preprocessing and leakage control", "Controls" | ◐ |
-| **Fitting:** over- and under-fitting checks | Inner-CV curves; train vs validation C gap reported; learning curves (Fig 3). | R "Small-sample regime"; SI | ☐ |
-| **Regularisation** | Elastic-net penalties; RSF min-node-size; MLP dropout and weight decay; early stopping on inner folds. | M "Survival models" | ☐ |
-| **Config availability:** hyperparameters, schedule, files | Config YAMLs, seeds, solver tolerances and trained model files released. | CA; Zenodo | ☐ |
+| Algorithm | Elastic-net Cox (scikit-survival `CoxnetSurvivalAnalysis`); early fusion by concatenation. RSF and DeepSurv were pre-specified as secondary learners but not run (A9). The contribution is the comparison and the controls, not a new learner | M "Survival model and cross-validation" | ☑ |
+| Meta-predictions | Inputs include outputs of other models: frozen FM embeddings and pFBA flux solutions, both computed one sample at a time without outcome information | M "Feature sets", "Patient-specific fluxes" | ☑ |
+| Data encoding | log2(TPM+1); GPR AND = min, OR = sum; E-Flux bounds on log2(1+TPM) scale with floor 0.01 (A6); embeddings: CLS token (BulkFormer) or layer-4 token mean (BulkRNABert); PROGENy ulm + Hallmark ssGSEA; clinical: age, sex, ordinal stage, missing-stage indicator; median imputation in fold | M "Feature sets" | ☑ |
+| Parameters (p) and selection | Clinical 4 inputs; R, M, F, F0: 50 principal components each (fitted in fold); P: 64 scores; E: 1,024 (secondary FM 256). Same tuning grid for every model: l1 ratio {0.1, 0.5, 0.9, 1.0} × 50 penalties, 3-fold inner CV | M; `configs/models.yaml` | ☑ |
+| Feature selection on training data only | Variance filtering, scaling, imputation, PCA and tuning are fitted inside each training fold (scikit-learn pipelines). Sample-wise features (fluxes, pathway scores, embeddings) need no fitting | M "Feature sets" | ☑ |
+| Over/under-fitting | Learning curves (Fig. 3); external calibration slopes (Fig. 4b) show overfitting of E+F. Train-vs-test C gap not tabulated | R; Fig. 3, 4 | ◐ |
+| Regularisation | Elastic net with inner-CV tuning; A8 post-hoc variant leaves clinical covariates unpenalised | M | ☑ |
+| Configuration availability | `configs/models.yaml`, `configs/external.yaml`, seeds, solver settings in code; versions recorded in every run log | CA; M "Software and reproducibility" | ☑ |
 
 ### A3. Model
 
-| DOME item | Our answer (planned) | Where | Status |
+| Item | What was done | Where | Status |
 |---|---|---|---|
-| **Interpretability** | SHAP over refits with stability metrics; subsystem enrichment against the shuffled null; flux vs embedding attribution agreement. The mechanism-level interpretation is itself tested (Fig 5). | M "Interpretability"; R "Is the flux signal mechanistic?"; Fig 5 | ◐ |
-| **Output** | Survival risk score (regression-type, time-to-event). | M "Survival models" | ◐ |
-| **Execution time** | Flux inference CPU-hours per 1,000 patients; FM inference time per sample (CPU/MPS); training time per arm. | M "Feature set (iii)", "(iv)"; SI Table | ☐ |
-| **Availability** | geynius_flux (licence {{TBD}}), pipeline, container, Code Ocean capsule. | CA | ☐ |
+| Interpretability | Exact SHAP for the linear predictor; subsystem enrichment among top 5% reactions, per cohort (A7); sensitivity analysis collapsing fully coupled reactions | M "Interpretability"; R; ST5 | ☑ |
+| Output | Continuous risk score (Cox linear predictor) | M | ☑ |
+| Execution time | Flux engine timings in `results/benchmarks/flux_timing.md`; run logs record wall time per notebook | `docs/methods/flux-engine.md` | ◐ (not yet summarised in SI) |
+| Availability | geynius_flux and pipeline, MIT licence; https://github.com/Trojan9/geynius-research; Zenodo concept DOI 10.5281/zenodo.24722569 | CA | ☑ |
 
 ### A4. Evaluation
 
-| DOME item | Our answer (planned) | Where | Status |
+| Item | What was done | Where | Status |
 |---|---|---|---|
-| **Method:** CV, independent set, experiments | Repeated nested CV (internal); frozen-model external validation (CPTAC, METABRIC); orthogonal validation of fluxes (CCLE metabolomics, DepMap, tumour metabolome). | M "Evaluation", "External validation", "Flux validation"; Figs 2, 4, 6 | ◐ |
-| **Performance measures** | Uno's C (primary); integrated Brier score; time-dependent AUC; calibration slope and intercept (external). | M "Evaluation and statistics" | ◐ |
-| **Comparison to simpler baselines and published methods** | Clinical-only Cox (primary bar); raw expression (identity and PCA); pathway activity; published FMs; FluxAtlas-like flux pipeline as a sensitivity arm. Equal tuning budgets (avoids the self-assessment trap [@weber2019]). | R "Pan-cohort performance"; Fig 2 | ◐ |
-| **Confidence and significance** | 95% bootstrap CIs; corrected resampled t-test [@nadeau2003]; Friedman/Nemenyi; BH-FDR [@benjamini1995]; exact P values; two-sided unless pre-specified. | M "Evaluation and statistics"; all legends | ◐ |
-| **Evaluation availability** | Per-fold predictions and metrics tables (CSV) released as source data. | DA; Source Data | ☐ |
+| Method | Repeated nested CV; frozen-model external validation (descriptive); learning curves; validation of fluxes against CCLE metabolomics and DepMap essentiality. Tumour-metabolome validation (CPTAC-GBM) planned but not done | M; Figs 2–6 | ◐ |
+| Performance measures | Harrell's C (primary, pre-registered); Uno's C and integrated Brier score per fold (ST2 CSV); calibration slope externally. Time-dependent AUC computed per fold, not reported in the text | M "Metrics and statistics"; ST2, ST4 | ☑ |
+| Baselines | Clinical-only Cox; raw expression; pathway activity; metabolic-gene and shuffled-network controls; two FMs; identical tuning for every model | R; ST2, ST3 | ☑ |
+| Confidence and significance | Nadeau–Bengio corrected resampled t-test per cohort; DerSimonian–Laird random-effects pooling with 95% CI and prediction interval; Holm (primary) and BH (secondary); Wilcoxon over cohorts as a check; equivalence margin ±0.01 | M; ST3 | ☑ |
+| Evaluation availability | Per-fold results (parquet) and all tables deposited with the data DOI; source data per figure | DA | ◐ (at submission) |
 
-### A5. Leakage model info sheet (Kapoor & Narayanan [@kapoor2023]): one line per leakage type
+### A5. Leakage sheet (Kapoor & Narayanan)
 
-| Leakage type | Risk in this study | Mitigation | Where |
+| Type | Risk | Mitigation | Status |
 |---|---|---|---|
-| L1.1 No train/test split | Low | Nested CV plus external cohorts | M |
-| L1.2 Preprocessing on train+test | **High** (gene filtering, scaling, PCA, normalisation for E-Flux bounds) | Pipelines fit per training fold. Cohort-level flux normalisation recomputed per fold, or using a fixed external reference (GTEx). | M "Preprocessing", "Feature set (iii)" |
-| L1.3 Feature selection on train+test | High | Within-fold only | M |
-| L1.4 Duplicates | Medium (multiple aliquots per patient) | One sample per patient; barcode check | M |
-| L2 Illegitimate features | Medium (treatment variables, post-diagnosis info) | Clinical covariates restricted to diagnosis-time variables | M "Feature set (i)" |
-| L3.1 Temporal leakage | Low | Not applicable (no temporal prediction claim); stated | M |
-| L3.2 Non-independence | Medium | Patient-level grouping | M |
-| L3.3 Sampling bias in test distribution | **High for FMs** (TCGA in pretraining corpus) | External cohorts as the headline; leakage contrast (Fig 4d) | R "Transfer" |
+| L1.1 No train/test split | Low | Nested CV plus external cohorts | ☑ |
+| L1.2 Preprocessing on train+test | High in general | All cross-sample steps fitted per training fold; E-Flux bounds and pathway scores are per sample. Disclosed exception: the BulkFormer input panel (4,096 most variable genes) was chosen once on TCGA without labels, as in the authors' protocol | ◐ (disclosed in `docs/methods/foundation-models.md`; add one sentence to M) |
+| L1.3 Feature selection on train+test | High in general | In fold only | ☑ |
+| L1.4 Duplicates | Medium | One sample per patient | ☑ |
+| L2 Illegitimate features | Medium | Clinical covariates limited to diagnosis-time age, sex and stage | ☑ |
+| L3.1 Temporal leakage | Low | No temporal claim | ☑ |
+| L3.2 Non-independence | Medium | Patient-level folds | ☑ |
+| L3.3 Pretraining overlap | Was high for TCGA-pretrained FMs | Both FMs used were pretrained without TCGA; external cohorts | ☑ |
 
 ---
 
-## Part B. Nature Portfolio Reporting Summary: items we must satisfy
+## Part B. Nature Portfolio Reporting Summary (draft answers)
 
-The Reporting Summary has three parts: **Statistics**, **Software and code**, and **Data**, followed by field-specific reporting. We are **Life sciences** (computational). Item wording is paraphrased from the April 2023 flat copy. Re-check the live form at submission (**VERIFY**).
-
-### B1. Statistics (confirm each, or explain why not applicable)
-
-| Item | Our plan | Where |
-|---|---|---|
-| Exact sample size (n) for each experimental group or condition, as a discrete number and unit | n patients and events per cohort and per fold; n cell lines and metabolites for validation | SI Table 1; every legend |
-| Whether measurements were taken from distinct samples or the same sample measured repeatedly | Distinct patients. Repeated CV gives resamples, not replicates; stated. | M "Evaluation" |
-| Statistical tests used, and whether one- or two-sided | Named in every legend; two-sided by default | Legends; M "Evaluation" |
-| Description of all covariates tested | Clinical covariate list per cohort | SI Table; M "Feature set (i)" |
-| Assumptions and corrections (normality tests, multiple-comparison adjustment) | Corrected resampled t-test (non-independence of CV folds); BH-FDR; Cox PH assumption checks (Schoenfeld) for the clinical baseline | M "Evaluation" |
-| Full description of statistical parameters: central tendency, variation (s.d., s.e.m., CI) | Means or medians plus 95% bootstrap CI; error bars defined per legend | Legends |
-| Null-hypothesis testing: test statistic, df, exact P value | Reported in SI tables | SI |
-| Bayesian analysis details (priors, MCMC) | Only if hierarchical Bayesian pooling across cohorts is used ({{TBD}}) | M |
-| Hierarchical and complex designs: level of tests, full reporting | Cohort-level vs pooled analyses distinguished; meta-analytic pooling described | M "Evaluation" |
-| Effect sizes (Cohen's d, Pearson's r) with calculation method | ΔC-index with CI; CKA; Spearman ρ | Results; Legends |
+### B1. Statistics
+| Item | Answer |
+|---|---|
+| Exact n | Patients and events per cohort (ST1); per external cohort (ST4); 106 metabolites × 895 cell lines; 60 cell lines for DepMap |
+| Distinct samples or repeated measures | Distinct patients; repeated CV yields resamples, not replicates (variance corrected by Nadeau–Bengio) |
+| Tests and sidedness | Named in Methods and legends; two-sided except the pre-registered one-sided learning-curve test |
+| Covariates | Age, sex, stage (+ missing-stage indicator) in every model |
+| Assumptions and corrections | Corrected resampled t-test for overlapping training sets; Holm/BH. Proportional-hazards checks were not performed (the C-index does not require them; stated as a limitation if asked) |
+| Central tendency and variation | Means/medians with 95% CIs; defined in every legend |
+| Test statistics and exact P | ST3 (pooled ΔC, z-based P, adjusted P) |
+| Bayesian analysis | Not used |
+| Hierarchical designs | Per-cohort estimates pooled by random-effects meta-analysis; learning curves by mixed model with cohort random intercept |
+| Effect sizes | ΔC with 95% CI; Spearman ρ; AUROC |
 
 ### B2. Software and code
-
-| Item | Our plan | Where |
-|---|---|---|
-| Data collection software | GDC client/API version, cBioPortal API, DepMap release; download scripts | M "Cohorts"; CA |
-| Data analysis software | Python {{TBD}}, COBRApy {{TBD}}, solver {{TBD}}, scikit-survival {{TBD}}, lifelines {{TBD}}, PyTorch {{TBD}}, decoupleR/GSVA {{TBD}}, geynius_flux {{TBD}}; lock file | M "Software"; CA |
-| Custom code availability | GitHub + Zenodo DOI + Code Ocean; peer-review access to code | CA |
+| Item | Answer |
+|---|---|
+| Data collection | Download scripts in `scripts/data/` (GDC API, cBioPortal, DepMap) |
+| Data analysis | Python 3.13; numpy 2.4.6, pandas 2.2.3, scipy 1.16.3, scikit-learn 1.9.1, scikit-survival 0.28.0, lifelines 0.30.3, COBRApy 0.32.1, HiGHS 1.16.0, PyTorch 2.14.1, bulkformer 2.0.1, transformers 5.22.1 (recorded in run logs, 30 Nov–1 Dec 2026); geynius_flux v0.2.0 |
+| Custom code | GitHub (public) and Zenodo DOI 10.5281/zenodo.24722569 |
 
 ### B3. Data
+| Item | Answer |
+|---|---|
+| Accessions | GDC projects TCGA-* and CPTAC-3/CPTAC-2; cBioPortal `brca_metabric`; DepMap release {{TBD}}; Human-GEM v2.1.1; FM checkpoints with commit hashes (`docs/methods/foundation-models.md`) |
+| Source data | One CSV per figure (`*_source_data.csv`) |
+| Restrictions | None for the processed open-access data used |
+| Data generated | Derived features, folds and per-fold results on Zenodo at submission |
 
-| Item | Our plan | Where |
-|---|---|---|
-| Accession codes and unique identifiers or web links for public datasets | GDC project IDs; cBioPortal study ID; DepMap release; Human-GEM release tag; HF model IDs | DA |
-| List of figures with associated raw data | Source Data file per figure | Source Data |
-| Restrictions on data availability | None for processed data used. METABRIC raw data are controlled (EGA); we use the open processed data only. Stated. | DA |
-| Data generated in the study | Derived features plus fold assignments on Zenodo (CC-BY 4.0) | DA |
-
-### B4. Research involving human participants, their data, or biological material
-
-| Item | Our plan | Where |
-|---|---|---|
-| Reporting on sex and gender | Sex as reported in TCGA/CPTAC; used as a covariate; sex-stratified sensitivity analysis for non-sex-specific cancers ({{TBD}}) | M "Feature set (i)"; SI |
-| Reporting on race, ethnicity or other social groupings | Reported descriptively from TCGA where available. Not used as predictors. Limitation on generalisability noted. | SI Table 1; Discussion |
-| Population characteristics | Age, stage and sex distributions per cohort | SI Table 1 |
-| Recruitment | Not applicable (secondary analysis of public consortia data); describe consortium recruitment by citation | M |
-| Ethics oversight | Secondary use of de-identified open-access data; institutional ethics confirmation or exemption {{TBD}} | M "Study design" |
+### B4. Human participants (secondary use of public data)
+| Item | Answer |
+|---|---|
+| Sex and gender | Sex as recorded by the consortia, used as a covariate. No sex-stratified analysis |
+| Race and ethnicity | Not used and not analysed; noted as a limitation on generalisability |
+| Population characteristics | Per-cohort n, events, endpoint, follow-up (ST1). Age and stage summaries {{TBD: add to ST1}} |
+| Recruitment | Not applicable: secondary analysis of consortium data |
+| Ethics oversight | De-identified open-access data; no new ethics approval needed. {{TBD: confirm with the author's institution if required}} |
 
 ### B5. Life sciences study design
-
-| Item | Our plan | Where |
-|---|---|---|
-| Sample size | No a priori power calculation. Determined by data availability (cohorts with at least {{TBD}} events). Learning curves characterise sample-size dependence. Riley-style minimum-n reasoning cited [@riley2020]. | M "Study design", "Learning curves" |
-| Data exclusions | Pre-specified: non-primary samples, duplicate aliquots, missing survival, infeasible flux models. Counts reported in a flow diagram. | M; SI Fig (CONSORT-style flow) |
-| Replication | Repeated CV ({{TBD}} repeats); multiple cohorts; external cohorts; seed-stability of attributions | M "Evaluation"; R |
-| Randomisation | Not applicable (observational); fold assignment random with fixed seeds | M |
-| Blinding | Not applicable; analysis plan frozen before outcome modelling | M "Study design" |
-
-### B6. Other items the form or the journal asks for
-
-| Item | Plan |
+| Item | Answer |
 |---|---|
-| Clinical data / TRIPOD+AI | Complete the TRIPOD+AI checklist in the SI (development and external validation of prognostic models) [@collins2024tripodai]. |
-| Dual-use, materials, antibodies, cell lines, animals | Not applicable (state N/A). |
-| Code Ocean or peer-review code access | Provide a capsule link at submission. |
-| Reproducibility tier | Gold target [@heil2021]: one command regenerates all numbers and figures (run in CI). |
-| LLM disclosure | Methods statement on any LLM use, per Nature Portfolio AI policy. |
+| Sample size | No power calculation; all TCGA cohorts with ≥ 60 events (pre-specified). Learning curves describe sample-size dependence |
+| Exclusions | Pre-specified: non-primary samples, duplicate aliquots, time ≤ 0, missing endpoint, zero-biomass flux solutions. {{TBD: exclusion counts / flow diagram}} |
+| Replication | 5 × 5 repeated CV; 19 cohorts; 7 external cohorts; two FMs; sensitivity analyses A1, A6, A8 |
+| Randomisation | Not applicable; folds assigned at random with fixed seeds |
+| Blinding | Not applicable; the analysis plan was frozen before outcome modelling (tag `protocol-v1.0`) |
 
 ---
 
-## Part C. Pre-submission gate for this study (must all be ☑)
-- [ ] Analysis plan frozen and hashed before any outcome model is fit.
-- [ ] FM pretraining-corpus overlap documented for each checkpoint.
-- [ ] All {{TBD}} placeholders in `paper/manuscript.md` generated by the pipeline (no hand-typed numbers).
-- [ ] References trimmed to about 70 in the main text (currently 97 keys cited in the manuscript; move method-only citations to the Methods/SI reference list).
-- [ ] TRIPOD+AI, DOME (this file), leakage sheet and Reporting Summary completed and cross-checked against the final text.
+## Part C. Pre-submission gate
+- [x] Analysis plan frozen and tagged before any outcome model (`protocol-v1.0`); amendments dated, post-hoc ones labelled.
+- [x] FM pretraining-corpus overlap documented for each checkpoint.
+- [x] No hand-typed results in the manuscript (`scripts/render_manuscript.py`).
+- [ ] References trimmed to about 70 (currently 83 cited).
+- [ ] Exclusion counts and age/stage summaries added to ST1 (needs one Colab run of notebook 06).
+- [ ] TRIPOD+AI checklist filled in the SI.
+- [ ] Author details: affiliation, ORCID, ethics confirmation.
+- [ ] Data DOI deposited; v1.0.0 release.
