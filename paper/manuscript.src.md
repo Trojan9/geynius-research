@@ -1,7 +1,7 @@
 ---
 title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
 author:
-  - "{{TBD: author list, affiliations, ORCID iDs}}"
+  - "Oluwatimilehin Emmanuel Banjo {{TBD: affiliation, ORCID iD, corresponding-author email}}"
 bibliography: references.bib
 link-citations: true
 # Build (CI, not locally): python scripts/render_manuscript.py && pandoc manuscript.md --citeproc --csl nature.csl -o manuscript.docx
@@ -156,7 +156,7 @@ For F and E+F we refitted one model per cohort on all patients, using the same i
 Analyses used Python with scikit-survival, lifelines [@davidsonpilon2019lifelines], statsmodels, COBRApy and HiGHS. Versions are pinned in the repository. Flux and survival modelling ran on Google Colab CPU runtimes and FM inference on a Colab T4 GPU. One notebook sequence regenerates every table, figure and number in this paper from the raw downloads [@heil2021]. Every result quoted in the text is filled in automatically from the pipeline output (`manuscript_numbers.json`). Figures follow Nature Portfolio specifications and are deposited with their source data.
 
 ## Use of large language models
-{{TBD: final wording to be agreed by the authors.}} The analysis code, documentation and drafts of this manuscript were produced with substantial assistance from an AI coding assistant (Claude, Anthropic), working under the authors' direction within the pre-registered protocol. The authors reviewed all code, analyses and text and take full responsibility for them.
+The analysis code, documentation, figures and drafts of this manuscript were produced with substantial assistance from Claude (Anthropic), a large language model used as a coding and writing assistant under the author's direction and within the pre-registered protocol. Claude does not meet authorship criteria, because it cannot take responsibility for the work, and is therefore credited here and in the Acknowledgements rather than as an author. The author reviewed all code, analyses and text and takes full responsibility for them.
 
 ## Reporting summary
 Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.
@@ -183,15 +183,15 @@ All code is available at {{TBD: GitHub URL}} and archived at Zenodo (DOI {{TBD}}
 
 # Acknowledgements
 
-{{TBD.}} (Funding goes in a separate statement, not here.)
+The author thanks Claude (Anthropic) for substantial assistance with study design, software, analysis, figures and drafting (see Methods, Use of large language models). {{TBD: other acknowledgements; funding goes in a separate statement.}}
 
 # Author contributions
 
-{{TBD: CRediT roles.}}
+O.E.B.: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing (original draft, review and editing), project administration.
 
 # Competing interests
 
-{{TBD: The authors declare no competing interests.}}
+{{TBD: confirm}} The author declares no competing interests.
 
 # Figure legends
 
