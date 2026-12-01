@@ -135,7 +135,7 @@ class CoxnetTuned(BaseEstimator):
         if not self.n_unpenalised:
             return None
         pf = np.ones(p)
-        pf[: self.n_unpenalised] = 0.0
+        pf[: self.n_unpenalised] = getattr(self, "clin_pf_", 0.0)
         return pf
 
     def _fit_plain_cox(self, X, y):
@@ -159,6 +159,21 @@ class CoxnetTuned(BaseEstimator):
         self.plain_ = False
         if self.n_unpenalised and self.n_unpenalised >= X.shape[1]:
             return self._fit_plain_cox(X, y)
+        if not self.n_unpenalised:
+            return self._fit_tuned(X, y)
+        # Unpenalised clinical covariates can diverge when one (nearly) separates events, e.g. a stage
+        # level with no deaths. Then fall back to a small clinical penalty, recorded per fold.
+        levels = (0.0, 0.01, 0.1)
+        for lv in levels:
+            self.clin_pf_ = lv
+            try:
+                return self._fit_tuned(X, y)
+            except (RuntimeError, ArithmeticError):
+                if lv == levels[-1]:
+                    raise
+
+    def _fit_tuned(self, X, y):
+        from sksurv.metrics import concordance_index_censored
         n_ev = int(y["event"].sum())
         k = min(self.inner_folds, max(2, n_ev // 5))
         skf = StratifiedKFold(k, shuffle=True, random_state=self.seed)
@@ -219,7 +234,10 @@ class CoxnetTuned(BaseEstimator):
 
     @property
     def best_params_(self):
-        return {"l1_ratio": self.l1_ratio_, "alpha": self.alpha_, "inner_c": self.inner_score_}
+        out = {"l1_ratio": self.l1_ratio_, "alpha": self.alpha_, "inner_c": self.inner_score_}
+        if self.n_unpenalised:
+            out["clinical_penalty_factor"] = 0.0 if getattr(self, "plain_", False) else getattr(self, "clin_pf_", 0.0)
+        return out
 
 
 class ClinicalUnpenalised(Pipeline):
