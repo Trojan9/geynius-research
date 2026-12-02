@@ -24,8 +24,8 @@ keywords:
   - foundation models
   - TCGA
   - benchmark
-version: "1.0.0"
-date-released: "2026-12-01"
+version: "1.0.1"
+date-released: "2026-12-02"
 doi: "10.5281/zenodo.24722569"
 identifiers:
   - type: doi
