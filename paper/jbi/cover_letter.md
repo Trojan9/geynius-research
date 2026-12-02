@@ -24,6 +24,8 @@ I believe the paper fits the Special Communication category. It applies existing
 - Omics blocks should be compared with a fairly fitted clinical model, with clinical covariates left unpenalised.
 - Before a gain is attributed to a mechanistic model, it should be tested against metabolic-gene and shuffled-network controls.
 
+Before submitting, I wrote to you on 2 December 2026 to ask whether the paper would suit the Special Communication category. You advised me to submit it through the official system so that the deputy editors can assess whether its lessons are novel and important enough. I am therefore submitting it as a Special Communication for that assessment.
+
 The study follows the DOME and TRIPOD+AI recommendations. All code is openly available as a versioned release (https://doi.org/10.5281/zenodo.24722569), and all derived data are openly available as a separate deposit (https://doi.org/10.5281/zenodo.24732979).
 
 A preprint of this work is available on Zenodo (https://doi.org/10.5281/zenodo.24745462). The manuscript is not under consideration elsewhere.
