@@ -49,7 +49,7 @@ def _p(x) -> str:
     if v >= 0.001:
         return f"{v:#.2g}".rstrip(".")
     m, e = f"{v:.1e}".split("e")
-    return f"{m}×10^{int(e)}".replace("-", "−")
+    return f"{m}×10^{int(e)}^".replace("-", "−")
 
 
 def _stage(raw: str) -> str | None:
@@ -144,21 +144,24 @@ def main() -> None:
     sec = _read(t / "secondary_pooled.csv")
     st3 = []
     for r in prim + sec:
-        st3.append({"family": "primary (Holm)" if r in prim else f"secondary: {r['variant']} (BH)",
-                    "contrast": r["name"], "a": r["a"], "b": r["b"], "specification": r["variant"],
+        st3.append({"family": "primary (Holm)" if r in prim else f"secondary: {r['variant']}, {r['metric']} (BH)",
+                    "metric": r["metric"], "contrast": r["name"], "a": r["a"], "b": r["b"], "specification": r["variant"],
                     "pooled_dC": r["pooled"], "ci_low": r["ci_low"], "ci_high": r["ci_high"],
                     "pi_low": r["pi_low"], "pi_high": r["pi_high"], "i2": r["i2"], "p": r["p"],
                     "p_adjusted": r.get("p_holm") or r.get("p_bh"), "wilcoxon_p": r["wilcoxon_p"],
                     "cohorts_a_better": r["n_cohorts_a_better"], "k": r["k"]})
     _write("ST3_pooled_contrasts.csv", st3)
     order = {v: i for i, v in enumerate(VARIANT_NAME)}
-    st3s = sorted(st3, key=lambda r: (r["family"] != "primary (Holm)", order.get(r["specification"], 9)))
+    st3s = sorted((r for r in st3 if r["metric"] == "harrell_c"),
+                  key=lambda r: (r["family"] != "primary (Holm)", order.get(r["specification"], 9)))
     md += ["## Supplementary Table 3 | Pooled contrasts", "",
            "Random-effects (DerSimonian–Laird) pooled ΔC = C(a) − C(b) over 19 cohorts, with 95% CI and 95% "
            "prediction interval. P adjusted by Holm over the three primary tests, or by Benjamini–Hochberg within "
-           "each secondary family. Wilcoxon: signed-rank test over cohorts (non-parametric check).", "",
-           _md(["Family", "Contrast", "ΔC", "95% CI", "95% PI", "I²", "P", "P adj.", "Wilcoxon P", "a better"],
-               [[VARIANT_NAME.get(r["specification"], r["specification"]) if r["family"] != "primary (Holm)" else "Primary",
+           "each secondary family (one family per specification and metric). Wilcoxon: signed-rank test over cohorts "
+           "(non-parametric check). Harrell's C shown; the same contrasts for Uno's C are in ST3_pooled_contrasts.csv.", "",
+           _md(["Tests", "Contrast", "ΔC", "95% CI", "95% PI", "I²", "P", "P adj.", "Wilcoxon P", "a better"],
+               [["Secondary: " + VARIANT_NAME.get(r["specification"], r["specification"]) if r["family"] != "primary (Holm)"
+                 else "Primary (Holm)",
                  r["contrast"], _f(r["pooled_dC"]), f"{_f(r['ci_low'])} to {_f(r['ci_high'])}",
                  f"{_f(r['pi_low'])} to {_f(r['pi_high'])}", f"{float(r['i2']) * 100:.0f}%", _p(r["p"]),
                  _p(r["p_adjusted"]), _p(r["wilcoxon_p"]), f"{r['cohorts_a_better']}/{r['k']}"] for r in st3s]), ""]

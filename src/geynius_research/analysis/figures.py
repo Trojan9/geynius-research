@@ -361,7 +361,6 @@ def fig1_overview(data: Path, out: Path):
         y = 48.5 - i * 8.0
         box(77, y, 21, 7.2, q, t, M["model_output"] if q in ("Q1", "Q2") else None, fs=6)
         arrow(73.6, 40.5, 76.4, y + 3.6)
-    style.panel_label(ax, "a", x=0.0, y=1.0)
     return style.save(fig, "fig1_study_overview", out, data=pd.DataFrame([n]),
                       meta={"counts_source": "data/processed and data/features"})
 

@@ -75,9 +75,13 @@ def write_numbers(res: str | Path) -> dict:
         n["clinunpen_fallback"] = {"folds": int(len(pf)), "pf_0": int((pf == 0).sum()),
                                    "pf_0.01": int((pf == 0.01).sum()), "pf_0.1": int((pf == 0.1).sum())}
 
-    n["primary"] = _contrast_rows(pd.read_csv(t / "primary_pooled.csv"))
+    # Harrell's C is the pre-registered metric; Uno's C rows share contrast names, so select by metric
+    # (otherwise the later Uno rows overwrite the Harrell rows). Uno's C is kept under its own key.
+    prim = pd.read_csv(t / "primary_pooled.csv")
+    n["primary"] = _contrast_rows(prim[prim.metric == "harrell_c"])
     sec = pd.read_csv(t / "secondary_pooled.csv")
-    n["secondary"] = {v: _contrast_rows(d) for v, d in sec.groupby("variant")}
+    n["secondary"] = {v: _contrast_rows(d) for v, d in sec[sec.metric == "harrell_c"].groupby("variant")}
+    n["secondary_uno"] = {v: _contrast_rows(d) for v, d in sec[sec.metric == "uno_c"].groupby("variant")}
 
     if (t / "learning_curve_slopes.csv").exists():
         lc = pd.read_csv(t / "learning_curve_slopes.csv", index_col=0)

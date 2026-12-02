@@ -98,9 +98,11 @@ def secondary_analysis(df: pd.DataFrame):
             outs_pool.append(pooled)
     per = pd.concat(outs_per, ignore_index=True)
     pooled = pd.concat(outs_pool, ignore_index=True)
-    pooled["p_bh"] = stats.bh(pooled["p"].to_numpy())
+    # BH within each family: one family per specification (variant) and metric (protocol §8, amendment A8).
+    pooled["p_bh"] = pooled.groupby(["variant", "metric"])["p"].transform(lambda p: stats.bh(p.to_numpy()))
     pooled["family"] = "secondary"
-    per["p_bh"] = stats.bh(per["p"].to_numpy())
+    if len(per):
+        per["p_bh"] = per.groupby(["variant", "metric"])["p"].transform(lambda p: stats.bh(p.to_numpy()))
     return per, pooled
 
 

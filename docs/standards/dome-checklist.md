@@ -1,6 +1,6 @@
 # DOME checklist and Nature Reporting Summary: study `fm-vs-flux`
 
-**Updated:** 1 December 2026, against manuscript draft v0.2 (`paper/manuscript.md`) and protocol v1.0 with amendments A1–A9.
+**Updated:** 1 December 2026, against manuscript draft v0.2 (`paper/manuscript.md`) and protocol v1.0 with amendments A1–A10.
 **Standards:** DOME (Walsh et al. 2021); Nature Portfolio Reporting Summary (re-check the live form at submission);
 TRIPOD+AI (Collins et al. 2024); Kapoor & Narayanan leakage sheet (2023); Heil et al. reproducibility tiers (2021).
 

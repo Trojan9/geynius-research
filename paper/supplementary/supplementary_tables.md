@@ -47,137 +47,75 @@ Mean over cohorts of the per-cohort mean Harrell's C (25 outer folds); number of
 
 ## Supplementary Table 3 | Pooled contrasts
 
-Random-effects (DerSimonian–Laird) pooled ΔC = C(a) − C(b) over 19 cohorts, with 95% CI and 95% prediction interval. P adjusted by Holm over the three primary tests, or by Benjamini–Hochberg within each secondary family. Wilcoxon: signed-rank test over cohorts (non-parametric check).
+Random-effects (DerSimonian–Laird) pooled ΔC = C(a) − C(b) over 19 cohorts, with 95% CI and 95% prediction interval. P adjusted by Holm over the three primary tests, or by Benjamini–Hochberg within each secondary family (one family per specification and metric). Wilcoxon: signed-rank test over cohorts (non-parametric check). Harrell's C shown; the same contrasts for Uno's C are in ST3_pooled_contrasts.csv.
 
-| Family | Contrast | ΔC | 95% CI | 95% PI | I² | P | P adj. | Wilcoxon P | a better |
+| Tests | Contrast | ΔC | 95% CI | 95% PI | I² | P | P adj. | Wilcoxon P | a better |
 |---|---|---|---|---|---|---|---|---|---|
-| Primary | Q1 | −0.0002 | −0.0018 to 0.0014 | −0.0020 to 0.0015 | 0% | 0.77 | 1.0 | 0.014 | 6/19 |
-| Primary | Q2a | 0.0000 | −0.0085 to 0.0086 | −0.0091 to 0.0092 | 0% | 0.99 | 1.0 | 0.92 | 9/19 |
-| Primary | Q2b | −0.0002 | −0.0071 to 0.0066 | −0.0076 to 0.0071 | 0% | 0.94 | 1.0 | 0.10 | 5/19 |
-| Primary (pre-registered) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.021 | 3.4×10^−4 | 2/19 |
-| Primary (pre-registered) | F vs C | −0.0107 | −0.0182 to −0.0032 | −0.0188 to −0.0026 | 0% | 0.0052 | 0.028 | 1.9×10^−5 | 2/19 |
-| Primary (pre-registered) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6 | 1.3×10^−4 | 3.4×10^−4 | 1/19 |
-| Primary (pre-registered) | F vs E | 0.0086 | 0.0001 to 0.0171 | −0.0006 to 0.0177 | 0% | 0.048 | 0.19 | 0.23 | 13/19 |
-| Primary (pre-registered) | F vs R | −0.0017 | −0.0097 to 0.0063 | −0.0103 to 0.0069 | 0% | 0.68 | 0.99 | 0.17 | 7/19 |
-| Primary (pre-registered) | E vs R | −0.0089 | −0.0161 to −0.0017 | −0.0167 to −0.0011 | 0% | 0.016 | 0.069 | 0.040 | 4/19 |
-| Primary (pre-registered) | F vs P | −0.0018 | −0.0097 to 0.0060 | −0.0102 to 0.0066 | 0% | 0.65 | 0.99 | 0.35 | 8/19 |
-| Primary (pre-registered) | E+M vs E | 0.0005 | −0.0021 to 0.0031 | −0.0023 to 0.0033 | 0% | 0.71 | 0.99 | 0.21 | 8/19 |
-| Primary (pre-registered) | E+F vs E+F0 | 0.0004 | −0.0018 to 0.0026 | −0.0020 to 0.0028 | 0% | 0.74 | 0.99 | 0.68 | 10/19 |
-| Primary (pre-registered) | E+F vs E+M | −0.0003 | −0.0028 to 0.0022 | −0.0030 to 0.0024 | 0% | 0.82 | 0.99 | 0.13 | 6/19 |
-| Primary (pre-registered) | C+R vs C | −0.0161 | −0.0246 to −0.0076 | −0.0253 to −0.0070 | 0% | 2.0×10^−4 | 0.0020 | 5.2×10^−4 | 2/19 |
-| Primary (pre-registered) | F vs C | −0.0126 | −0.0202 to −0.0049 | −0.0208 to −0.0044 | 0% | 0.0013 | 0.0092 | 3.8×10^−6 | 0/19 |
-| Primary (pre-registered) | E vs C | −0.0273 | −0.0380 to −0.0167 | −0.0403 to −0.0144 | 1% | 5.1×10^−7 | 1.6×10^−5 | 9.7×10^−4 | 1/19 |
-| Primary (pre-registered) | F vs E | 0.0114 | 0.0016 to 0.0211 | 0.0009 to 0.0219 | 0% | 0.022 | 0.094 | 0.096 | 13/19 |
-| Primary (pre-registered) | F vs R | −0.0003 | −0.0090 to 0.0084 | −0.0097 to 0.0091 | 0% | 0.95 | 0.99 | 0.57 | 8/19 |
-| Primary (pre-registered) | E vs R | −0.0093 | −0.0167 to −0.0019 | −0.0172 to −0.0013 | 0% | 0.014 | 0.065 | 0.023 | 5/19 |
-| Primary (pre-registered) | F vs P | −0.0012 | −0.0098 to 0.0075 | −0.0104 to 0.0081 | 0% | 0.79 | 0.99 | 0.37 | 10/19 |
-| Primary (pre-registered) | E+M vs E | −0.0001 | −0.0022 to 0.0019 | −0.0023 to 0.0021 | 0% | 0.91 | 0.99 | 0.33 | 9/19 |
-| Primary (pre-registered) | E+F vs E+F0 | 0.0010 | −0.0019 to 0.0039 | −0.0021 to 0.0041 | 0% | 0.50 | 0.99 | 0.29 | 14/19 |
-| Primary (pre-registered) | E+F vs E+M | −0.0000 | −0.0014 to 0.0014 | −0.0015 to 0.0015 | 0% | 0.97 | 0.99 | 0.62 | 9/19 |
-| No PCA (A1) | C+R vs C | −0.0304 | −0.0437 to −0.0172 | −0.0639 to 0.0031 | 31% | 6.9×10^−6 | 1.3×10^−4 | 5.3×10^−5 | 1/19 |
-| No PCA (A1) | F vs C | −0.0153 | −0.0242 to −0.0064 | −0.0249 to −0.0057 | 0% | 7.6×10^−4 | 0.0063 | 7.6×10^−6 | 1/19 |
-| No PCA (A1) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6 | 1.3×10^−4 | 3.4×10^−4 | 1/19 |
-| No PCA (A1) | F vs E | 0.0036 | −0.0046 to 0.0117 | −0.0052 to 0.0123 | 0% | 0.39 | 0.93 | 0.95 | 11/19 |
-| No PCA (A1) | F vs R | 0.0077 | −0.0029 to 0.0183 | −0.0037 to 0.0191 | 0% | 0.15 | 0.51 | 0.066 | 13/19 |
-| No PCA (A1) | E vs R | 0.0027 | −0.0044 to 0.0098 | −0.0049 to 0.0104 | 0% | 0.45 | 0.99 | 0.0046 | 13/19 |
-| No PCA (A1) | F vs P | −0.0088 | −0.0181 to 0.0005 | −0.0188 to 0.0013 | 0% | 0.065 | 0.24 | 2.1×10^−4 | 3/19 |
-| No PCA (A1) | E+M vs E | −0.0025 | −0.0088 to 0.0039 | −0.0093 to 0.0044 | 0% | 0.44 | 0.99 | 0.032 | 5/19 |
-| No PCA (A1) | E+F vs E+F0 | 0.0004 | −0.0031 to 0.0040 | −0.0034 to 0.0043 | 0% | 0.81 | 0.99 | 0.89 | 11/19 |
-| No PCA (A1) | E+F vs E+M | 0.0015 | −0.0047 to 0.0077 | −0.0051 to 0.0082 | 0% | 0.63 | 0.99 | 0.13 | 14/19 |
-| No PCA (A1) | Q1 | −0.0012 | −0.0058 to 0.0035 | −0.0061 to 0.0038 | 0% | 0.62 | 0.99 | 0.060 | 6/19 |
-| No PCA (A1) | Q2a | 0.0066 | −0.0028 to 0.0160 | −0.0035 to 0.0168 | 0% | 0.17 | 0.52 | 0.087 | 14/19 |
-| No PCA (A1) | Q2b | −0.0012 | −0.0079 to 0.0056 | −0.0084 to 0.0061 | 0% | 0.73 | 0.99 | 0.096 | 6/19 |
-| No PCA (A1) | C+R vs C | −0.0376 | −0.0522 to −0.0229 | −0.0746 to −0.0005 | 28% | 5.2×10^−7 | 1.6×10^−5 | 1.3×10^−4 | 2/19 |
-| No PCA (A1) | F vs C | −0.0212 | −0.0310 to −0.0113 | −0.0318 to −0.0105 | 0% | 2.6×10^−5 | 3.6×10^−4 | 7.6×10^−6 | 1/19 |
-| No PCA (A1) | E vs C | −0.0273 | −0.0380 to −0.0167 | −0.0403 to −0.0144 | 1% | 5.1×10^−7 | 1.6×10^−5 | 9.7×10^−4 | 1/19 |
-| No PCA (A1) | F vs E | 0.0042 | −0.0051 to 0.0135 | −0.0058 to 0.0142 | 0% | 0.38 | 0.92 | 0.95 | 10/19 |
-| No PCA (A1) | F vs R | 0.0099 | −0.0009 to 0.0208 | −0.0017 to 0.0216 | 0% | 0.072 | 0.26 | 0.12 | 14/19 |
-| No PCA (A1) | E vs R | 0.0051 | −0.0029 to 0.0130 | −0.0035 to 0.0137 | 0% | 0.21 | 0.61 | 0.0082 | 15/19 |
-| No PCA (A1) | F vs P | −0.0080 | −0.0173 to 0.0013 | −0.0181 to 0.0020 | 0% | 0.093 | 0.33 | 6.4×10^−4 | 4/19 |
-| No PCA (A1) | E+M vs E | −0.0038 | −0.0105 to 0.0030 | −0.0110 to 0.0035 | 0% | 0.27 | 0.75 | 0.080 | 5/19 |
-| No PCA (A1) | E+F vs E+F0 | 0.0003 | −0.0044 to 0.0050 | −0.0048 to 0.0054 | 0% | 0.90 | 0.99 | 0.98 | 9/19 |
-| No PCA (A1) | E+F vs E+M | 0.0020 | −0.0042 to 0.0082 | −0.0047 to 0.0086 | 0% | 0.53 | 0.99 | 0.59 | 11/19 |
-| No PCA (A1) | Q1 | −0.0006 | −0.0060 to 0.0048 | −0.0064 to 0.0052 | 0% | 0.83 | 0.99 | 0.073 | 7/19 |
-| No PCA (A1) | Q2a | 0.0071 | −0.0027 to 0.0169 | −0.0035 to 0.0177 | 0% | 0.16 | 0.51 | 0.40 | 12/19 |
-| No PCA (A1) | Q2b | −0.0019 | −0.0097 to 0.0059 | −0.0103 to 0.0065 | 0% | 0.64 | 0.99 | 0.049 | 6/19 |
-| Secondary FM, BulkRNABert (pre-registered) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.021 | 3.4×10^−4 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs C | −0.0107 | −0.0182 to −0.0032 | −0.0188 to −0.0026 | 0% | 0.0052 | 0.028 | 1.9×10^−5 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E vs C | −0.0089 | −0.0155 to −0.0023 | −0.0160 to −0.0018 | 0% | 0.0084 | 0.044 | 2.7×10^−5 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs E | −0.0019 | −0.0100 to 0.0061 | −0.0106 to 0.0068 | 0% | 0.64 | 0.99 | 0.40 | 6/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs R | −0.0017 | −0.0097 to 0.0063 | −0.0103 to 0.0069 | 0% | 0.68 | 0.99 | 0.17 | 7/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E vs R | −0.0006 | −0.0068 to 0.0056 | −0.0073 to 0.0060 | 0% | 0.84 | 0.99 | 0.71 | 11/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs P | −0.0018 | −0.0097 to 0.0060 | −0.0102 to 0.0066 | 0% | 0.65 | 0.99 | 0.35 | 8/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+M vs E | −0.0017 | −0.0062 to 0.0028 | −0.0066 to 0.0032 | 0% | 0.46 | 0.99 | 0.012 | 4/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+F vs E+F0 | 0.0001 | −0.0080 to 0.0081 | −0.0086 to 0.0087 | 0% | 0.98 | 0.99 | 0.74 | 9/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+F vs E+M | −0.0016 | −0.0084 to 0.0053 | −0.0089 to 0.0058 | 0% | 0.65 | 0.99 | 0.68 | 8/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q1 | −0.0047 | −0.0108 to 0.0014 | −0.0112 to 0.0019 | 0% | 0.13 | 0.46 | 0.0020 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q2a | 0.0000 | −0.0085 to 0.0086 | −0.0091 to 0.0092 | 0% | 0.99 | 0.99 | 0.92 | 9/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q2b | −0.0002 | −0.0071 to 0.0066 | −0.0076 to 0.0071 | 0% | 0.94 | 0.99 | 0.10 | 5/19 |
-| Secondary FM, BulkRNABert (pre-registered) | C+R vs C | −0.0161 | −0.0246 to −0.0076 | −0.0253 to −0.0070 | 0% | 2.0×10^−4 | 0.0020 | 5.2×10^−4 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs C | −0.0126 | −0.0202 to −0.0049 | −0.0208 to −0.0044 | 0% | 0.0013 | 0.0092 | 3.8×10^−6 | 0/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E vs C | −0.0148 | −0.0230 to −0.0067 | −0.0236 to −0.0061 | 0% | 3.4×10^−4 | 0.0032 | 3.4×10^−4 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs E | −0.0003 | −0.0088 to 0.0082 | −0.0094 to 0.0089 | 0% | 0.95 | 0.99 | 0.86 | 11/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs R | −0.0003 | −0.0090 to 0.0084 | −0.0097 to 0.0091 | 0% | 0.95 | 0.99 | 0.57 | 8/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E vs R | −0.0006 | −0.0081 to 0.0068 | −0.0087 to 0.0074 | 0% | 0.87 | 0.99 | 0.86 | 11/19 |
-| Secondary FM, BulkRNABert (pre-registered) | F vs P | −0.0012 | −0.0098 to 0.0075 | −0.0104 to 0.0081 | 0% | 0.79 | 0.99 | 0.37 | 10/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+M vs E | −0.0017 | −0.0065 to 0.0032 | −0.0069 to 0.0035 | 0% | 0.50 | 0.99 | 0.032 | 5/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+F vs E+F0 | −0.0014 | −0.0095 to 0.0067 | −0.0101 to 0.0074 | 0% | 0.74 | 0.99 | 0.59 | 7/19 |
-| Secondary FM, BulkRNABert (pre-registered) | E+F vs E+M | −0.0019 | −0.0095 to 0.0056 | −0.0100 to 0.0062 | 0% | 0.62 | 0.99 | 0.35 | 7/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q1 | −0.0039 | −0.0104 to 0.0026 | −0.0108 to 0.0030 | 0% | 0.24 | 0.67 | 0.0028 | 2/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q2a | 0.0009 | −0.0079 to 0.0098 | −0.0086 to 0.0105 | 0% | 0.84 | 0.99 | 0.86 | 11/19 |
-| Secondary FM, BulkRNABert (pre-registered) | Q2b | 0.0008 | −0.0060 to 0.0075 | −0.0065 to 0.0080 | 0% | 0.82 | 0.99 | 0.42 | 9/19 |
-| Linear E-Flux (A6) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.021 | 3.4×10^−4 | 2/19 |
-| Linear E-Flux (A6) | F vs C | −0.0097 | −0.0161 to −0.0032 | −0.0166 to −0.0027 | 0% | 0.0033 | 0.021 | 7.6×10^−6 | 1/19 |
-| Linear E-Flux (A6) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6 | 1.3×10^−4 | 3.4×10^−4 | 1/19 |
-| Linear E-Flux (A6) | F vs E | 0.0078 | 0.0003 to 0.0152 | −0.0003 to 0.0158 | 0% | 0.042 | 0.17 | 0.060 | 15/19 |
-| Linear E-Flux (A6) | F vs R | −0.0012 | −0.0078 to 0.0054 | −0.0083 to 0.0059 | 0% | 0.72 | 0.99 | 0.95 | 11/19 |
-| Linear E-Flux (A6) | E vs R | −0.0089 | −0.0161 to −0.0017 | −0.0167 to −0.0011 | 0% | 0.016 | 0.069 | 0.040 | 4/19 |
-| Linear E-Flux (A6) | F vs P | −0.0013 | −0.0079 to 0.0053 | −0.0084 to 0.0058 | 0% | 0.71 | 0.99 | 0.28 | 8/19 |
-| Linear E-Flux (A6) | E+M vs E | 0.0005 | −0.0021 to 0.0031 | −0.0023 to 0.0033 | 0% | 0.71 | 0.99 | 0.21 | 8/19 |
-| Linear E-Flux (A6) | E+F vs E+F0 | 0.0011 | −0.0023 to 0.0046 | −0.0026 to 0.0048 | 0% | 0.52 | 0.99 | 0.37 | 13/19 |
-| Linear E-Flux (A6) | E+F vs E+M | −0.0007 | −0.0047 to 0.0033 | −0.0050 to 0.0036 | 0% | 0.73 | 0.99 | 0.17 | 5/19 |
-| Linear E-Flux (A6) | Q1 | −0.0005 | −0.0039 to 0.0028 | −0.0042 to 0.0031 | 0% | 0.76 | 0.99 | 0.23 | 9/19 |
-| Linear E-Flux (A6) | Q2a | 0.0003 | −0.0066 to 0.0072 | −0.0071 to 0.0077 | 0% | 0.93 | 0.99 | 0.57 | 12/19 |
-| Linear E-Flux (A6) | Q2b | −0.0001 | −0.0048 to 0.0045 | −0.0051 to 0.0049 | 0% | 0.95 | 0.99 | 0.89 | 9/19 |
-| Linear E-Flux (A6) | C+R vs C | −0.0161 | −0.0246 to −0.0076 | −0.0253 to −0.0070 | 0% | 2.0×10^−4 | 0.0020 | 5.2×10^−4 | 2/19 |
-| Linear E-Flux (A6) | F vs C | −0.0133 | −0.0208 to −0.0058 | −0.0214 to −0.0053 | 0% | 4.9×10^−4 | 0.0044 | 7.6×10^−6 | 1/19 |
-| Linear E-Flux (A6) | E vs C | −0.0273 | −0.0380 to −0.0167 | −0.0403 to −0.0144 | 1% | 5.1×10^−7 | 1.6×10^−5 | 9.7×10^−4 | 1/19 |
-| Linear E-Flux (A6) | F vs E | 0.0096 | 0.0007 to 0.0185 | −0.0000 to 0.0192 | 0% | 0.035 | 0.15 | 0.029 | 12/19 |
-| Linear E-Flux (A6) | F vs R | −0.0001 | −0.0070 to 0.0069 | −0.0076 to 0.0074 | 0% | 0.98 | 0.99 | 0.89 | 11/19 |
-| Linear E-Flux (A6) | E vs R | −0.0093 | −0.0167 to −0.0019 | −0.0172 to −0.0013 | 0% | 0.014 | 0.065 | 0.023 | 5/19 |
-| Linear E-Flux (A6) | F vs P | −0.0008 | −0.0078 to 0.0063 | −0.0084 to 0.0068 | 0% | 0.83 | 0.99 | 0.31 | 8/19 |
-| Linear E-Flux (A6) | E+M vs E | −0.0001 | −0.0022 to 0.0019 | −0.0023 to 0.0021 | 0% | 0.91 | 0.99 | 0.33 | 9/19 |
-| Linear E-Flux (A6) | E+F vs E+F0 | 0.0009 | −0.0020 to 0.0037 | −0.0022 to 0.0039 | 0% | 0.55 | 0.99 | 0.42 | 12/19 |
-| Linear E-Flux (A6) | E+F vs E+M | −0.0002 | −0.0013 to 0.0009 | −0.0014 to 0.0010 | 0% | 0.72 | 0.99 | 0.54 | 8/19 |
-| Linear E-Flux (A6) | Q1 | −0.0005 | −0.0034 to 0.0024 | −0.0036 to 0.0026 | 0% | 0.72 | 0.99 | 0.35 | 8/19 |
-| Linear E-Flux (A6) | Q2a | 0.0006 | −0.0077 to 0.0089 | −0.0084 to 0.0095 | 0% | 0.89 | 0.99 | 0.92 | 10/19 |
-| Linear E-Flux (A6) | Q2b | 0.0001 | −0.0053 to 0.0055 | −0.0057 to 0.0059 | 0% | 0.97 | 0.99 | 0.44 | 10/19 |
-| Clinical unpenalised (A8, post hoc) | C+R vs C | −0.0007 | −0.0021 to 0.0008 | −0.0022 to 0.0009 | 0% | 0.35 | 0.90 | 6.4×10^−4 | 3/19 |
-| Clinical unpenalised (A8, post hoc) | F vs C | −0.0014 | −0.0041 to 0.0013 | −0.0043 to 0.0015 | 0% | 0.32 | 0.84 | 2.7×10^−5 | 2/19 |
-| Clinical unpenalised (A8, post hoc) | E vs C | −0.0008 | −0.0020 to 0.0004 | −0.0021 to 0.0005 | 0% | 0.19 | 0.57 | 6.4×10^−4 | 1/19 |
-| Clinical unpenalised (A8, post hoc) | F vs E | 0.0002 | −0.0031 to 0.0035 | −0.0033 to 0.0038 | 0% | 0.89 | 0.99 | 0.65 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | F vs R | −0.0013 | −0.0065 to 0.0040 | −0.0069 to 0.0044 | 0% | 0.64 | 0.99 | 0.14 | 6/19 |
-| Clinical unpenalised (A8, post hoc) | E vs R | −0.0001 | −0.0022 to 0.0019 | −0.0024 to 0.0021 | 0% | 0.89 | 0.99 | 0.26 | 6/19 |
-| Clinical unpenalised (A8, post hoc) | F vs P | −0.0000 | −0.0050 to 0.0049 | −0.0053 to 0.0053 | 0% | 0.99 | 0.99 | 0.33 | 9/19 |
-| Clinical unpenalised (A8, post hoc) | E+M vs E | 0.0001 | −0.0003 to 0.0004 | −0.0003 to 0.0005 | 0% | 0.60 | 0.99 | 0.26 | 13/19 |
-| Clinical unpenalised (A8, post hoc) | E+F vs E+F0 | 0.0002 | −0.0012 to 0.0017 | −0.0013 to 0.0018 | 0% | 0.75 | 0.99 | 0.98 | 9/19 |
-| Clinical unpenalised (A8, post hoc) | E+F vs E+M | −0.0000 | −0.0012 to 0.0011 | −0.0013 to 0.0012 | 0% | 0.94 | 0.99 | 0.17 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | Q1 | 0.0001 | −0.0003 to 0.0004 | −0.0003 to 0.0004 | 0% | 0.76 | 0.99 | 0.35 | 9/19 |
-| Clinical unpenalised (A8, post hoc) | Q2a | −0.0012 | −0.0057 to 0.0033 | −0.0060 to 0.0036 | 0% | 0.60 | 0.99 | 0.096 | 6/19 |
-| Clinical unpenalised (A8, post hoc) | Q2b | 0.0010 | −0.0027 to 0.0046 | −0.0029 to 0.0049 | 0% | 0.60 | 0.99 | 0.37 | 9/19 |
-| Clinical unpenalised (A8, post hoc) | C+R vs C | −0.0007 | −0.0019 to 0.0006 | −0.0020 to 0.0007 | 0% | 0.29 | 0.77 | 6.4×10^−4 | 1/19 |
-| Clinical unpenalised (A8, post hoc) | F vs C | −0.0018 | −0.0047 to 0.0010 | −0.0049 to 0.0012 | 0% | 0.20 | 0.59 | 4.2×10^−4 | 2/19 |
-| Clinical unpenalised (A8, post hoc) | E vs C | −0.0009 | −0.0022 to 0.0004 | −0.0023 to 0.0005 | 0% | 0.16 | 0.51 | 0.0024 | 3/19 |
-| Clinical unpenalised (A8, post hoc) | F vs E | 0.0001 | −0.0035 to 0.0036 | −0.0038 to 0.0039 | 0% | 0.98 | 0.99 | 0.57 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | F vs R | −0.0009 | −0.0057 to 0.0039 | −0.0060 to 0.0043 | 0% | 0.72 | 0.99 | 0.20 | 7/19 |
-| Clinical unpenalised (A8, post hoc) | E vs R | −0.0003 | −0.0021 to 0.0014 | −0.0022 to 0.0015 | 0% | 0.69 | 0.99 | 0.86 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | F vs P | 0.0004 | −0.0043 to 0.0052 | −0.0047 to 0.0056 | 0% | 0.85 | 0.99 | 0.98 | 11/19 |
-| Clinical unpenalised (A8, post hoc) | E+M vs E | 0.0002 | −0.0002 to 0.0006 | −0.0003 to 0.0006 | 0% | 0.38 | 0.92 | 0.40 | 13/19 |
-| Clinical unpenalised (A8, post hoc) | E+F vs E+F0 | 0.0002 | −0.0013 to 0.0017 | −0.0015 to 0.0018 | 0% | 0.84 | 0.99 | 0.80 | 9/19 |
-| Clinical unpenalised (A8, post hoc) | E+F vs E+M | −0.0002 | −0.0018 to 0.0013 | −0.0019 to 0.0014 | 0% | 0.77 | 0.99 | 0.35 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | Q1 | 0.0000 | −0.0004 to 0.0005 | −0.0004 to 0.0005 | 0% | 0.91 | 0.99 | 0.33 | 8/19 |
-| Clinical unpenalised (A8, post hoc) | Q2a | −0.0009 | −0.0051 to 0.0033 | −0.0054 to 0.0037 | 0% | 0.69 | 0.99 | 0.12 | 6/19 |
-| Clinical unpenalised (A8, post hoc) | Q2b | 0.0015 | −0.0017 to 0.0047 | −0.0019 to 0.0050 | 0% | 0.35 | 0.90 | 0.52 | 9/19 |
+| Primary (Holm) | Q1 | −0.0002 | −0.0018 to 0.0014 | −0.0020 to 0.0015 | 0% | 0.77 | 1.0 | 0.014 | 6/19 |
+| Primary (Holm) | Q2a | 0.0000 | −0.0085 to 0.0086 | −0.0091 to 0.0092 | 0% | 0.99 | 1.0 | 0.92 | 9/19 |
+| Primary (Holm) | Q2b | −0.0002 | −0.0071 to 0.0066 | −0.0076 to 0.0071 | 0% | 0.94 | 1.0 | 0.10 | 5/19 |
+| Secondary: Primary (pre-registered) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.017 | 3.4×10^−4^ | 2/19 |
+| Secondary: Primary (pre-registered) | F vs C | −0.0107 | −0.0182 to −0.0032 | −0.0188 to −0.0026 | 0% | 0.0052 | 0.017 | 1.9×10^−5^ | 2/19 |
+| Secondary: Primary (pre-registered) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6^ | 8.2×10^−5^ | 3.4×10^−4^ | 1/19 |
+| Secondary: Primary (pre-registered) | F vs E | 0.0086 | 0.0001 to 0.0171 | −0.0006 to 0.0177 | 0% | 0.048 | 0.096 | 0.23 | 13/19 |
+| Secondary: Primary (pre-registered) | F vs R | −0.0017 | −0.0097 to 0.0063 | −0.0103 to 0.0069 | 0% | 0.68 | 0.82 | 0.17 | 7/19 |
+| Secondary: Primary (pre-registered) | E vs R | −0.0089 | −0.0161 to −0.0017 | −0.0167 to −0.0011 | 0% | 0.016 | 0.039 | 0.040 | 4/19 |
+| Secondary: Primary (pre-registered) | F vs P | −0.0018 | −0.0097 to 0.0060 | −0.0102 to 0.0066 | 0% | 0.65 | 0.82 | 0.35 | 8/19 |
+| Secondary: Primary (pre-registered) | E+M vs E | 0.0005 | −0.0021 to 0.0031 | −0.0023 to 0.0033 | 0% | 0.71 | 0.82 | 0.21 | 8/19 |
+| Secondary: Primary (pre-registered) | E+F vs E+F0 | 0.0004 | −0.0018 to 0.0026 | −0.0020 to 0.0028 | 0% | 0.74 | 0.82 | 0.68 | 10/19 |
+| Secondary: Primary (pre-registered) | E+F vs E+M | −0.0003 | −0.0028 to 0.0022 | −0.0030 to 0.0024 | 0% | 0.82 | 0.82 | 0.13 | 6/19 |
+| Secondary: No PCA (A1) | C+R vs C | −0.0304 | −0.0437 to −0.0172 | −0.0639 to 0.0031 | 31% | 6.9×10^−6^ | 5.3×10^−5^ | 5.3×10^−5^ | 1/19 |
+| Secondary: No PCA (A1) | F vs C | −0.0153 | −0.0242 to −0.0064 | −0.0249 to −0.0057 | 0% | 7.6×10^−4^ | 0.0033 | 7.6×10^−6^ | 1/19 |
+| Secondary: No PCA (A1) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6^ | 5.3×10^−5^ | 3.4×10^−4^ | 1/19 |
+| Secondary: No PCA (A1) | F vs E | 0.0036 | −0.0046 to 0.0117 | −0.0052 to 0.0123 | 0% | 0.39 | 0.65 | 0.95 | 11/19 |
+| Secondary: No PCA (A1) | F vs R | 0.0077 | −0.0029 to 0.0183 | −0.0037 to 0.0191 | 0% | 0.15 | 0.36 | 0.066 | 13/19 |
+| Secondary: No PCA (A1) | E vs R | 0.0027 | −0.0044 to 0.0098 | −0.0049 to 0.0104 | 0% | 0.45 | 0.65 | 0.0046 | 13/19 |
+| Secondary: No PCA (A1) | F vs P | −0.0088 | −0.0181 to 0.0005 | −0.0188 to 0.0013 | 0% | 0.065 | 0.21 | 2.1×10^−4^ | 3/19 |
+| Secondary: No PCA (A1) | E+M vs E | −0.0025 | −0.0088 to 0.0039 | −0.0093 to 0.0044 | 0% | 0.44 | 0.65 | 0.032 | 5/19 |
+| Secondary: No PCA (A1) | E+F vs E+F0 | 0.0004 | −0.0031 to 0.0040 | −0.0034 to 0.0043 | 0% | 0.81 | 0.81 | 0.89 | 11/19 |
+| Secondary: No PCA (A1) | E+F vs E+M | 0.0015 | −0.0047 to 0.0077 | −0.0051 to 0.0082 | 0% | 0.63 | 0.74 | 0.13 | 14/19 |
+| Secondary: No PCA (A1) | Q1 | −0.0012 | −0.0058 to 0.0035 | −0.0061 to 0.0038 | 0% | 0.62 | 0.74 | 0.060 | 6/19 |
+| Secondary: No PCA (A1) | Q2a | 0.0066 | −0.0028 to 0.0160 | −0.0035 to 0.0168 | 0% | 0.17 | 0.36 | 0.087 | 14/19 |
+| Secondary: No PCA (A1) | Q2b | −0.0012 | −0.0079 to 0.0056 | −0.0084 to 0.0061 | 0% | 0.73 | 0.79 | 0.096 | 6/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.034 | 3.4×10^−4^ | 2/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | F vs C | −0.0107 | −0.0182 to −0.0032 | −0.0188 to −0.0026 | 0% | 0.0052 | 0.034 | 1.9×10^−5^ | 2/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | E vs C | −0.0089 | −0.0155 to −0.0023 | −0.0160 to −0.0018 | 0% | 0.0084 | 0.037 | 2.7×10^−5^ | 2/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | F vs E | −0.0019 | −0.0100 to 0.0061 | −0.0106 to 0.0068 | 0% | 0.64 | 0.98 | 0.40 | 6/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | F vs R | −0.0017 | −0.0097 to 0.0063 | −0.0103 to 0.0069 | 0% | 0.68 | 0.98 | 0.17 | 7/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | E vs R | −0.0006 | −0.0068 to 0.0056 | −0.0073 to 0.0060 | 0% | 0.84 | 0.99 | 0.71 | 11/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | F vs P | −0.0018 | −0.0097 to 0.0060 | −0.0102 to 0.0066 | 0% | 0.65 | 0.98 | 0.35 | 8/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | E+M vs E | −0.0017 | −0.0062 to 0.0028 | −0.0066 to 0.0032 | 0% | 0.46 | 0.98 | 0.012 | 4/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | E+F vs E+F0 | 0.0001 | −0.0080 to 0.0081 | −0.0086 to 0.0087 | 0% | 0.98 | 0.99 | 0.74 | 9/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | E+F vs E+M | −0.0016 | −0.0084 to 0.0053 | −0.0089 to 0.0058 | 0% | 0.65 | 0.98 | 0.68 | 8/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | Q1 | −0.0047 | −0.0108 to 0.0014 | −0.0112 to 0.0019 | 0% | 0.13 | 0.44 | 0.0020 | 2/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | Q2a | 0.0000 | −0.0085 to 0.0086 | −0.0091 to 0.0092 | 0% | 0.99 | 0.99 | 0.92 | 9/19 |
+| Secondary: Secondary FM, BulkRNABert (pre-registered) | Q2b | −0.0002 | −0.0071 to 0.0066 | −0.0076 to 0.0071 | 0% | 0.94 | 0.99 | 0.10 | 5/19 |
+| Secondary: Linear E-Flux (A6) | C+R vs C | −0.0107 | −0.0178 to −0.0035 | −0.0184 to −0.0030 | 0% | 0.0035 | 0.015 | 3.4×10^−4^ | 2/19 |
+| Secondary: Linear E-Flux (A6) | F vs C | −0.0097 | −0.0161 to −0.0032 | −0.0166 to −0.0027 | 0% | 0.0033 | 0.015 | 7.6×10^−6^ | 1/19 |
+| Secondary: Linear E-Flux (A6) | E vs C | −0.0203 | −0.0292 to −0.0114 | −0.0299 to −0.0107 | 0% | 8.2×10^−6^ | 1.1×10^−4^ | 3.4×10^−4^ | 1/19 |
+| Secondary: Linear E-Flux (A6) | F vs E | 0.0078 | 0.0003 to 0.0152 | −0.0003 to 0.0158 | 0% | 0.042 | 0.11 | 0.060 | 15/19 |
+| Secondary: Linear E-Flux (A6) | F vs R | −0.0012 | −0.0078 to 0.0054 | −0.0083 to 0.0059 | 0% | 0.72 | 0.90 | 0.95 | 11/19 |
+| Secondary: Linear E-Flux (A6) | E vs R | −0.0089 | −0.0161 to −0.0017 | −0.0167 to −0.0011 | 0% | 0.016 | 0.051 | 0.040 | 4/19 |
+| Secondary: Linear E-Flux (A6) | F vs P | −0.0013 | −0.0079 to 0.0053 | −0.0084 to 0.0058 | 0% | 0.71 | 0.90 | 0.28 | 8/19 |
+| Secondary: Linear E-Flux (A6) | E+M vs E | 0.0005 | −0.0021 to 0.0031 | −0.0023 to 0.0033 | 0% | 0.71 | 0.90 | 0.21 | 8/19 |
+| Secondary: Linear E-Flux (A6) | E+F vs E+F0 | 0.0011 | −0.0023 to 0.0046 | −0.0026 to 0.0048 | 0% | 0.52 | 0.90 | 0.37 | 13/19 |
+| Secondary: Linear E-Flux (A6) | E+F vs E+M | −0.0007 | −0.0047 to 0.0033 | −0.0050 to 0.0036 | 0% | 0.73 | 0.90 | 0.17 | 5/19 |
+| Secondary: Linear E-Flux (A6) | Q1 | −0.0005 | −0.0039 to 0.0028 | −0.0042 to 0.0031 | 0% | 0.76 | 0.90 | 0.23 | 9/19 |
+| Secondary: Linear E-Flux (A6) | Q2a | 0.0003 | −0.0066 to 0.0072 | −0.0071 to 0.0077 | 0% | 0.93 | 0.95 | 0.57 | 12/19 |
+| Secondary: Linear E-Flux (A6) | Q2b | −0.0001 | −0.0048 to 0.0045 | −0.0051 to 0.0049 | 0% | 0.95 | 0.95 | 0.89 | 9/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | C+R vs C | −0.0007 | −0.0021 to 0.0008 | −0.0022 to 0.0009 | 0% | 0.35 | 0.99 | 6.4×10^−4^ | 3/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | F vs C | −0.0014 | −0.0041 to 0.0013 | −0.0043 to 0.0015 | 0% | 0.32 | 0.99 | 2.7×10^−5^ | 2/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | E vs C | −0.0008 | −0.0020 to 0.0004 | −0.0021 to 0.0005 | 0% | 0.19 | 0.99 | 6.4×10^−4^ | 1/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | F vs E | 0.0002 | −0.0031 to 0.0035 | −0.0033 to 0.0038 | 0% | 0.89 | 0.99 | 0.65 | 8/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | F vs R | −0.0013 | −0.0065 to 0.0040 | −0.0069 to 0.0044 | 0% | 0.64 | 0.99 | 0.14 | 6/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | E vs R | −0.0001 | −0.0022 to 0.0019 | −0.0024 to 0.0021 | 0% | 0.89 | 0.99 | 0.26 | 6/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | F vs P | −0.0000 | −0.0050 to 0.0049 | −0.0053 to 0.0053 | 0% | 0.99 | 0.99 | 0.33 | 9/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | E+M vs E | 0.0001 | −0.0003 to 0.0004 | −0.0003 to 0.0005 | 0% | 0.60 | 0.99 | 0.26 | 13/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | E+F vs E+F0 | 0.0002 | −0.0012 to 0.0017 | −0.0013 to 0.0018 | 0% | 0.75 | 0.99 | 0.98 | 9/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | E+F vs E+M | −0.0000 | −0.0012 to 0.0011 | −0.0013 to 0.0012 | 0% | 0.94 | 0.99 | 0.17 | 8/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | Q1 | 0.0001 | −0.0003 to 0.0004 | −0.0003 to 0.0004 | 0% | 0.76 | 0.99 | 0.35 | 9/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | Q2a | −0.0012 | −0.0057 to 0.0033 | −0.0060 to 0.0036 | 0% | 0.60 | 0.99 | 0.096 | 6/19 |
+| Secondary: Clinical unpenalised (A8, post hoc) | Q2b | 0.0010 | −0.0027 to 0.0046 | −0.0029 to 0.0049 | 0% | 0.60 | 0.99 | 0.37 | 9/19 |
 
 ## Supplementary Table 4 | External validation
 

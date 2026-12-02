@@ -1,7 +1,7 @@
 ---
 title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
 author:
-  - "Oluwatimilehin Emmanuel Banjo, Independent researcher (ORCID: https://orcid.org/0009-0002-5521-9942); correspondence: timmybanjo2@gmail.com"
+  - "Oluwatimilehin Emmanuel Banjo"
 bibliography: references.bib
 link-citations: true
 # Build (CI, not locally): python scripts/render_manuscript.py && pandoc manuscript.md --citeproc --csl nature.csl -o manuscript.docx
@@ -20,6 +20,9 @@ Draft v0.2, 1 Dec 2026. Title options (<=15 words):
   T2: "Mechanistic metabolic fluxes add no prognostic value to transcriptomic foundation models"
   T3: "A pre-registered test of mechanism versus pretraining for cancer survival prediction"
 -->
+
+Independent researcher. ORCID: https://orcid.org/0009-0002-5521-9942  
+Correspondence: timmybanjo2@gmail.com
 
 # Abstract
 
@@ -53,23 +56,23 @@ We included every TCGA cohort with at least 60 events for its TCGA-CDR endpoint 
 
 <!-- Fig 2a. -->
 
-Clinical covariates alone gave the highest mean held-out C-index (0.625; cohort range 0.507–0.753; Fig. 2a). Every transcriptomic block lowered it: pathway activity to 0.608, raw expression to 0.603, fluxes to 0.598, embeddings to 0.593, and embeddings plus fluxes to 0.586. Relative to clinical covariates, ΔC was −0.0161 (95% CI −0.0246 to −0.0076) for expression (P~BH~ = 0.0020), −0.0126 (95% CI −0.0202 to −0.0049) for fluxes (P~BH~ = 0.0092) and −0.0273 (95% CI −0.0380 to −0.0167) for embeddings (P~BH~ = 1.6 × 10^−5^). Fluxes improved on clinical covariates in 0 of 19 cohorts, and embeddings in 1.
+Clinical covariates alone gave the highest mean held-out C-index (0.625; cohort range 0.507–0.753; Fig. 2a). Every transcriptomic block lowered it: pathway activity to 0.608, raw expression to 0.603, fluxes to 0.598, embeddings to 0.593, and embeddings plus fluxes to 0.586. Relative to clinical covariates, ΔC was −0.0107 (95% CI −0.0178 to −0.0035) for expression (P~BH~ = 0.017), −0.0107 (95% CI −0.0182 to −0.0032) for fluxes (P~BH~ = 0.017) and −0.0203 (95% CI −0.0292 to −0.0114) for embeddings (P~BH~ = 8.2 × 10^−5^). Fluxes improved on clinical covariates in 2 of 19 cohorts, and embeddings in 1.
 
-In the primary specification the elastic net shrinks the clinical covariates together with the omics features, so a large omics block could crowd out clinical information. We therefore repeated the whole analysis with clinical covariates unpenalised. This sensitivity analysis was decided after the primary results were seen and is labelled post hoc (protocol amendment A8). Leaving clinical covariates unpenalised largely removed the loss (mean C 0.615 for fluxes, 0.618 for embeddings and 0.626 for clinical covariates; Supplementary Table 2). However, still no block added to clinical covariates (fluxes ΔC = −0.0018, 95% CI −0.0047 to 0.0010, P~BH~ = 0.59; embeddings ΔC = −0.0009, 95% CI −0.0022 to 0.0004, P~BH~ = 0.51). In 17 of 8,550 fits the unpenalised model did not converge and a small clinical penalty was used instead (Methods). The losses in the primary analysis are therefore a cost of penalising clinical covariates, but the absence of a gain does not depend on it.
+In the primary specification the elastic net shrinks the clinical covariates together with the omics features, so a large omics block could crowd out clinical information. We therefore repeated the whole analysis with clinical covariates unpenalised. This sensitivity analysis was decided after the primary results were seen and is labelled post hoc (protocol amendment A8). Leaving clinical covariates unpenalised largely removed the loss (mean C 0.615 for fluxes, 0.618 for embeddings and 0.626 for clinical covariates; Supplementary Table 2). However, still no block added to clinical covariates (fluxes ΔC = −0.0014, 95% CI −0.0041 to 0.0013, P~BH~ = 0.99; embeddings ΔC = −0.0008, 95% CI −0.0020 to 0.0004, P~BH~ = 0.99). In 17 of 8,550 fits the unpenalised model did not converge and a small clinical penalty was used instead (Methods). The losses in the primary analysis are therefore a cost of penalising clinical covariates, but the absence of a gain does not depend on it.
 
 ## Metabolic fluxes add nothing to foundation-model embeddings
 
 <!-- Fig 2b. -->
 
-Adding fluxes to embeddings changed the C-index by −0.0002 (95% CI −0.0018 to 0.0014; P~Holm~ = 1.0; I² = 0%; Fig. 2b). Fluxes helped in 6 of 19 cohorts. The 95% CI lies inside the pre-specified equivalence margin of ±0.01, so the two models are equivalent by two one-sided tests at α = 0.025, not merely indistinguishable. The result held without dimension reduction (amendment A1; ΔC = −0.0006, 95% CI −0.0060 to 0.0048), with the original linear E-Flux mapping (A6; −0.0005, 95% CI −0.0034 to 0.0024) and with clinical covariates unpenalised (+0.0000, 95% CI −0.0004 to 0.0005). With the secondary FM, BulkRNABert pretrained on GTEx and ENCODE [@gelard2025bulkrnabert], the estimate was −0.0039 (95% CI −0.0104 to 0.0026): again no gain, although the lower bound crossed the margin.
+Adding fluxes to embeddings changed the C-index by −0.0002 (95% CI −0.0018 to 0.0014; P~Holm~ = 1.0; I² = 0%; Fig. 2b). Fluxes helped in 6 of 19 cohorts. The 95% CI lies inside the pre-specified equivalence margin of ±0.01, so the two models are equivalent by two one-sided tests at α = 0.025, not merely indistinguishable. The result held without dimension reduction (amendment A1; ΔC = −0.0012, 95% CI −0.0058 to 0.0035), with the original linear E-Flux mapping (A6; −0.0005, 95% CI −0.0039 to 0.0028) and with clinical covariates unpenalised (+0.0001, 95% CI −0.0003 to 0.0004). With the secondary FM, BulkRNABert pretrained on GTEx and ENCODE [@gelard2025bulkrnabert], the estimate was −0.0047 (95% CI −0.0108 to 0.0014): again no gain, although the lower bound crossed the margin.
 
-Neither representation was better than the other in a robust way. Fluxes scored above embeddings by +0.0114 (95% CI 0.0016 to 0.0211) in the primary specification (13 of 19 cohorts; P = 0.022, P~BH~ = 0.094). This difference vanished when clinical covariates were unpenalised (+0.0001, 95% CI −0.0035 to 0.0036) and with the secondary FM (−0.0003, 95% CI −0.0088 to 0.0082). It therefore reflects how strongly each block competes with the clinical covariates for the penalty, not a difference in prognostic content.
+Neither representation was better than the other in a robust way. Fluxes scored above embeddings by +0.0086 (95% CI 0.0001 to 0.0171) in the primary specification (13 of 19 cohorts; P = 0.048, P~BH~ = 0.096). This difference vanished when clinical covariates were unpenalised (+0.0002, 95% CI −0.0031 to 0.0035) and with the secondary FM (−0.0019, 95% CI −0.0100 to 0.0061). It therefore reflects how strongly each block competes with the clinical covariates for the penalty, not a difference in prognostic content.
 
 ## The metabolic network adds nothing beyond its genes
 
 <!-- Fig 5. -->
 
-If mechanism carried prognostic signal, fluxes should beat both the expression of the genes that constrain them and fluxes computed on a network with the gene–reaction links scrambled. Neither held (Fig. 5a). Fluxes and metabolic-gene expression differed by +0.0000 (95% CI −0.0085 to 0.0086; P~Holm~ = 1.0), and true and shuffled-network fluxes by −0.0002 (95% CI −0.0071 to 0.0066; P~Holm~ = 1.0). Both CIs lie inside the ±0.01 margin. Fluxes beat shuffled-network fluxes in only 5 of 19 cohorts. The same held without dimension reduction (Q2a +0.0071, 95% CI −0.0027 to 0.0169; Q2b −0.0019, 95% CI −0.0097 to 0.0059; Fig. 5b) and with clinical covariates unpenalised (Q2a −0.0009, 95% CI −0.0051 to 0.0033; Q2b +0.0015, 95% CI −0.0017 to 0.0047). Pathway activity, a knowledge-based but non-mechanistic summary, was indistinguishable from fluxes (−0.0012, 95% CI −0.0098 to 0.0075). Whatever survival signal fluxes carry, the network does not add it.
+If mechanism carried prognostic signal, fluxes should beat both the expression of the genes that constrain them and fluxes computed on a network with the gene–reaction links scrambled. Neither held (Fig. 5a). Fluxes and metabolic-gene expression differed by +0.0000 (95% CI −0.0085 to 0.0086; P~Holm~ = 1.0), and true and shuffled-network fluxes by −0.0002 (95% CI −0.0071 to 0.0066; P~Holm~ = 1.0). Both CIs lie inside the ±0.01 margin. Fluxes beat shuffled-network fluxes in only 5 of 19 cohorts. The same held without dimension reduction (Q2a +0.0066, 95% CI −0.0028 to 0.0160; Q2b −0.0012, 95% CI −0.0079 to 0.0056; Fig. 5b) and with clinical covariates unpenalised (Q2a −0.0012, 95% CI −0.0057 to 0.0033; Q2b +0.0010, 95% CI −0.0027 to 0.0046). Pathway activity, a knowledge-based but non-mechanistic summary, was indistinguishable from fluxes (−0.0018, 95% CI −0.0097 to 0.0060). Whatever survival signal fluxes carry, the network does not add it.
 
 ## Mechanism does not help more when training data are scarce
 
@@ -110,7 +113,7 @@ What should practitioners take from this? For survival prediction from bulk tumo
 # Methods
 
 ## Study design and pre-registration
-The study protocol (`docs/protocol/study-protocol.md`, git tag `protocol-v1.0`) fixed the research questions, cohorts, feature sets, models, metrics, statistical tests and figures before any outcome was modelled. Nine amendments are listed with their dates and reasons in protocol §12. A1–A7 were made before any outcome result was seen. A8 (a sensitivity analysis) and A9 (dropping the secondary learners) were made afterwards; A8 is labelled post hoc wherever it is reported. The primary questions were Q1 (E+F vs E) and Q2 (F vs M, and F vs F~0~). The secondary questions covered sample size (Q3), external validation (Q4) and flux validity (Q5); Q6 (interpretability) was exploratory. We report according to TRIPOD+AI [@collins2024tripodai] and DOME [@walsh2021dome].
+The study protocol (`docs/protocol/study-protocol.md`, git tag `protocol-v1.0`) fixed the research questions, cohorts, feature sets, models, metrics, statistical tests and figures before any outcome was modelled. Ten amendments are listed with their dates and reasons in protocol §12. A1–A7 were made before any outcome result was seen. A8 (a sensitivity analysis) and A9 (dropping the secondary learners) were made afterwards; A8 is labelled post hoc wherever it is reported. A10 records the correction of two coding errors in the secondary analysis (Uno's C values had replaced Harrell's C for secondary contrasts, and Benjamini–Hochberg correction had been applied across rather than within families); the corrected analysis is the pre-specified one, and the primary tests were unaffected. The primary questions were Q1 (E+F vs E) and Q2 (F vs M, and F vs F~0~). The secondary questions covered sample size (Q3), external validation (Q4) and flux validity (Q5); Q6 (interpretability) was exploratory. We report according to TRIPOD+AI [@collins2024tripodai] and DOME [@walsh2021dome].
 
 ## Ethics
 This study is a secondary analysis of de-identified, open-access data from TCGA, CPTAC, METABRIC, CCLE and DepMap. These consortia obtained informed consent and ethics approval for data collection and sharing. No new data were collected, so no further ethics approval was required.

@@ -1,7 +1,7 @@
 ---
 title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
 author:
-  - "Oluwatimilehin Emmanuel Banjo, Independent researcher (ORCID: https://orcid.org/0009-0002-5521-9942); correspondence: timmybanjo2@gmail.com"
+  - "Oluwatimilehin Emmanuel Banjo"
 bibliography: references.bib
 link-citations: true
 # Build (CI, not locally): python scripts/render_manuscript.py && pandoc manuscript.md --citeproc --csl nature.csl -o manuscript.docx
@@ -19,6 +19,9 @@ Draft v0.2, 1 Dec 2026. Title options (<=15 words):
   T2: "Mechanistic metabolic fluxes add no prognostic value to transcriptomic foundation models"
   T3: "A pre-registered test of mechanism versus pretraining for cancer survival prediction"
 -->
+
+Independent researcher. ORCID: https://orcid.org/0009-0002-5521-9942  
+Correspondence: timmybanjo2@gmail.com
 
 # Abstract
 
@@ -109,7 +112,7 @@ What should practitioners take from this? For survival prediction from bulk tumo
 # Methods
 
 ## Study design and pre-registration
-The study protocol (`docs/protocol/study-protocol.md`, git tag `protocol-v1.0`) fixed the research questions, cohorts, feature sets, models, metrics, statistical tests and figures before any outcome was modelled. Nine amendments are listed with their dates and reasons in protocol §12. A1–A7 were made before any outcome result was seen. A8 (a sensitivity analysis) and A9 (dropping the secondary learners) were made afterwards; A8 is labelled post hoc wherever it is reported. The primary questions were Q1 (E+F vs E) and Q2 (F vs M, and F vs F~0~). The secondary questions covered sample size (Q3), external validation (Q4) and flux validity (Q5); Q6 (interpretability) was exploratory. We report according to TRIPOD+AI [@collins2024tripodai] and DOME [@walsh2021dome].
+The study protocol (`docs/protocol/study-protocol.md`, git tag `protocol-v1.0`) fixed the research questions, cohorts, feature sets, models, metrics, statistical tests and figures before any outcome was modelled. Ten amendments are listed with their dates and reasons in protocol §12. A1–A7 were made before any outcome result was seen. A8 (a sensitivity analysis) and A9 (dropping the secondary learners) were made afterwards; A8 is labelled post hoc wherever it is reported. A10 records the correction of two coding errors in the secondary analysis (Uno's C values had replaced Harrell's C for secondary contrasts, and Benjamini–Hochberg correction had been applied across rather than within families); the corrected analysis is the pre-specified one, and the primary tests were unaffected. The primary questions were Q1 (E+F vs E) and Q2 (F vs M, and F vs F~0~). The secondary questions covered sample size (Q3), external validation (Q4) and flux validity (Q5); Q6 (interpretability) was exploratory. We report according to TRIPOD+AI [@collins2024tripodai] and DOME [@walsh2021dome].
 
 ## Ethics
 This study is a secondary analysis of de-identified, open-access data from TCGA, CPTAC, METABRIC, CCLE and DepMap. These consortia obtained informed consent and ethics approval for data collection and sharing. No new data were collected, so no further ethics approval was required.

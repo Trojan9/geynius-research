@@ -40,7 +40,7 @@ Updated 1 December 2026 against manuscript draft v0.2. ☑ done · ◐ partly ·
 | 17 | Ethics | M "Ethics" | ☑ |
 | 18a | Funding | None (Funding statement) | ☑ |
 | 18b | Conflicts of interest | None declared | ☑ |
-| 18c | Protocol | `docs/protocol/study-protocol.md`, tag `protocol-v1.0`, amendments A1–A9 | ☑ |
+| 18c | Protocol | `docs/protocol/study-protocol.md`, tag `protocol-v1.0`, amendments A1–A10 | ☑ |
 | 18d | Registration | Git tag and public repository (Zenodo 10.5281/zenodo.24722569); no external registry | ◐ |
 | 18e | Data sharing | Data availability; derived data DOI at submission | ◐ |
 | 18f | Code sharing | Code availability; GitHub + Zenodo | ☑ |
