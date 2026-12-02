@@ -60,7 +60,7 @@ cat > "$WORK/si_header.tex" <<'EOF'
 EOF
 {
   printf -- '---\ntitle: "Supplementary Information"\nsubtitle: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"\nauthor: "Oluwatimilehin Emmanuel Banjo"\n---\n\n'
-  printf 'Full tables, including Supplementary Table 2 (performance for every cohort, model and specification), are provided as CSV files with this submission and in the data deposit (https://doi.org/10.5281/zenodo.24732980).\n\n'
+  printf 'Full tables, including Supplementary Table 2 (performance for every cohort, model and specification), are provided as CSV files with this submission and in the data deposit (https://doi.org/10.5281/zenodo.24732979).\n\n'
   awk 'NR==1 && /^# Supplementary Tables/ {next} {print}' "$ROOT/paper/supplementary/supplementary_tables.md"
 } > "$WORK/si.md"
 pandoc "$WORK/si.md" --pdf-engine xelatex -V mainfont="Liberation Serif" -V fontsize=10pt \

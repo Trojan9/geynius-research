@@ -175,7 +175,7 @@ Further information on research design is available in the Nature Portfolio Repo
 - CCLE expression and metabolomics and DepMap CRISPR data are from https://depmap.org (DepMap Public 24Q4, figshare 27993248; CCLE metabolomics from Li et al. 2019).
 - Human-GEM v2.1.1 is from https://github.com/SysBioChalmers/Human-GEM.
 - BulkFormer-Atlas weights are from https://github.com/KangBoming/BulkFormer and BulkRNABert checkpoints from https://github.com/instadeepai/multiomics-open-research.
-- All derived features (patient-specific fluxes, shuffled-network and other flux controls, both foundation-model embeddings, pathway scores), analysis-ready clinical tables, fold assignments, per-fold, external-validation, learning-curve, interpretability and flux-validation results are deposited at Zenodo under a CC BY 4.0 licence (https://doi.org/10.5281/zenodo.24732980). Processed expression matrices are not redistributed; the download scripts rebuild them from the public sources.
+- All derived features (patient-specific fluxes, shuffled-network and other flux controls, both foundation-model embeddings, pathway scores), analysis-ready clinical tables, fold assignments, per-fold, external-validation, learning-curve, interpretability and flux-validation results are deposited at Zenodo under a CC BY 4.0 licence (https://doi.org/10.5281/zenodo.24732979). Processed expression matrices are not redistributed; the download scripts rebuild them from the public sources.
 - Source data are provided with this paper.
 
 # Code availability

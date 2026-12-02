@@ -32,5 +32,5 @@ identifiers:
     value: "10.5281/zenodo.24722569"
     description: "Concept DOI (all versions)"
   - type: doi
-    value: "10.5281/zenodo.24732980"
-    description: "Derived data (features, folds and results)"
+    value: "10.5281/zenodo.24732979"
+    description: "Derived data, all versions (features, folds and results)"
