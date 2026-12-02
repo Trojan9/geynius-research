@@ -9,6 +9,8 @@ CCLE metabolomics and DepMap essentiality.
 - **Protocol** (frozen before outcome modelling, with a dated amendment log): [`docs/protocol/study-protocol.md`](docs/protocol/study-protocol.md)
 - **Manuscript**: [`paper/manuscript.md`](paper/manuscript.md), generated from [`paper/manuscript.src.md`](paper/manuscript.src.md)
   by `python scripts/render_manuscript.py`. Every number in the text comes from `paper/manuscript_numbers.json`.
+- **Preprint**: Zenodo [10.5281/zenodo.24745462](https://doi.org/10.5281/zenodo.24745462) (manuscript and
+  Supplementary Information; not peer reviewed)
 - **Derived data** (fluxes, embeddings, pathway scores, clinical tables, folds and all results): Zenodo
   [10.5281/zenodo.24732979](https://doi.org/10.5281/zenodo.24732979)
 - **Results summary**: [`docs/results/`](docs/results/)

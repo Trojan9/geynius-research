@@ -34,3 +34,19 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24732979"
     description: "Derived data, all versions (features, folds and results)"
+  - type: doi
+    value: "10.5281/zenodo.24745462"
+    description: "Preprint, all versions (manuscript and Supplementary Information)"
+preferred-citation:
+  type: article
+  title: "Neither metabolic fluxes nor foundation-model embeddings improve on clinical covariates for cancer prognosis"
+  authors:
+    - given-names: "Oluwatimilehin Emmanuel"
+      family-names: "Banjo"
+      affiliation: "Independent researcher"
+      orcid: "https://orcid.org/0009-0002-5521-9942"
+  doi: "10.5281/zenodo.24745462"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  notes: "Preprint, not peer reviewed"
